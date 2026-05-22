@@ -20,9 +20,9 @@ if (isset($_SESSION['is_admin'])) {
 $academic_year = $_GET['year'] ?? ($_SESSION['active_year'] ?? '1404-1405');
 $db = getDB();
 
-$stmt = $db->prepare("SELECT sp.*, u.profile_image
-                      FROM student_profiles sp
-                      JOIN users u ON sp.national_id = u.username
+$stmt = $db->prepare("SELECT sp.*, u.profile_image 
+                      FROM student_profiles sp 
+                      JOIN users u ON sp.national_id = u.username 
                       WHERE sp.national_id = ? AND sp.academic_year = ?");
 $stmt->execute([$national_id, $academic_year]);
 $student = $stmt->fetch(PDO::FETCH_ASSOC);

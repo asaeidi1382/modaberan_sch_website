@@ -139,7 +139,7 @@ $news_items = $db->query("SELECT * FROM news ORDER BY id DESC")->fetchAll(PDO::F
 <body>
 
 <header>
-  <a href="index.html"><img class="header-logo" src="images/logo-named.png" alt="لوگو"></a>
+  <a href="index.php"><img class="header-logo" src="images/logo-named.png" alt="لوگو"></a>
   <h1>اخبار دبیرستان دخترانه توانش</h1>
   <p>آخرین رویدادها و اطلاعیه‌های مدرسه</p>
 </header>
@@ -184,7 +184,7 @@ $news_items = $db->query("SELECT * FROM news ORDER BY id DESC")->fetchAll(PDO::F
   <p>© تمامی حقوق متعلق به دبیرستان دخترانه توانش است</p>
 </footer>
 
-<a href="index.html" class="back-to-home">🏠 بازگشت به صفحه اصلی</a>
+<a href="index.php" class="back-to-home">🏠 بازگشت به صفحه اصلی</a>
 
 <div class="lightbox" id="lightbox">
   <div class="lightbox-img-container">

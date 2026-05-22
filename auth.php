@@ -437,7 +437,7 @@ function handleProfileImageUpload($file, $username) {
     $width = imagesx($src);
     $height = imagesy($src);
     $size = min($width, $height);
-
+    
     $x = ($width - $size) / 2;
     $y = ($height - $size) / 2;
 
@@ -450,7 +450,7 @@ function handleProfileImageUpload($file, $username) {
 
     $filename = 'profile_' . $username . '_' . time() . '.jpg';
     $target = 'uploads/profiles/' . $filename;
-
+    
     imagejpeg($dst, $target, 85);
     imagedestroy($src);
     imagedestroy($dst);

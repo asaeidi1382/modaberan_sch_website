@@ -448,7 +448,7 @@ if ($isLoggedIn) {
       }
       aside.sidebar.open{ transform:translateX(0); }
     }
-
+    
     @media(max-width:480px){
         .site-title { font-size: 1rem; }
         .page-subtitle { font-size: 0.65rem; }
@@ -530,15 +530,10 @@ if ($isLoggedIn) {
     </ul>
   </aside>
 
-  <main class="content">
+    <main class="content">
     <section class="slider" id="slider">
       <div class="slides" id="slides">
         <div class="slide"><img src="Images/slider/slide01.jpg" alt="اسلاید ۱"></div>
-        <div class="slide"><img src="Images/slider/slide02.jpg" alt="اسلاید ۲"></div>
-        <div class="slide"><img src="Images/slider/slide03.jpg" alt="اسلاید ۳"></div>
-        <div class="slide"><img src="Images/slider/slide04.jpg" alt="اسلاید ۴"></div>
-        <div class="slide"><img src="Images/slider/slide05.jpg" alt="اسلاید ۵"></div>
-        <div class="slide"><img src="Images/slider/slide06.jpg" alt="اسلاید 6"></div>
       </div>
       <button class="arrow prev" id="prevBtn">&lt;</button>
       <button class="arrow next" id="nextBtn">&gt;</button>

@@ -230,7 +230,7 @@ input::placeholder { color:#a8d5da; }
 
   <div class="divider"></div>
   <div class="card-footer">
-    <a href="index.html">← بازگشت به صفحه اصلی</a>
+    <a href="index.php">← بازگشت به صفحه اصلی</a>
   </div>
 </div>
 

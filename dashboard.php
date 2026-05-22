@@ -266,10 +266,10 @@ main { max-width:1000px; margin:0 auto; padding:40px 20px 60px; animation:fadeIn
     </div>
   <?php elseif (isset($_GET['personal_info'])):
       $db = getDB();
-      $stmt = $db->prepare("SELECT sp.*, u.profile_image
-                            FROM staff_profiles sp
-                            JOIN users u ON sp.national_id = u.username
-                            WHERE sp.national_id = ?
+      $stmt = $db->prepare("SELECT sp.*, u.profile_image 
+                            FROM staff_profiles sp 
+                            JOIN users u ON sp.national_id = u.username 
+                            WHERE sp.national_id = ? 
                             ORDER BY sp.academic_year DESC LIMIT 1");
       $stmt->execute([$_SESSION['username']]);
       $prof = $stmt->fetch(PDO::FETCH_ASSOC);
