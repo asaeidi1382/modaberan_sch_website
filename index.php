@@ -25,13 +25,13 @@ if ($isLoggedIn) {
   <title>دبیرستان دخترانه توانش — خانه دختران توانمند فردا</title>
 
       <!-- Preload Vazirmatn Fonts -->
-    <link rel="preload" href="https://tavanesh-sch.ir/fonts/Vazirmatn-ExtraLight.woff2" as="font" type="font/woff2" crossorigin="">
-    <link rel="preload" href="https://tavanesh-sch.ir/fonts/Vazirmatn-Light.woff2" as="font" type="font/woff2" crossorigin="">
-    <link rel="preload" href="https://tavanesh-sch.ir/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin="">
-    <link rel="preload" href="https://tavanesh-sch.ir/fonts/Vazirmatn-Medium.woff2" as="font" type="font/woff2" crossorigin="">
-    <link rel="preload" href="https://tavanesh-sch.ir/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin="">
-    <link rel="preload" href="https://tavanesh-sch.ir/fonts/Vazirmatn-ExtraBold.woff2" as="font" type="font/woff2" crossorigin="">
-    <link rel="preload" href="https://tavanesh-sch.ir/fonts/Vazirmatn-Black.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preload" href="/fonts/Vazirmatn-ExtraLight.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preload" href="/fonts/Vazirmatn-Light.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preload" href="/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preload" href="/fonts/Vazirmatn-Medium.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preload" href="/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preload" href="/fonts/Vazirmatn-ExtraBold.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preload" href="/fonts/Vazirmatn-Black.woff2" as="font" type="font/woff2" crossorigin="">
     <style>
         @font-face {
             font-family: 'Vazirmatn';
@@ -534,6 +534,11 @@ if ($isLoggedIn) {
     <section class="slider" id="slider">
       <div class="slides" id="slides">
         <div class="slide"><img src="Images/slider/slide01.jpg" alt="اسلاید ۱"></div>
+        <div class="slide"><img src="Images/slider/slide02.jpg" alt="اسلاید ۲"></div>
+        <div class="slide"><img src="Images/slider/slide03.jpg" alt="اسلاید ۳"></div>
+        <div class="slide"><img src="Images/slider/slide04.jpg" alt="اسلاید ۴"></div>
+        <div class="slide"><img src="Images/slider/slide05.jpg" alt="اسلاید ۵"></div>
+        <div class="slide"><img src="Images/slider/slide06.jpg" alt="اسلاید ۶"></div>
       </div>
       <button class="arrow prev" id="prevBtn">&lt;</button>
       <button class="arrow next" id="nextBtn">&gt;</button>

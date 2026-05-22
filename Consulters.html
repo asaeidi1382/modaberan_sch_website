@@ -6,7 +6,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>دبیرستان دخترانه توانش — معرفی گروه مشاوران</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Preload Vazirmatn Fonts -->
+<link rel="preload" href="/fonts/Vazirmatn-ExtraLight.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-Light.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-Medium.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-ExtraBold.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-Black.woff2" as="font" type="font/woff2" crossorigin="">
+<style>
+    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-ExtraLight.woff2') format('woff2'); font-weight: 200; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-Light.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-ExtraBold.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-Black.woff2') format('woff2'); font-weight: 900; font-style: normal; font-display: swap; }
+</style>
 
   <style>
     :root{
@@ -29,8 +45,8 @@
     *{ box-sizing: border-box; margin:0; padding:0; }
     body{
       background: linear-gradient(to bottom, #f5fbfd, #ffffff);
-      color: var(--text); 
-      font-family: "Vazirmatn", sans-serif; 
+      color: var(--text);
+      font-family: "Vazirmatn", sans-serif;
       line-height: 1.7;
       padding-bottom: 100px;
       position: relative;
@@ -206,12 +222,12 @@
   </aside>
 
   <main class="content">
-    <h1 style="font-size:2.2rem; margin-bottom:24px; color:var(--turquoise-dark);">معرفی گروه مشاوران</h1> 
+    <h1 style="font-size:2.2rem; margin-bottom:24px; color:var(--turquoise-dark);">معرفی گروه مشاوران</h1>
     <h1 style="font-size:1.2rem; margin-bottom:24px; color:var(--turquoise-dark);">مشاورین تحصیلی اختصاصی دبیرستان دخترانه توانش سوالات شما را در زمینه های گوناگون پاسخ خواهند داد.</h1>
 
 
     <div class="teachers-container">
-      <div class="teacher-item"> 
+      <div class="teacher-item">
         <img src="images/staff/masoodpoor.jpg" alt="سرکار خانم مرضیه سادات مسعود زاده">
         <div class="name">سرکار خانم مرضیه سادات مسعود زاده</div>
 	<br>
@@ -275,7 +291,7 @@
 </div>
 
 <!-- دکمه ثابت بازگشت به صفحه اصلی (دقیقاً مشابه صفحات قبلی) -->
-<a href="index.html" class="fixed-back-home">
+<a href="index.php" class="fixed-back-home">
   برگشت به صفحه اصلی
   <i class="fas fa-home"></i>
 </a>

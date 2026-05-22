@@ -5,7 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>دبیرستان دخترانه توانش — نفرات برتر آزمونها</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Preload Vazirmatn Fonts -->
+<link rel="preload" href="/fonts/Vazirmatn-ExtraLight.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-Light.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-Medium.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-ExtraBold.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-Black.woff2" as="font" type="font/woff2" crossorigin="">
+<style>
+    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-ExtraLight.woff2') format('woff2'); font-weight: 200; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-Light.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-ExtraBold.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-Black.woff2') format('woff2'); font-weight: 900; font-style: normal; font-display: swap; }
+</style>
 
   <style>
     :root{
@@ -28,8 +44,8 @@
     *{ box-sizing: border-box; margin:0; padding:0; }
     body{
       background: linear-gradient(to bottom, #f5fbfd, #ffffff);
-      color: var(--text); 
-      font-family: "Vazirmatn", sans-serif; 
+      color: var(--text);
+      font-family: "Vazirmatn", sans-serif;
       line-height: 1.7;
       position: relative;
       padding-bottom: 100px;
@@ -82,17 +98,17 @@
 
     /* سایدبار */
     aside.sidebar{
-      background: var(--turquoise); 
-      color:#fff; 
-      border-radius:20px; 
+      background: var(--turquoise);
+      color:#fff;
+      border-radius:20px;
       padding:20px;
-      box-shadow: var(--shadow-lg); 
-      position:relative; 
+      box-shadow: var(--shadow-lg);
+      position:relative;
       overflow:hidden;
     }
     aside.sidebar::before{
-      content:""; 
-      position:absolute; 
+      content:"";
+      position:absolute;
       inset:0;
       background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent 70%);
       pointer-events:none;
@@ -100,17 +116,17 @@
     .menu-title{ font-size:1.4rem; font-weight:800; text-align:center; margin-bottom:16px; }
     .menu > li { margin-bottom: 8px; }
     .menu a{
-      display:flex; 
-      justify-content:space-between; 
+      display:flex;
+      justify-content:space-between;
       align-items:center;
-      padding:14px 18px; 
-      margin:4px 0; 
+      padding:14px 18px;
+      margin:4px 0;
       border-radius:16px;
-      background: rgba(255,255,255,0.15); 
-      font-weight:600; 
-      text-decoration:none; 
+      background: rgba(255,255,255,0.15);
+      font-weight:600;
+      text-decoration:none;
       color:#fff;
-      transition: var(--transition); 
+      transition: var(--transition);
       box-shadow: 0 4px 12px rgba(0,0,0,0.15);
       cursor: pointer;
     }
@@ -124,17 +140,17 @@
     .submenu a{ padding-right: 40px; font-weight: 500; background: transparent; box-shadow: none; }
     .submenu a:hover{ background: rgba(255,255,255,0.2); }
     .caret{
-      width:0; height:0; 
-      border-right:6px solid transparent; 
+      width:0; height:0;
+      border-right:6px solid transparent;
       border-left:6px solid transparent;
-      border-top:8px solid #fff; 
+      border-top:8px solid #fff;
       transition: transform 0.3s ease;
     }
     .caret.open{ transform: rotate(180deg); }
 
     main.content{
-      background: var(--turquoise-lighter); 
-      border-radius:20px; 
+      background: var(--turquoise-lighter);
+      border-radius:20px;
       padding:40px;
       box-shadow: var(--shadow-lg);
       min-height: 70vh;
@@ -187,15 +203,15 @@
 
     @media(max-width:991px){
       aside.sidebar{
-        position:fixed; 
-        top:0; 
-        left:0; 
-        bottom:0; 
-        width:80vw; 
+        position:fixed;
+        top:0;
+        left:0;
+        bottom:0;
+        width:80vw;
         max-width:340px;
-        transform:translateX(-100%); 
-        transition:var(--transition); 
-        z-index:1100; 
+        transform:translateX(-100%);
+        transition:var(--transition);
+        z-index:1100;
         border-radius:0;
       }
       aside.sidebar.open{ transform:translateX(0); }
@@ -279,7 +295,7 @@
   </div>
 
   <!-- دکمه ثابت بازگشت به صفحه اصلی -->
-  <a href="index.html" class="fixed-back-home">
+  <a href="index.php" class="fixed-back-home">
     برگشت به صفحه اصلی
     <i class="fas fa-home"></i>
   </a>

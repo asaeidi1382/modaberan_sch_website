@@ -105,6 +105,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="fa" dir="rtl">
 
 <head>
+  <?php include 'header_styles.php'; ?>
 
 <meta charset="UTF-8">
 

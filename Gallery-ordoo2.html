@@ -5,7 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>گالری اردوی یک روزه - دبیرستان توانش</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600&display=swap" rel="stylesheet">
+  <!-- Preload Vazirmatn Fonts -->
+<link rel="preload" href="/fonts/Vazirmatn-ExtraLight.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-Light.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-Medium.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-ExtraBold.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-Black.woff2" as="font" type="font/woff2" crossorigin="">
+<style>
+    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-ExtraLight.woff2') format('woff2'); font-weight: 200; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-Light.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-ExtraBold.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-Black.woff2') format('woff2'); font-weight: 900; font-style: normal; font-display: swap; }
+</style>
 
   <style>
     :root {
@@ -73,9 +89,9 @@
     }
 
     .toolbar {
-      display: flex; 
+      display: flex;
       justify-content: center;
-      gap: 10px; 
+      gap: 10px;
       flex-wrap: wrap;
       padding: 14px 16px;
     }
@@ -91,8 +107,8 @@
       font-size: 14px;
     }
 
-    .btn:hover { 
-      background: var(--turquoise-100); 
+    .btn:hover {
+      background: var(--turquoise-100);
     }
 
     .gallery {
@@ -113,12 +129,12 @@
       transition: transform .18s ease;
     }
 
-    .card:hover { 
-      transform: translateY(-2px); 
+    .card:hover {
+      transform: translateY(-2px);
     }
 
     .thumb {
-      width: 100%; 
+      width: 100%;
       aspect-ratio: 1 / 1;
       object-fit: cover;
       display: block;
@@ -126,23 +142,23 @@
 
     /* لایت‌باکس */
     .lightbox {
-      position: fixed; 
+      position: fixed;
       inset: 0;
       background: rgba(10, 35, 34, 0.8);
       display: none;
-      align-items: center; 
+      align-items: center;
       justify-content: center;
       z-index: 50;
       padding: 16px;
     }
 
-    .lightbox.open { 
-      display: flex; 
+    .lightbox.open {
+      display: flex;
     }
 
     .lightbox-content {
       position: relative;
-      max-width: 92vw; 
+      max-width: 92vw;
       max-height: 86vh;
       background: var(--white);
       border-radius: 14px;
@@ -150,9 +166,9 @@
     }
 
     .lightbox img {
-      width: 100%; 
+      width: 100%;
       height: auto;
-      max-height: 86vh; 
+      max-height: 86vh;
       object-fit: contain;
       display: block;
     }
@@ -164,14 +180,14 @@
       background: rgba(0,188,212,0.78);
       color: #fff;
       border: none;
-      width: 48px; 
+      width: 48px;
       height: 48px;
       border-radius: 50%;
       cursor: pointer;
       transition: all .2s ease;
       font-size: 22px;
-      display: flex; 
-      align-items: center; 
+      display: flex;
+      align-items: center;
       justify-content: center;
       z-index: 10;
     }
@@ -186,10 +202,10 @@
     #prevBtn { left: 16px; }
     #nextBtn { right: 16px; }
     #closeBtn {
-      top: 12px; 
+      top: 12px;
       right: 12px;
       transform: none;
-      width: 36px; 
+      width: 36px;
       height: 36px;
       font-size: 18px;
       background: rgba(0,188,212,0.9);
