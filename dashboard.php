@@ -363,7 +363,13 @@ main { max-width:1000px; margin:0 auto; padding:40px 20px 60px; animation:fadeIn
           $stmt = $db->prepare("SELECT position FROM staff_profiles WHERE national_id = ? ORDER BY academic_year DESC LIMIT 1");
           $stmt->execute([$_SESSION['username']]);
           $staff_info = $stmt->fetch();
-          $isTeacher = ($staff_info && strpos($staff_info['position'], 'دبیر') !== false);
+          $pos = $staff_info['position'] ?? '';
+          $isTeacher = (strpos($pos, 'دبیر') !== false);
+          $isPaystubAdmin = (strpos($pos, 'ادمین فیش حقوقی') !== false);
+          $isNewsAdmin = (strpos($pos, 'ادمین اخبار') !== false);
+          $isReportCardAdmin = (strpos($pos, 'ادمین کارنامه') !== false);
+          $isTuitionAdmin = (strpos($pos, 'ادمین شهریه') !== false);
+          $isProfileAdmin = (strpos($pos, 'ادمین پروفایل') !== false);
       ?>
         <a href="?personal_info=1" class="card card-btn-1">
           <div class="card-icon">👤</div>
@@ -384,6 +390,46 @@ main { max-width:1000px; margin:0 auto; padding:40px 20px 60px; animation:fadeIn
           <h3>مشاهده فیش حقوقی</h3>
           <p>اطلاعات پرداختی‌ها و حقوق</p>
         </a>
+
+        <?php if ($isPaystubAdmin): ?>
+        <a href="manage_paystubs.php" class="card card-btn-4">
+          <div class="card-icon">💰</div>
+          <h3>مدیریت فیش‌های حقوقی</h3>
+          <p>صدور و مدیریت فیش‌های حقوقی کارکنان</p>
+        </a>
+        <?php endif; ?>
+
+        <?php if ($isNewsAdmin): ?>
+        <a href="manage_news.php" class="card card-btn-5">
+          <div class="card-icon">📰</div>
+          <h3>مدیریت اخبار</h3>
+          <p>انتشار و ویرایش اخبار مدرسه</p>
+        </a>
+        <?php endif; ?>
+
+        <?php if ($isReportCardAdmin): ?>
+        <a href="manage_report_cards.php" class="card card-btn-6">
+          <div class="card-icon">📜</div>
+          <h3>مدیریت کارنامه</h3>
+          <p>آپلود و مدیریت کارنامه‌های دانش‌آموزان</p>
+        </a>
+        <?php endif; ?>
+
+        <?php if ($isTuitionAdmin): ?>
+        <a href="manage_tuition.php" class="card card-btn-1">
+          <div class="card-icon">💳</div>
+          <h3>مدیریت شهریه</h3>
+          <p>مدیریت اقساط و پرداختی‌های دانش‌آموزان</p>
+        </a>
+        <?php endif; ?>
+
+        <?php if ($isProfileAdmin): ?>
+        <a href="manage_profiles.php" class="card card-btn-2">
+          <div class="card-icon">👥</div>
+          <h3>مدیریت پروفایل</h3>
+          <p>مدیریت اطلاعات و پروفایل کاربران</p>
+        </a>
+        <?php endif; ?>
 
       <?php else: ?>
         <!-- اقساط شهریه -->
