@@ -43,36 +43,6 @@ $active_year = $_SESSION['active_year'];
 // ─── پیام‌ها ───
 $msgs = [];
 
-// ─── ایمپورت دانش‌آموزان از CSV ───
-if ($isAdmin && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['import_students'])) {
-    if (!empty($_FILES['students_csv']['tmp_name'])) {
-        $file = fopen($_FILES['students_csv']['tmp_name'], 'r');
-        // تشخیص BOM یونیکد (اکسل گاهی اضافه می‌کند)
-        $bom = fread($file, 3);
-        if ($bom !== "\xEF\xBB\xBF") rewind($file);
-
-        $created = $updated = $skipped = 0;
-        $rowNum = 0;
-        while (($row = fgetcsv($file)) !== false) {
-            $rowNum++;
-            if ($rowNum === 1 && (trim($row[0]) === 'first_name' || trim($row[0]) === 'نام')) continue;
-            if (count($row) < 3) { $skipped++; continue; }
-
-            $first_name  = trim($row[0]);
-            $last_name   = trim($row[1]);
-            $national_id = trim($row[2]);
-            if (!$first_name || !$last_name || !$national_id) { $skipped++; continue; }
-
-            $result = upsertStudent($national_id, $first_name, $last_name, $active_year);
-            if ($result === 'created') $created++;
-            else $updated++;
-        }
-        fclose($file);
-        $msgs[] = ['type'=>'success', 'text'=>"✅ دانش‌آموزان: ایجاد شده: $created | به‌روز: $updated | رد شده: $skipped"];
-    } else {
-        $msgs[] = ['type'=>'error', 'text'=>'❌ فایل CSV انتخاب نشده.'];
-    }
-}
 
 // ─── ایمپورت دانش‌آموزان از Excel ───
 if ($isAdmin && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['import_students_excel'])) {
@@ -224,8 +194,6 @@ if ($isAdmin && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['import_pa
     }
 }
 
-// ─── ایمپورت اقساط از CSV ───
-
 // ─── ایمپورت اقساط از Excel ───
 if ($isAdmin && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['import_tuition_excel'])) {
     if (!empty($_FILES['tuition_excel']['tmp_name'])) {
@@ -285,6 +253,29 @@ if ($isAdmin && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_stude
         } else {
             $msgs[] = ['type' => 'success', 'text' => '✅ اطلاعات دانش‌آموز به‌روزرسانی شد.'];
         }
+    }
+}
+
+if ($isAdmin && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['wipe_db_confirmed'])) {
+    $db = getDB();
+    try {
+        $db->beginTransaction();
+        $db->exec("DELETE FROM payment_log_details");
+        $db->exec("DELETE FROM payment_logs");
+        $db->exec("DELETE FROM scores");
+        $db->exec("DELETE FROM exams");
+        $db->exec("DELETE FROM report_cards");
+        $db->exec("DELETE FROM paystubs");
+        $db->exec("DELETE FROM tuition");
+        $db->exec("DELETE FROM student_profiles");
+        $db->exec("DELETE FROM staff_profiles");
+        $db->exec("DELETE FROM users WHERE role != 'admin'");
+        // news and settings are preserved
+        $db->commit();
+        $msgs[] = ['type'=>'success', 'text'=>'✅ دیتابیس با موفقیت پاکسازی شد (به جز اخبار و مدیران).'];
+    } catch (Exception $e) {
+        if ($db->inTransaction()) $db->rollBack();
+        $msgs[] = ['type'=>'error', 'text'=>'❌ خطا در پاکسازی دیتابیس: ' . $e->getMessage()];
     }
 }
 
@@ -1107,9 +1098,14 @@ tbody td { padding:11px 14px; font-size:.88rem; }
 <!-- خروجی و پشتیبان‌گیری -->
 <div class="card">
   <h3>💾 خروجی و پشتیبان‌گیری</h3>
-  <div style="display:flex; gap:10px; flex-wrap:wrap;">
+  <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
     <a href="?download_db=1" class="btn-primary" style="width:auto; text-decoration:none; display:inline-block; padding:12px 20px;">📥 دانلود فایل دیتابیس (بکاپ)</a>
     <a href="?export_excel=1" class="btn-primary" style="width:auto; text-decoration:none; display:inline-block; padding:12px 20px; background:linear-gradient(135deg, #1a9960, #0d6e43); box-shadow:0 6px 20px rgba(26,153,96,0.3);">📊 خروجی اکسل حرفه‌ای</a>
+
+    <form method="POST" id="wipeForm" style="margin:0;">
+        <input type="hidden" name="wipe_db_confirmed" value="1">
+        <button type="button" class="btn-primary" style="width:auto; background:linear-gradient(135deg, #c94040, #a03030); box-shadow:0 6px 20px rgba(201,64,64,0.3);" onclick="confirmWipe()">🗑️ پاکسازی کامل دیتابیس</button>
+    </form>
   </div>
 </div>
 
@@ -1161,23 +1157,6 @@ tbody td { padding:11px 14px; font-size:.88rem; }
   </div>
 </div>
   <!-- ایمپورت دانش‌آموزان -->
-  <div class="card">
-    <h3>👩‍🎓 وارد کردن دانش‌آموزان از فایل CSV</h3>
-    <form method="POST" enctype="multipart/form-data">
-      <div class="field">
-        <label>فایل CSV دانش‌آموزان</label>
-        <input type="file" name="students_csv" accept=".csv">
-      </div>
-      <button type="submit" name="import_students" class="btn-primary">آپلود و وارد کردن</button>
-    </form>
-    <div class="guide">
-      <strong>فرمت فایل CSV دانش‌آموزان:</strong><br>
-      ستون اول: نام — ستون دوم: نام خانوادگی — ستون سوم: کد ملی<br>
-      <code>فاطمه,محمدی,1234567890</code><br><br>
-      ⚡ نام کاربری و رمز عبور اولیه هر دانش‌آموز = کد ملی او<br>
-      🔄 اگر کد ملی قبلاً وجود داشته باشد، اطلاعات به‌روز می‌شود.
-    </div>
-  </div>
 
   <!-- ایمپورت دانش‌آموزان اکسل -->
   <div class="card">
@@ -2434,6 +2413,14 @@ function filterStudents() {
                     break;
                 }
             }
+        }
+    }
+}
+
+function confirmWipe() {
+    if (confirm('⚠️ آیا از پاکسازی کامل دیتابیس (به جز اخبار و مدیران) اطمینان دارید؟ این عمل غیرقابل بازگشت است.')) {
+        if (confirm('🛑 تأیید نهایی: تمام اطلاعات دانش‌آموزان، کارکنان، نمرات، اقساط و تراکنش‌ها حذف خواهند شد. آیا مطمئن هستید؟')) {
+            document.getElementById('wipeForm').submit();
         }
     }
 }
