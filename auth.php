@@ -482,7 +482,16 @@ function handleProfileImageUpload($file, $username) {
  * توزیع مبلغ پرداختی بین اقساط و ثبت در لاگ
  */
 function distributePayment($db, $national_id, $academic_year, $amount, $payment_date, $source = 'manual') {
-    if ($amount <= 0) return false;
+    if ($amount <= 0) return ['success' => false, 'error' => 'مبلغ باید بیشتر از صفر باشد.'];
+
+    // ۰. چک کردن سقف بدهی
+    $stDebt = $db->prepare("SELECT SUM(amount - paid_amount) as total_debt FROM tuition WHERE national_id = ? AND academic_year = ?");
+    $stDebt->execute([$national_id, $academic_year]);
+    $total_debt = (int)$stDebt->fetchColumn();
+
+    if ($amount > $total_debt) {
+        return ['success' => false, 'error' => '❌ مبلغ پرداختی بیشتر از کل بدهی دانش‌آموز است. (مانده بدهی: ' . number_format($total_debt) . ' تومان)'];
+    }
 
     // ۱. ثبت در جدول لاگ
     $stmt = $db->prepare("INSERT INTO payment_logs (national_id, academic_year, amount, payment_date, source) VALUES (?, ?, ?, ?, ?)");
@@ -521,7 +530,7 @@ function distributePayment($db, $national_id, $academic_year, $amount, $payment_
         $db->prepare("INSERT INTO payment_log_details (log_id, tuition_id, amount_applied) VALUES (?, ?, ?)")
            ->execute([$log_id, $row['id'], $applied]);
     }
-    return $log_id;
+    return ['success' => true, 'log_id' => $log_id];
 }
 
 /**

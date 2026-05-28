@@ -36,8 +36,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register_payment_auto
     $pay_date = ($py && $pm && $pd) ? sprintf("%04d/%02d/%02d", $py, $pm, $pd) : '';
 
     if ($pay_amount > 0) {
-        distributePayment($db, $national_id, $active_year, $pay_amount, $pay_date, 'manual');
-        $msgs[] = ['type'=>'success', 'text'=>'✅ مبلغ پرداختی ثبت و بین اقساط توزیع شد.'];
+        $result = distributePayment($db, $national_id, $active_year, $pay_amount, $pay_date, 'manual');
+        if ($result['success']) {
+            $msgs[] = ['type'=>'success', 'text'=>'✅ مبلغ پرداختی ثبت و بین اقساط توزیع شد.'];
+        } else {
+            $msgs[] = ['type'=>'error', 'text'=>$result['error']];
+        }
     }
 }
 

@@ -198,8 +198,13 @@ if ($isAdmin && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['import_pa
                     $stmt->execute([$national_id, $active_year]);
                     $tuition_rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-                    distributePayment($db, $national_id, $active_year, $pay_amount, $pay_date, 'excel');
-                    $processed++;
+                    $result = distributePayment($db, $national_id, $active_year, $pay_amount, $pay_date, 'excel');
+                    if ($result['success']) {
+                        $processed++;
+                    } else {
+                        $errors[] = "❌ ردیف $rowNum (کد ملی $national_id): " . $result['error'];
+                        $skipped++;
+                    }
                 }
                 $db->commit();
                 $msgs[] = ['type'=>'success', 'text'=>"✅ پرداخت‌های خودکار (Excel): پردازش شده: $processed | رد شده: $skipped"];
@@ -220,52 +225,6 @@ if ($isAdmin && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['import_pa
 }
 
 // ─── ایمپورت اقساط از CSV ───
-if ($isAdmin && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['import_tuition'])) {
-    if (!empty($_FILES['tuition_csv']['tmp_name'])) {
-        $db   = getDB();
-        $file = fopen($_FILES['tuition_csv']['tmp_name'], 'r');
-        $bom  = fread($file, 3);
-        if ($bom !== "\xEF\xBB\xBF") rewind($file);
-
-        $inserted = $updated = $skipped = 0;
-        $rowNum = 0;
-        while (($row = fgetcsv($file)) !== false) {
-            $rowNum++;
-            if ($rowNum === 1 && (trim($row[0]) === 'national_id' || trim($row[0]) === 'کد_ملی')) continue;
-            if (count($row) < 3) { $skipped++; continue; }
-
-            $national_id    = trim($row[0]);
-            $installment_no = (int)trim($row[1]);
-            $amount         = (int)str_replace([',', '،'], '', trim($row[2]));
-            $due_date       = trim($row[3] ?? '');
-            $paid_amount    = (int)str_replace([',', '،'], '', trim($row[4] ?? 0));
-            $paid_date      = trim($row[5] ?? '');
-            $status         = trim($row[6] ?? 'unpaid');
-            if (!in_array($status, ['paid','partial','unpaid'])) $status = 'unpaid';
-
-            if (!$national_id || !$installment_no) { $skipped++; continue; }
-
-            // بررسی وجود رکورد
-            $check = $db->prepare("SELECT id FROM tuition WHERE national_id=? AND installment_no=? AND academic_year=?");
-            $check->execute([$national_id, $installment_no, $active_year]);
-            $existing = $check->fetch();
-
-            if ($existing) {
-                $db->prepare("UPDATE tuition SET amount=?,due_date=?,paid_amount=?,paid_date=?,status=? WHERE national_id=? AND installment_no=? AND academic_year=?")
-                   ->execute([$amount,$due_date,$paid_amount,$paid_date ?: null,$status,$national_id,$installment_no,$active_year]);
-                $updated++;
-            } else {
-                $db->prepare("INSERT INTO tuition (national_id,installment_no,amount,due_date,paid_amount,paid_date,status,academic_year) VALUES (?,?,?,?,?,?,?,?)")
-                   ->execute([$national_id,$installment_no,$amount,$due_date,$paid_amount,$paid_date ?: null,$status,$active_year]);
-                $inserted++;
-            }
-        }
-        fclose($file);
-        $msgs[] = ['type'=>'success', 'text'=>"✅ اقساط (CSV): وارد شده: $inserted | به‌روز: $updated | رد شده: $skipped"];
-    } else {
-        $msgs[] = ['type'=>'error', 'text'=>'❌ فایل CSV انتخاب نشده.'];
-    }
-}
 
 // ─── ایمپورت اقساط از Excel ───
 if ($isAdmin && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['import_tuition_excel'])) {
@@ -701,8 +660,12 @@ if ($isAdmin && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register_
     $pay_date = ($py && $pm && $pd) ? sprintf("%04d/%02d/%02d", $py, $pm, $pd) : '';
 
     if ($pay_amount > 0) {
-        distributePayment($db, $national_id, $active_year, $pay_amount, $pay_date, 'manual');
-        $msgs[] = ['type'=>'success', 'text'=>'✅ مبلغ پرداختی ثبت و بین اقساط توزیع شد.'];
+        $result = distributePayment($db, $national_id, $active_year, $pay_amount, $pay_date, 'manual');
+        if ($result['success']) {
+            $msgs[] = ['type'=>'success', 'text'=>'✅ مبلغ پرداختی ثبت و بین اقساط توزیع شد.'];
+        } else {
+            $msgs[] = ['type'=>'error', 'text'=>$result['error']];
+        }
     }
 }
 
@@ -893,9 +856,12 @@ if ($isAdmin && isset($_GET['export_excel'])) {
 
     $tables = [
         'users' => 'کاربران',
-        'tuition' => 'اقساط',
         'student_profiles' => 'پروفایل دانش‌آموزان',
-        'news' => 'اخبار'
+        'staff_profiles' => 'پروفایل کارکنان',
+        'tuition' => 'اقساط شهریه',
+        'payment_logs' => 'لاگ پرداختی‌ها',
+        'exams' => 'امتحانات',
+        'scores' => 'نمرات'
     ];
 
     foreach ($tables as $tbl => $label) {
@@ -1356,28 +1322,6 @@ tbody td { padding:11px 14px; font-size:.88rem; }
 
   </form>
 </div>
-  <!-- ایمپورت اقساط -->
-  <div class="card">
-    <h3>💳 وارد کردن اقساط شهریه از فایل CSV</h3>
-    <form method="POST" enctype="multipart/form-data">
-      <div class="field">
-        <label>فایل CSV اقساط</label>
-        <input type="file" name="tuition_csv" accept=".csv">
-      </div>
-      <button type="submit" name="import_tuition" class="btn-primary">آپلود و وارد کردن</button>
-    </form>
-    <div class="guide">
-      <strong>فرمت فایل CSV اقساط (۷ ستون):</strong><br>
-      <code>کد_ملی , شماره_قسط , مبلغ , تاریخ_سررسید , پرداخت_شده , تاریخ_پرداخت , وضعیت</code><br><br>
-      <strong>مثال:</strong><br>
-      <code>1234567890,1,5000000,1403/07/01,5000000,1403/06/28,paid</code><br><br>
-      <strong>مقادیر وضعیت:</strong>
-      <code>paid</code> پرداخت شده &nbsp;|&nbsp;
-      <code>partial</code> ناقص &nbsp;|&nbsp;
-      <code>unpaid</code> پرداخت نشده<br>
-      🔄 اگر کد ملی + شماره قسط قبلاً موجود بود، به‌روز می‌شود.
-    </div>
-  </div>
 
   <!-- ایمپورت اقساط اکسل -->
   <div class="card">
