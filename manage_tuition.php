@@ -36,73 +36,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register_payment_auto
     $pay_date = ($py && $pm && $pd) ? sprintf("%04d/%02d/%02d", $py, $pm, $pd) : '';
 
     if ($pay_amount > 0) {
-        $stmt = $db->prepare("SELECT * FROM tuition WHERE national_id=? AND academic_year=? AND status != 'paid' ORDER BY installment_no ASC");
-        $stmt->execute([$national_id, $active_year]);
-        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
-        $remaining = $pay_amount;
-        foreach ($rows as $row) {
-            if ($remaining <= 0) break;
-            $needed = $row['amount'] - $row['paid_amount'];
-            if ($needed <= 0) continue;
-            if ($remaining >= $needed) {
-                $new_paid = $row['amount'];
-                $new_status = 'paid';
-                $remaining -= $needed;
-            } else {
-                $new_paid = $row['paid_amount'] + $remaining;
-                $new_status = 'partial';
-                $remaining = 0;
-            }
-            $db->prepare("UPDATE tuition SET paid_amount=?, status=?, paid_date=? WHERE id=?")
-               ->execute([$new_paid, $new_status, $pay_date ?: null, $row['id']]);
+        $result = distributePayment($db, $national_id, $active_year, $pay_amount, $pay_date, 'manual');
+        if ($result['success']) {
+            $msgs[] = ['type'=>'success', 'text'=>'✅ مبلغ پرداختی ثبت و بین اقساط توزیع شد.'];
+        } else {
+            $msgs[] = ['type'=>'error', 'text'=>$result['error']];
         }
-        $msgs[] = ['type'=>'success', 'text'=>'✅ مبلغ پرداختی بین اقساط توزیع شد.'];
-    }
-}
-
-// ویرایش قسط
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['edit_tuition_row'])) {
-    $id = (int)$_POST['tuition_id'];
-    $installment_no = (int)$_POST['installment_no'];
-    $amount = (int)str_replace(',', '', $_POST['amount']);
-    $due_y = $_POST['due_y'] ?? '';
-    $due_m = $_POST['due_m'] ?? '';
-    $due_d = $_POST['due_d'] ?? '';
-    $due_date = ($due_y && $due_m && $due_d) ? sprintf("%04d/%02d/%02d", $due_y, $due_m, $due_d) : '';
-    $paid_amount = (int)str_replace(',', '', $_POST['paid_amount']);
-    $paid_y = $_POST['paid_y'] ?? '';
-    $paid_m = $_POST['paid_m'] ?? '';
-    $paid_d = $_POST['paid_d'] ?? '';
-    $paid_date = ($paid_y && $paid_m && $paid_d) ? sprintf("%04d/%02d/%02d", $paid_y, $paid_m, $paid_d) : '';
-    $status = $_POST['status'];
-
-    $stmt = $db->prepare("UPDATE tuition SET installment_no=?, amount=?, due_date=?, paid_amount=?, paid_date=?, status=? WHERE id=?");
-    $stmt->execute([$installment_no, $amount, $due_date, $paid_amount, $paid_date ?: null, $status, $id]);
-    $msgs[] = ['type'=>'success', 'text'=>'✅ قسط ویرایش شد.'];
-}
-
-// افزودن قسط
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_tuition_manual'])) {
-    $national_id = trim($_POST['national_id'] ?? '');
-    $installment_no = (int)($_POST['installment_no'] ?? 0);
-    $amount = (int)str_replace(',', '', $_POST['amount'] ?? 0);
-    $due_y = $_POST['due_y'] ?? '';
-    $due_m = $_POST['due_m'] ?? '';
-    $due_d = $_POST['due_d'] ?? '';
-    $due_date = ($due_y && $due_m && $due_d) ? sprintf("%04d/%02d/%02d", $due_y, $due_m, $due_d) : '';
-    $paid_amount = (int)str_replace(',', '', $_POST['paid_amount'] ?? 0);
-    $paid_y = $_POST['paid_y'] ?? '';
-    $paid_m = $_POST['paid_m'] ?? '';
-    $paid_d = $_POST['paid_d'] ?? '';
-    $paid_date = ($paid_y && $paid_m && $paid_d) ? sprintf("%04d/%02d/%02d", $paid_y, $paid_m, $paid_d) : '';
-    $status = trim($_POST['status'] ?? 'unpaid');
-
-    if (!$national_id || !$installment_no || !$amount) {
-        $msgs[] = ['type' => 'error', 'text' => '❌ اطلاعات قسط ناقص است.'];
-    } else {
-        $stmt = $db->prepare("INSERT INTO tuition (national_id, installment_no, amount, due_date, paid_amount, paid_date, status, academic_year) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
-        $stmt->execute([$national_id, $installment_no, $amount, $due_date, $paid_amount, $paid_date ?: null, $status, $active_year]);
-        $msgs[] = ['type' => 'success', 'text' => '✅ قسط شهریه ثبت شد.'];
     }
 }
 
@@ -396,39 +335,20 @@ input[type=text], select {
                     </tr>
                 </thead>
                 <tbody>
-                    <?php foreach ($student_tuition as $row): $fId = "f_".$row['id']; ?>
+                    <?php foreach ($student_tuition as $row): ?>
                     <tr>
-                        <form id="<?= $fId ?>" method="POST">
-                            <input type="hidden" name="tuition_id" value="<?= $row['id'] ?>">
-                            <input type="hidden" name="edit_tuition_row" value="1">
-                        </form>
-                        <td><input form="<?= $fId ?>" type="text" name="installment_no" value="<?= $row['installment_no'] ?>" style="width:40px; padding:5px;"></td>
-                        <td><input form="<?= $fId ?>" type="text" name="amount" value="<?= number_format($row['amount']) ?>" style="width:100px; padding:5px;"></td>
-                        <td><input form="<?= $fId ?>" type="text" name="paid_amount" value="<?= number_format($row['paid_amount']) ?>" style="width:100px; padding:5px;"></td>
+                        <td><?= to_persian_num($row['installment_no']) ?></td>
+                        <td><?= to_persian_num(number_format($row['amount'])) ?></td>
+                        <td style="color:var(--green); font-weight:bold;"><?= to_persian_num(number_format($row['paid_amount'])) ?></td>
+                        <td><?= to_persian_num($row['due_date'] ?: '---') ?></td>
+                        <td><?= to_persian_num($row['paid_date'] ?: '---') ?></td>
                         <td>
-                            <?php list($dy,$dm,$dd) = explode('/', $row['due_date'] ?: '//'); ?>
-                            <div style="display:flex; gap:2px; direction:rtl;">
-                                <select form="<?= $fId ?>" name="due_d" style="padding:2px; font-size:0.8rem;"><?php for($i=1; $i<=31; $i++) echo "<option value='".sprintf("%02d",$i)."' ".((int)$dd==$i?'selected':'').">$i</option>"; ?></select>
-                                <select form="<?= $fId ?>" name="due_m" style="padding:2px; font-size:0.8rem;"><?php for($i=1; $i<=12; $i++) echo "<option value='".sprintf("%02d",$i)."' ".((int)$dm==$i?'selected':'').">$i</option>"; ?></select>
-                                <select form="<?= $fId ?>" name="due_y" style="padding:2px; font-size:0.8rem;"><?php foreach(['1404','1405','1406'] as $y) echo "<option value='$y' ".($dy==$y?'selected':'').">$y</option>"; ?></select>
-                            </div>
+                            <?php
+                                $st_labels = ['paid'=>'پرداخت شده','partial'=>'ناقص','unpaid'=>'پرداخت نشده'];
+                                echo $st_labels[$row['status']] ?? $row['status'];
+                            ?>
                         </td>
-                        <td>
-                            <?php list($py,$pm,$pd) = explode('/', $row['paid_date'] ?: '//'); ?>
-                            <div style="display:flex; gap:2px; direction:rtl;">
-                                <select form="<?= $fId ?>" name="paid_d" style="padding:2px; font-size:0.8rem;"><?php for($i=1; $i<=31; $i++) echo "<option value='".sprintf("%02d",$i)."' ".((int)$pd==$i?'selected':'').">$i</option>"; ?></select>
-                                <select form="<?= $fId ?>" name="paid_m" style="padding:2px; font-size:0.8rem;"><?php for($i=1; $i<=12; $i++) echo "<option value='".sprintf("%02d",$i)."' ".((int)$pm==$i?'selected':'').">$i</option>"; ?></select>
-                                <select form="<?= $fId ?>" name="paid_y" style="padding:2px; font-size:0.8rem;"><?php foreach(['1404','1405','1406'] as $y) echo "<option value='$y' ".($py==$y?'selected':'').">$y</option>"; ?></select>
-                            </div>
-                        </td>
-                        <td>
-                            <select form="<?= $fId ?>" name="status" style="padding:5px; font-size:0.8rem;">
-                                <option value="unpaid" <?= $row['status']=='unpaid'?'selected':'' ?>>پرداخت نشده</option>
-                                <option value="partial" <?= $row['status']=='partial'?'selected':'' ?>>ناقص</option>
-                                <option value="paid" <?= $row['status']=='paid'?'selected':'' ?>>پرداخت شده</option>
-                            </select>
-                        </td>
-                        <td><button form="<?= $fId ?>" type="submit" class="btn-sm" style="background:var(--green); padding:5px 10px;">💾</button></td>
+                        <td>---</td>
                     </tr>
                     <?php endforeach; ?>
                 </tbody>
@@ -436,23 +356,6 @@ input[type=text], select {
         </div>
     </div>
 
-    <div class="card">
-        <h3>➕ افزودن قسط جدید برای این دانش‌آموز</h3>
-        <form method="POST">
-            <input type="hidden" name="national_id" value="<?= htmlspecialchars($target_user) ?>">
-            <div class="field"><label>شماره قسط</label><input type="text" name="installment_no"></div>
-            <div class="field"><label>مبلغ</label><input type="text" name="amount"></div>
-            <div class="field">
-                <label>تاریخ سررسید</label>
-                <div style="display:flex; gap:5px; direction:rtl;">
-                    <select name="due_d" style="flex:1;"><?php for($i=1; $i<=31; $i++) echo "<option value='$i'>$i</option>"; ?></select>
-                    <select name="due_m" style="flex:1;"><?php for($i=1; $i<=12; $i++) echo "<option value='$i'>$i</option>"; ?></select>
-                    <select name="due_y" style="flex:1;"><option value="1404">1404</option><option value="1405" selected>1405</option><option value="1406">1406</option></select>
-                </div>
-            </div>
-            <button type="submit" name="add_tuition_manual" class="btn-primary">افزودن قسط</button>
-        </form>
-    </div>
     <div style="text-align:center;"><a href="manage_tuition.php" class="btn-sm" style="background:var(--gray); text-decoration:none;">← بازگشت به لیست</a></div>
     <?php endif; ?>
 

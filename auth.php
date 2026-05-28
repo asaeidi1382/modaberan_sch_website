@@ -134,6 +134,26 @@ function getDB() {
             key   TEXT PRIMARY KEY,
             value TEXT
         )");
+
+        // جدول لاگ پرداختی‌ها
+        $db->exec("CREATE TABLE IF NOT EXISTS payment_logs (
+            id              INTEGER PRIMARY KEY AUTOINCREMENT,
+            national_id     TEXT NOT NULL,
+            academic_year   TEXT NOT NULL,
+            amount          INTEGER NOT NULL,
+            payment_date    TEXT,
+            source          TEXT, -- 'excel' or 'manual'
+            created_at      DATETIME DEFAULT CURRENT_TIMESTAMP
+        )");
+
+        // جزئیات لاگ پرداختی‌ها (ارتباط با اقساط)
+        $db->exec("CREATE TABLE IF NOT EXISTS payment_log_details (
+            id              INTEGER PRIMARY KEY AUTOINCREMENT,
+            log_id          INTEGER NOT NULL,
+            tuition_id      INTEGER NOT NULL,
+            amount_applied  INTEGER NOT NULL,
+            FOREIGN KEY (log_id) REFERENCES payment_logs(id) ON DELETE CASCADE
+        )");
         
         // مقدار پیش‌فرض سال تحصیلی
         $stmt = $db->query("SELECT value FROM settings WHERE key = 'active_year'");
@@ -456,4 +476,118 @@ function handleProfileImageUpload($file, $username) {
     imagedestroy($dst);
 
     return $target;
+}
+
+/**
+ * توزیع مبلغ پرداختی بین اقساط و ثبت در لاگ
+ */
+function distributePayment($db, $national_id, $academic_year, $amount, $payment_date, $source = 'manual') {
+    if ($amount <= 0) return ['success' => false, 'error' => 'مبلغ باید بیشتر از صفر باشد.'];
+
+    // ۰. چک کردن سقف بدهی
+    $stDebt = $db->prepare("SELECT SUM(amount - paid_amount) as total_debt FROM tuition WHERE national_id = ? AND academic_year = ?");
+    $stDebt->execute([$national_id, $academic_year]);
+    $total_debt = (int)$stDebt->fetchColumn();
+
+    if ($amount > $total_debt) {
+        return ['success' => false, 'error' => '❌ مبلغ پرداختی بیشتر از کل بدهی دانش‌آموز است. (مانده بدهی: ' . number_format($total_debt) . ' تومان)'];
+    }
+
+    // ۱. ثبت در جدول لاگ
+    $stmt = $db->prepare("INSERT INTO payment_logs (national_id, academic_year, amount, payment_date, source) VALUES (?, ?, ?, ?, ?)");
+    $stmt->execute([$national_id, $academic_year, $amount, $payment_date, $source]);
+    $log_id = $db->lastInsertId();
+
+    // ۲. واکشی اقساط پرداخت نشده
+    $stmt = $db->prepare("SELECT * FROM tuition WHERE national_id=? AND academic_year=? AND status != 'paid' ORDER BY installment_no ASC");
+    $stmt->execute([$national_id, $academic_year]);
+    $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    $remaining = $amount;
+    foreach ($rows as $row) {
+        if ($remaining <= 0) break;
+        $needed = $row['amount'] - $row['paid_amount'];
+        if ($needed <= 0) continue;
+
+        $applied = 0;
+        if ($remaining >= $needed) {
+            $applied = $needed;
+            $new_paid = $row['amount'];
+            $new_status = 'paid';
+            $remaining -= $needed;
+        } else {
+            $applied = $remaining;
+            $new_paid = $row['paid_amount'] + $remaining;
+            $new_status = 'partial';
+            $remaining = 0;
+        }
+
+        // بروزرسانی قسط
+        $db->prepare("UPDATE tuition SET paid_amount=?, status=?, paid_date=? WHERE id=?")
+           ->execute([$new_paid, $new_status, $payment_date ?: null, $row['id']]);
+
+        // ثبت جزئیات لاگ
+        $db->prepare("INSERT INTO payment_log_details (log_id, tuition_id, amount_applied) VALUES (?, ?, ?)")
+           ->execute([$log_id, $row['id'], $applied]);
+    }
+    return ['success' => true, 'log_id' => $log_id];
+}
+
+/**
+ * حذف یک لاگ پرداختی و بازگشت مبالغ اقساط به حالت قبل
+ */
+function deletePaymentLog($db, $log_id) {
+    // ۱. واکشی جزئیات لاگ برای کسر مبالغ
+    $stmt = $db->prepare("SELECT * FROM payment_log_details WHERE log_id = ?");
+    $stmt->execute([$log_id]);
+    $details = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    foreach ($details as $det) {
+        $tuition_id = $det['tuition_id'];
+        $amount_applied = $det['amount_applied'];
+
+        // واکشی وضعیت فعلی قسط
+        $st = $db->prepare("SELECT * FROM tuition WHERE id = ?");
+        $st->execute([$tuition_id]);
+        $t_row = $st->fetch(PDO::FETCH_ASSOC);
+
+        if ($t_row) {
+            $new_paid = max(0, $t_row['paid_amount'] - $amount_applied);
+
+            // محاسبه وضعیت جدید
+            $new_status = 'unpaid';
+            if ($new_paid > 0) {
+                $new_status = ($new_paid >= $t_row['amount']) ? 'paid' : 'partial';
+            }
+
+            // اگر مبلغ پرداختی صفر شد، تاریخ پرداخت هم پاک شود (اختیاری)
+            $new_date = ($new_paid <= 0) ? null : $t_row['paid_date'];
+
+            $db->prepare("UPDATE tuition SET paid_amount=?, status=?, paid_date=? WHERE id=?")
+               ->execute([$new_paid, $new_status, $new_date, $tuition_id]);
+        }
+    }
+
+    // ۲. حذف خود لاگ (باعث حذف دیتای details هم می‌شود اگر ON DELETE CASCADE باشد، اما محض احتیاط دستی هم می‌زنیم)
+    $db->prepare("DELETE FROM payment_log_details WHERE log_id = ?")->execute([$log_id]);
+    $db->prepare("DELETE FROM payment_logs WHERE id = ?")->execute([$log_id]);
+}
+
+/**
+ * همگام‌سازی وضعیت قسط بر اساس مبلغ پرداختی و مبلغ کل
+ */
+function syncTuitionRow($db, $tuition_id) {
+    $stmt = $db->prepare("SELECT amount, paid_amount FROM tuition WHERE id = ?");
+    $stmt->execute([$tuition_id]);
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+    if (!$row) return;
+
+    $status = 'unpaid';
+    if ($row['paid_amount'] >= $row['amount']) {
+        $status = 'paid';
+    } elseif ($row['paid_amount'] > 0) {
+        $status = 'partial';
+    }
+
+    $db->prepare("UPDATE tuition SET status = ? WHERE id = ?")->execute([$status, $tuition_id]);
 }
