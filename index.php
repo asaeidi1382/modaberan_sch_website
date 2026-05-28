@@ -25,13 +25,13 @@ if ($isLoggedIn) {
   <title>دبیرستان دخترانه توانش — خانه دختران توانمند فردا</title>
 
       <!-- Preload Vazirmatn Fonts -->
-    <link rel="preload" href="https://tavanesh-sch.ir/fonts/Vazirmatn-ExtraLight.woff2" as="font" type="font/woff2" crossorigin="">
-    <link rel="preload" href="https://tavanesh-sch.ir/fonts/Vazirmatn-Light.woff2" as="font" type="font/woff2" crossorigin="">
-    <link rel="preload" href="https://tavanesh-sch.ir/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin="">
-    <link rel="preload" href="https://tavanesh-sch.ir/fonts/Vazirmatn-Medium.woff2" as="font" type="font/woff2" crossorigin="">
-    <link rel="preload" href="https://tavanesh-sch.ir/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin="">
-    <link rel="preload" href="https://tavanesh-sch.ir/fonts/Vazirmatn-ExtraBold.woff2" as="font" type="font/woff2" crossorigin="">
-    <link rel="preload" href="https://tavanesh-sch.ir/fonts/Vazirmatn-Black.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preload" href="/fonts/Vazirmatn-ExtraLight.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preload" href="/fonts/Vazirmatn-Light.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preload" href="/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preload" href="/fonts/Vazirmatn-Medium.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preload" href="/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preload" href="/fonts/Vazirmatn-ExtraBold.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preload" href="/fonts/Vazirmatn-Black.woff2" as="font" type="font/woff2" crossorigin="">
     <style>
         @font-face {
             font-family: 'Vazirmatn';
@@ -534,6 +534,7 @@ if ($isLoggedIn) {
     <section class="slider" id="slider">
       <div class="slides" id="slides">
         <div class="slide"><img src="Images/slider/slide01.jpg" alt="اسلاید ۱"></div>
+
       </div>
       <button class="arrow prev" id="prevBtn">&lt;</button>
       <button class="arrow next" id="nextBtn">&gt;</button>
@@ -541,7 +542,7 @@ if ($isLoggedIn) {
     </section>
 
     <section class="quick-links">
-      <a class="quick-linkb" href="vlearning.html">مدرسه مجازی</a>
+      <a class="quick-link" href="vlearning.html">مدرسه مجازی</a>
       <a class="quick-link" href="news.php">اخبار توانش</a>
       <a class="quick-link" href="learning.html">محتواهای آموزشی</a>
       <a class="quick-link" href="teachers.html">کادر آموزشی</a>

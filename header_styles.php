@@ -1,11 +1,11 @@
 <!-- Preload Vazirmatn Fonts -->
-<link rel="preload" href="https://tavanesh-sch.ir/fonts/Vazirmatn-ExtraLight.woff2" as="font" type="font/woff2" crossorigin="">
-<link rel="preload" href="https://tavanesh-sch.ir/fonts/Vazirmatn-Light.woff2" as="font" type="font/woff2" crossorigin="">
-<link rel="preload" href="https://tavanesh-sch.ir/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin="">
-<link rel="preload" href="https://tavanesh-sch.ir/fonts/Vazirmatn-Medium.woff2" as="font" type="font/woff2" crossorigin="">
-<link rel="preload" href="https://tavanesh-sch.ir/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin="">
-<link rel="preload" href="https://tavanesh-sch.ir/fonts/Vazirmatn-ExtraBold.woff2" as="font" type="font/woff2" crossorigin="">
-<link rel="preload" href="https://tavanesh-sch.ir/fonts/Vazirmatn-Black.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-ExtraLight.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-Light.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-Medium.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-ExtraBold.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-Black.woff2" as="font" type="font/woff2" crossorigin="">
 <style>
     @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-ExtraLight.woff2') format('woff2'); font-weight: 200; font-style: normal; font-display: swap; }
     @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-Light.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }

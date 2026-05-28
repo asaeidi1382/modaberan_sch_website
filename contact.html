@@ -5,7 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>تماس با ما | دبیرستان دخترانه توانش</title>
   <link rel="stylesheet" href="css/style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <!-- Preload Vazirmatn Fonts -->
+<link rel="preload" href="/fonts/Vazirmatn-ExtraLight.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-Light.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-Medium.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-ExtraBold.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/Vazirmatn-Black.woff2" as="font" type="font/woff2" crossorigin="">
+<style>
+    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-ExtraLight.woff2') format('woff2'); font-weight: 200; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-Light.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-ExtraBold.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-Black.woff2') format('woff2'); font-weight: 900; font-style: normal; font-display: swap; }
+</style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     :root { --turquoise-50:#e0f7fa; --turquoise-100:#b2ebf2; --turquoise-300:#4dd0e1; --turquoise-500:#00bcd4; --turquoise-600:#00acc1; --turquoise-700:#0097a7; --turquoise-900:#006064; }
@@ -44,7 +60,7 @@
     <h1>دبیرستان دخترانه توانش</h1>
     <nav>
       <ul>
-        <li><a href="index.html">صفحه اصلی</a></li>
+        <li><a href="index.php">صفحه اصلی</a></li>
         <li><a href="about.html">معرفی مدرسه</a></li>
         <li><a href="staff.html">کادر اجرایی</a></li>
         <li><a href="teachers.html">دبیران</a></li>
@@ -57,7 +73,7 @@
   </header>
 
   <main>
-    <a href="index.html" class="back-home"><i class="fas fa-home"></i> برگشت به صفحه اصلی</a>
+    <a href="index.php" class="back-home"><i class="fas fa-home"></i> برگشت به صفحه اصلی</a>
     <h2>تماس با ما</h2>
 
     <div class="contact-container">

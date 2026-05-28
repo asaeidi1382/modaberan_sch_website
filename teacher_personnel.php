@@ -6,6 +6,7 @@ if ($_SESSION['role'] !== 'teacher') die('دسترسی محدود شده است.
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+  <?php include 'header_styles.php'; ?>
 <meta charset="UTF-8">
 <title>اطلاعات پرسنلی</title>
 <style>body{font-family:Vazirmatn,sans-serif; padding:20px;}</style>
