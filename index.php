@@ -375,6 +375,36 @@ if ($isLoggedIn) {
       box-shadow: 0 25px 50px rgba(25,184,194,0.4);
     }
 
+    .btn-preregister {
+      background: #B0C4DE !important;
+      color: #0f3d42 !important;
+    }
+    .btn-vlearning {
+      background: #1fbda0 !important;
+      color: #fff !important;
+    }
+
+    .shining-btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .shining-btn::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -100%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(to right, transparent, rgba(255,255,255,0.4), transparent);
+      transform: rotate(30deg);
+      animation: shine 2s infinite;
+    }
+    @keyframes shine {
+      0% { left: -100%; }
+      20% { left: 100%; }
+      100% { left: 100%; }
+    }
+
     footer{
       margin-top:36px; background:#fff; border-radius:22px; padding:32px;
       box-shadow: var(--shadow-lg);
@@ -542,10 +572,10 @@ if ($isLoggedIn) {
     </section>
 
     <section class="quick-links">
-      <a class="quick-link" href="vlearning.html">مدرسه مجازی</a>
+      <a class="quick-link shining-btn btn-vlearning" href="vlearning.html">مدرسه مجازی</a>
       <a class="quick-link" href="news.php">اخبار توانش</a>
       <a class="quick-link" href="learning.html">محتواهای آموزشی</a>
-      <a class="quick-link" href="teachers.html">کادر آموزشی</a>
+      <a class="quick-link shining-btn btn-preregister" href="pre-register.php">پیش ثبت نام دانش آموزان جدید</a>
     </section>
 
     <footer>
