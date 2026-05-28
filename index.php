@@ -575,7 +575,7 @@ if ($isLoggedIn) {
       <a class="quick-link shining-btn btn-vlearning" href="vlearning.html">مدرسه مجازی</a>
       <a class="quick-link" href="news.php">اخبار توانش</a>
       <a class="quick-link" href="learning.html">محتواهای آموزشی</a>
-      <a class="quick-link shining-btn btn-preregister" href="pre-register.php">پیش ثبت نام دانش آموزان جدید</a>
+      <a class="quick-link shining-btn btn-preregister" href="pre-register.php">پیش ثبت نام</a>
     </section>
 
     <footer>
