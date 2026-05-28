@@ -198,36 +198,7 @@ if ($isAdmin && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['import_pa
                     $stmt->execute([$national_id, $active_year]);
                     $tuition_rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-                    $total_debt = 0;
-                    foreach ($tuition_rows as $t_row) {
-                        $total_debt += ($t_row['amount'] - $t_row['paid_amount']);
-                    }
-
-                    if ($pay_amount > $total_debt) {
-                        $excess = number_format($pay_amount - $total_debt);
-                        $errors[] = "❌ ردیف $rowNum: مبلغ وارد شده برای کاربر «{$fullName}» بیشتر از اقساط تعریف شده برای ایشان است (مبلغ مازاد: $excess تومان).";
-                        $skipped++;
-                        continue;
-                    }
-
-                    $remaining = $pay_amount;
-                    foreach ($tuition_rows as $t_row) {
-                        if ($remaining <= 0) break;
-                        $needed = $t_row['amount'] - $t_row['paid_amount'];
-                        if ($needed <= 0) continue;
-
-                        if ($remaining >= $needed) {
-                            $new_paid = $t_row['amount'];
-                            $new_status = 'paid';
-                            $remaining -= $needed;
-                        } else {
-                            $new_paid = $t_row['paid_amount'] + $remaining;
-                            $new_status = 'partial';
-                            $remaining = 0;
-                        }
-                        $db->prepare("UPDATE tuition SET paid_amount=?, status=?, paid_date=? WHERE id=?")
-                           ->execute([$new_paid, $new_status, $pay_date, $t_row['id']]);
-                    }
+                    distributePayment($db, $national_id, $active_year, $pay_amount, $pay_date, 'excel');
                     $processed++;
                 }
                 $db->commit();
@@ -604,18 +575,11 @@ if ($isAdmin && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['edit_tuit
     $due_d = $_POST['due_d'] ?? '';
     $due_date = ($due_y && $due_m && $due_d) ? sprintf("%04d/%02d/%02d", $due_y, $due_m, $due_d) : '';
 
-    $paid_amount = (int)str_replace(',', '', $_POST['paid_amount']);
+    $stmt = $db->prepare("UPDATE tuition SET installment_no=?, amount=?, due_date=? WHERE id=?");
+    $stmt->execute([$installment_no, $amount, $due_date, $id]);
 
-    // تاریخ پرداخت
-    $paid_y = $_POST['paid_y'] ?? '';
-    $paid_m = $_POST['paid_m'] ?? '';
-    $paid_d = $_POST['paid_d'] ?? '';
-    $paid_date = ($paid_y && $paid_m && $paid_d) ? sprintf("%04d/%02d/%02d", $paid_y, $paid_m, $paid_d) : '';
+    syncTuitionRow($db, $id);
 
-    $status = $_POST['status'];
-
-    $stmt = $db->prepare("UPDATE tuition SET installment_no=?,  amount=?, due_date=?, paid_amount=?, paid_date=?, status=? WHERE id=?");
-    $stmt->execute([$installment_no,  $amount, $due_date, $paid_amount, $paid_date ?: null, $status, $id]);
     $msgs[] = ['type'=>'success', 'text'=>'✅ قسط ویرایش شد.'];
 }
 
@@ -737,28 +701,16 @@ if ($isAdmin && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register_
     $pay_date = ($py && $pm && $pd) ? sprintf("%04d/%02d/%02d", $py, $pm, $pd) : '';
 
     if ($pay_amount > 0) {
-        $stmt = $db->prepare("SELECT * FROM tuition WHERE national_id=? AND academic_year=? AND status != 'paid' ORDER BY installment_no ASC");
-        $stmt->execute([$national_id, $active_year]);
-        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
-        $remaining = $pay_amount;
-        foreach ($rows as $row) {
-            if ($remaining <= 0) break;
-            $needed = $row['amount'] - $row['paid_amount'];
-            if ($needed <= 0) continue;
-            if ($remaining >= $needed) {
-                $new_paid = $row['amount'];
-                $new_status = 'paid';
-                $remaining -= $needed;
-            } else {
-                $new_paid = $row['paid_amount'] + $remaining;
-                $new_status = 'partial';
-                $remaining = 0;
-            }
-            $db->prepare("UPDATE tuition SET paid_amount=?, status=?, paid_date=? WHERE id=?")
-               ->execute([$new_paid, $new_status, $pay_date ?: null, $row['id']]);
-        }
-        $msgs[] = ['type'=>'success', 'text'=>'✅ مبلغ پرداختی بین اقساط توزیع شد.'];
+        distributePayment($db, $national_id, $active_year, $pay_amount, $pay_date, 'manual');
+        $msgs[] = ['type'=>'success', 'text'=>'✅ مبلغ پرداختی ثبت و بین اقساط توزیع شد.'];
     }
+}
+
+// ─── مدیریت لاگ‌های پرداختی ───
+if ($isAdmin && $_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['delete_payment_log'])) {
+    $db = getDB();
+    deletePaymentLog($db, (int)$_GET['delete_payment_log']);
+    $msgs[] = ['type'=>'success', 'text'=>'✅ لاگ پرداختی حذف و مبالغ اقساط بازگردانی شدند.'];
 }
 
 
@@ -1179,6 +1131,7 @@ tbody td { padding:11px 14px; font-size:.88rem; }
     <a href="?tab=students"  class="tab <?= $tab==='students'  ?'active':'' ?>">👩‍🎓 لیست دانش‌آموزان (<?= to_persian_num(count($students)) ?>)</a>
     <a href="?tab=staff"     class="tab <?= $tab==='staff'     ?'active':'' ?>">👥 مدیریت کارکنان (<?= to_persian_num(count($staff)) ?>)</a>
     <a href="?tab=exams"     class="tab <?= $tab==='exams'     ?'active':'' ?>">📝 مدیریت نمرات و امتحانات</a>
+    <a href="?tab=payment_logs" class="tab <?= $tab==='payment_logs' ?'active':'' ?>">💰 لاگ‌های پرداختی</a>
     <a href="?tab=debtors"   class="tab <?= $tab==='debtors'   ?'active':'' ?>">📉 لیست بدهکاران</a>
     <a href="?tab=news"      class="tab <?= $tab==='news'      ?'active':'' ?>">📰 مدیریت اخبار</a>
   </div>
@@ -1673,7 +1626,7 @@ tbody td { padding:11px 14px; font-size:.88rem; }
               <input form="<?= $formId ?>" type="text" name="installment_no" value="<?= $row['installment_no'] ?>" style="width:40px; padding:5px;">
             </td>
             <td><input form="<?= $formId ?>" type="text" name="amount" value="<?= number_format($row['amount']) ?>" style="width:100px; padding:5px;"></td>
-            <td><input form="<?= $formId ?>" type="text" name="paid_amount" value="<?= number_format($row['paid_amount']) ?>" style="width:100px; padding:5px;"></td>
+            <td style="background:#f9f9f9; color:var(--green); font-weight:bold;"><?= to_persian_num(number_format($row['paid_amount'])) ?></td>
             <td>
                 <?php
                     $d_y = $d_m = $d_d = "";
@@ -1696,34 +1649,12 @@ tbody td { padding:11px 14px; font-size:.88rem; }
                     </select>
                 </div>
             </td>
-            <td>
-                <?php
-                    $p_y = $p_m = $p_d = "";
-                    if (!empty($row['paid_date'])) {
-                        list($p_y, $p_m, $p_d) = explode('/', $row['paid_date']);
-                    }
-                ?>
-                <div style="display:flex; gap:2px; direction:rtl;">
-                    <select form="<?= $formId ?>" name="paid_d" style="font-size:0.9rem; padding:2px; font-family:Vazirmatn;">
-                        <option value="">روز</option>
-                        <?php for($i=1; $i<=31; $i++) echo "<option value='".sprintf("%02d",$i)."' ".((int)$p_d==$i?'selected':'').">$i</option>"; ?>
-                    </select>
-                    <select form="<?= $formId ?>" name="paid_m" style="font-size:0.9rem; padding:2px; font-family:Vazirmatn;">
-                        <option value="">ماه</option>
-                        <?php for($i=1; $i<=12; $i++) echo "<option value='".sprintf("%02d",$i)."' ".((int)$p_m==$i?'selected':'').">$i</option>"; ?>
-                    </select>
-                    <select form="<?= $formId ?>" name="paid_y" style="font-size:0.9rem; padding:2px; font-family:Vazirmatn;">
-                        <option value="">سال</option>
-                        <?php foreach(['1404','1405','1406'] as $y) echo "<option value='$y' ".($p_y==$y?'selected':'').">$y</option>"; ?>
-                    </select>
-                </div>
-            </td>
-            <td>
-              <select form="<?= $formId ?>" name="status" style="padding:5px; border-radius:8px; font-family:Vazirmatn; font-size:0.8rem;">
-                <option value="unpaid" <?= $row['status']=='unpaid'?'selected':'' ?>>پرداخت نشده</option>
-                <option value="partial" <?= $row['status']=='partial'?'selected':'' ?>>ناقص</option>
-                <option value="paid" <?= $row['status']=='paid'?'selected':'' ?>>پرداخت شده</option>
-              </select>
+            <td style="background:#f9f9f9;"><?= to_persian_num($row['paid_date'] ?: '---') ?></td>
+            <td style="background:#f9f9f9;">
+              <?php
+                $st_labels = ['paid'=>'پرداخت شده','partial'=>'ناقص','unpaid'=>'پرداخت نشده'];
+                echo $st_labels[$row['status']] ?? $row['status'];
+              ?>
             </td>
             <td style="white-space: nowrap;">
               <button form="<?= $formId ?>" type="submit" class="btn-sm" style="background:var(--green)">ذخیره</button>
@@ -2321,6 +2252,79 @@ tbody td { padding:11px 14px; font-size:.88rem; }
       </table>
     </div>
   </div>
+
+  <?php elseif ($tab === 'payment_logs'):
+    $db = getDB();
+    $stmt = $db->prepare("SELECT pl.*, sp.first_name, sp.last_name
+                          FROM payment_logs pl
+                          LEFT JOIN student_profiles sp ON pl.national_id = sp.national_id AND pl.academic_year = sp.academic_year
+                          WHERE pl.academic_year = ?
+                          ORDER BY pl.created_at DESC");
+    $stmt->execute([$active_year]);
+    $payment_logs = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    ?>
+    <div class="card">
+        <h3>💰 تاریخچه و لاگ پرداختی‌ها (<?= to_persian_num(count($payment_logs)) ?> مورد)</h3>
+        <div class="field" style="margin-bottom: 20px;">
+            <input type="text" id="logSearch" placeholder="🔍 جستجوی نام یا کد ملی..." onkeyup="filterLogs()">
+        </div>
+        <div class="table-wrap">
+            <table id="logTable">
+                <thead>
+                    <tr>
+                        <th>نام دانش‌آموز</th>
+                        <th>کد ملی</th>
+                        <th>مبلغ (تومان)</th>
+                        <th>تاریخ پرداخت</th>
+                        <th>منبع</th>
+                        <th>زمان ثبت</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($payment_logs as $log): ?>
+                    <tr>
+                        <td><?= htmlspecialchars($log['first_name'] . ' ' . $log['last_name']) ?: '---' ?></td>
+                        <td><?= to_persian_num($log['national_id']) ?></td>
+                        <td style="font-weight:bold; color:var(--green);"><?= to_persian_num(number_format($log['amount'])) ?></td>
+                        <td><?= to_persian_num($log['payment_date']) ?></td>
+                        <td><?= $log['source'] === 'excel' ? '📁 اکسل' : '✍️ دستی' ?></td>
+                        <td style="font-size:0.8rem;"><?= to_persian_num(convert_to_jalali($log['created_at'])) ?></td>
+                        <td>
+                            <a href="?tab=payment_logs&delete_payment_log=<?= $log['id'] ?>"
+                               class="btn-del" onclick="return confirm('آیا از حذف این لاگ و بازگردانی مبالغ اطمینان دارید؟')">🗑️ حذف</a>
+                        </td>
+                    </tr>
+                    <?php endforeach; ?>
+                    <?php if (empty($payment_logs)): ?>
+                        <tr><td colspan="7" style="text-align:center; padding:30px;">هیچ لاگی ثبت نشده است.</td></tr>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+    function filterLogs() {
+        var input, filter, table, tr, td, i, txtValue;
+        input = document.getElementById("logSearch");
+        filter = input.value.toUpperCase();
+        table = document.getElementById("logTable");
+        tr = table.getElementsByTagName("tr");
+        for (i = 1; i < tr.length; i++) {
+            tr[i].style.display = "none";
+            tds = tr[i].getElementsByTagName("td");
+            for (var j = 0; j < 2; j++) { // جستجو در نام و کد ملی
+                if (tds[j]) {
+                    txtValue = tds[j].textContent || tds[j].innerText;
+                    if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                        tr[i].style.display = "";
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    </script>
 
   <?php elseif ($tab === 'news'):
     $db = getDB();
