@@ -1,100 +1,13 @@
-[Thu May 28 21:47:51 2026] PHP 8.3.6 Development Server (http://127.0.0.1:8000) started
-[Thu May 28 21:48:20 2026] 127.0.0.1:45912 Accepted
-[Thu May 28 21:48:20 2026] 127.0.0.1:45912 [200]: GET /pre-register.php
-[Thu May 28 21:48:20 2026] 127.0.0.1:45912 Closing
-[Thu May 28 21:48:20 2026] 127.0.0.1:45926 Accepted
-[Thu May 28 21:48:20 2026] 127.0.0.1:45926 [404]: GET /fonts/Vazirmatn-Regular.woff2 - No such file or directory
-[Thu May 28 21:48:20 2026] 127.0.0.1:45926 Closing
-[Thu May 28 21:48:20 2026] 127.0.0.1:45936 Accepted
-[Thu May 28 21:48:20 2026] 127.0.0.1:45952 Accepted
-[Thu May 28 21:48:20 2026] 127.0.0.1:45936 [404]: GET /fonts/Vazirmatn-Bold.woff2 - No such file or directory
-[Thu May 28 21:48:20 2026] 127.0.0.1:45936 Closing
-[Thu May 28 21:48:20 2026] 127.0.0.1:45952 [404]: GET /images/logo-Tw.png - No such file or directory
-[Thu May 28 21:48:20 2026] 127.0.0.1:45952 Closing
-[Thu May 28 21:49:40 2026] 127.0.0.1:43848 Accepted
-[Thu May 28 21:49:40 2026] 127.0.0.1:43848 [200]: HEAD /pre-register.php
-[Thu May 28 21:49:40 2026] 127.0.0.1:43848 Closing
-[Thu May 28 21:50:05 2026] 127.0.0.1:40244 Accepted
-[Thu May 28 21:50:05 2026] 127.0.0.1:40244 [200]: GET /pre-register.php
-[Thu May 28 21:50:05 2026] 127.0.0.1:40244 Closing
-[Thu May 28 21:50:05 2026] 127.0.0.1:40256 Accepted
-[Thu May 28 21:50:05 2026] 127.0.0.1:40268 Accepted
-[Thu May 28 21:50:05 2026] 127.0.0.1:40272 Accepted
-[Thu May 28 21:50:05 2026] 127.0.0.1:40256 [404]: GET /fonts/Vazirmatn-Regular.woff2 - No such file or directory
-[Thu May 28 21:50:05 2026] 127.0.0.1:40268 [404]: GET /fonts/Vazirmatn-Bold.woff2 - No such file or directory
-[Thu May 28 21:50:05 2026] 127.0.0.1:40272 [404]: GET /images/logo-Tw.png - No such file or directory
-[Thu May 28 21:50:05 2026] 127.0.0.1:40256 Closing
-[Thu May 28 21:50:05 2026] 127.0.0.1:40268 Closing
-[Thu May 28 21:50:05 2026] 127.0.0.1:40272 Closing
-[Thu May 28 21:50:14 2026] 127.0.0.1:33700 Accepted
-[Thu May 28 21:50:14 2026] 127.0.0.1:33700 [200]: POST /pre-register.php
-[Thu May 28 21:50:14 2026] 127.0.0.1:33700 Closing
-[Thu May 28 21:50:14 2026] 127.0.0.1:33706 Accepted
-[Thu May 28 21:50:14 2026] 127.0.0.1:33714 Accepted
-[Thu May 28 21:50:14 2026] 127.0.0.1:33706 [404]: GET /fonts/Vazirmatn-Regular.woff2 - No such file or directory
-[Thu May 28 21:50:14 2026] 127.0.0.1:33722 Accepted
-[Thu May 28 21:50:14 2026] 127.0.0.1:33706 Closing
-[Thu May 28 21:50:14 2026] 127.0.0.1:33714 [404]: GET /fonts/Vazirmatn-Bold.woff2 - No such file or directory
-[Thu May 28 21:50:14 2026] 127.0.0.1:33714 Closing
-[Thu May 28 21:50:14 2026] 127.0.0.1:33722 [404]: GET /images/logo-Tw.png - No such file or directory
-[Thu May 28 21:50:14 2026] 127.0.0.1:33722 Closing
-[Thu May 28 21:52:28 2026] 127.0.0.1:49342 Accepted
-[Thu May 28 21:52:28 2026] 127.0.0.1:49342 [200]: GET /pre-register.php
-[Thu May 28 21:52:28 2026] 127.0.0.1:49342 Closing
-[Thu May 28 21:52:28 2026] 127.0.0.1:49344 Accepted
-[Thu May 28 21:52:28 2026] 127.0.0.1:49346 Accepted
-[Thu May 28 21:52:28 2026] 127.0.0.1:49348 Accepted
-[Thu May 28 21:52:28 2026] 127.0.0.1:49344 [404]: GET /fonts/Vazirmatn-Regular.woff2 - No such file or directory
-[Thu May 28 21:52:28 2026] 127.0.0.1:49344 Closing
-[Thu May 28 21:52:28 2026] 127.0.0.1:49346 [404]: GET /fonts/Vazirmatn-Bold.woff2 - No such file or directory
-[Thu May 28 21:52:28 2026] 127.0.0.1:49346 Closing
-[Thu May 28 21:52:28 2026] 127.0.0.1:49348 [404]: GET /images/logo-Tw.png - No such file or directory
-[Thu May 28 21:52:28 2026] 127.0.0.1:49348 Closing
-[Thu May 28 21:52:38 2026] 127.0.0.1:33894 Accepted
-[Thu May 28 21:52:38 2026] 127.0.0.1:33894 [200]: POST /pre-register.php
-[Thu May 28 21:52:38 2026] 127.0.0.1:33894 Closing
-[Thu May 28 21:52:38 2026] 127.0.0.1:33910 Accepted
-[Thu May 28 21:52:38 2026] 127.0.0.1:33912 Accepted
-[Thu May 28 21:52:38 2026] 127.0.0.1:33928 Accepted
-[Thu May 28 21:52:38 2026] 127.0.0.1:33910 [404]: GET /fonts/Vazirmatn-Regular.woff2 - No such file or directory
-[Thu May 28 21:52:38 2026] 127.0.0.1:33912 [404]: GET /fonts/Vazirmatn-Bold.woff2 - No such file or directory
-[Thu May 28 21:52:38 2026] 127.0.0.1:33910 Closing
-[Thu May 28 21:52:38 2026] 127.0.0.1:33912 Closing
-[Thu May 28 21:52:38 2026] 127.0.0.1:33928 [404]: GET /images/logo-Tw.png - No such file or directory
-[Thu May 28 21:52:38 2026] 127.0.0.1:33928 Closing
-[Thu May 28 21:53:11 2026] 127.0.0.1:48950 Accepted
-[Thu May 28 21:53:11 2026] 127.0.0.1:48950 [200]: GET /pre-register.php
-[Thu May 28 21:53:11 2026] 127.0.0.1:48950 Closing
-[Thu May 28 21:53:11 2026] 127.0.0.1:48960 Accepted
-[Thu May 28 21:53:11 2026] 127.0.0.1:48968 Accepted
-[Thu May 28 21:53:11 2026] 127.0.0.1:48980 Accepted
-[Thu May 28 21:53:11 2026] 127.0.0.1:48960 [404]: GET /fonts/Vazirmatn-Regular.woff2 - No such file or directory
-[Thu May 28 21:53:11 2026] 127.0.0.1:48968 [404]: GET /fonts/Vazirmatn-Bold.woff2 - No such file or directory
-[Thu May 28 21:53:11 2026] 127.0.0.1:48980 [404]: GET /images/logo-Tw.png - No such file or directory
-[Thu May 28 21:53:11 2026] 127.0.0.1:48960 Closing
-[Thu May 28 21:53:11 2026] 127.0.0.1:48968 Closing
-[Thu May 28 21:53:11 2026] 127.0.0.1:48980 Closing
-[Thu May 28 21:53:20 2026] 127.0.0.1:43584 Accepted
-[Thu May 28 21:53:20 2026] 127.0.0.1:43584 [200]: POST /pre-register.php
-[Thu May 28 21:53:20 2026] 127.0.0.1:43584 Closing
-[Thu May 28 21:53:20 2026] 127.0.0.1:43598 Accepted
-[Thu May 28 21:53:20 2026] 127.0.0.1:43610 Accepted
-[Thu May 28 21:53:20 2026] 127.0.0.1:43598 [404]: GET /fonts/Vazirmatn-Regular.woff2 - No such file or directory
-[Thu May 28 21:53:20 2026] 127.0.0.1:43598 Closing
-[Thu May 28 21:53:20 2026] 127.0.0.1:43610 [404]: GET /fonts/Vazirmatn-Bold.woff2 - No such file or directory
-[Thu May 28 21:53:20 2026] 127.0.0.1:43610 Closing
-[Thu May 28 21:53:20 2026] 127.0.0.1:43620 Accepted
-[Thu May 28 21:53:20 2026] 127.0.0.1:43620 [404]: GET /images/logo-Tw.png - No such file or directory
-[Thu May 28 21:53:20 2026] 127.0.0.1:43620 Closing
-[Thu May 28 21:54:00 2026] 127.0.0.1:39646 Accepted
-[Thu May 28 21:54:00 2026] 127.0.0.1:39646 [200]: GET /pre-register.php
-[Thu May 28 21:54:00 2026] 127.0.0.1:39646 Closing
-[Thu May 28 21:54:00 2026] 127.0.0.1:39654 Accepted
-[Thu May 28 21:54:00 2026] 127.0.0.1:39660 Accepted
-[Thu May 28 21:54:00 2026] 127.0.0.1:39664 Accepted
-[Thu May 28 21:54:00 2026] 127.0.0.1:39654 [404]: GET /fonts/Vazirmatn-Regular.woff2 - No such file or directory
-[Thu May 28 21:54:00 2026] 127.0.0.1:39654 Closing
-[Thu May 28 21:54:00 2026] 127.0.0.1:39660 [404]: GET /fonts/Vazirmatn-Bold.woff2 - No such file or directory
-[Thu May 28 21:54:00 2026] 127.0.0.1:39660 Closing
-[Thu May 28 21:54:00 2026] 127.0.0.1:39664 [404]: GET /images/logo-Tw.png - No such file or directory
-[Thu May 28 21:54:00 2026] 127.0.0.1:39664 Closing
+[Thu May 28 22:15:38 2026] PHP 8.3.6 Development Server (http://127.0.0.1:8000) started
+[Thu May 28 22:15:44 2026] 127.0.0.1:55510 Accepted
+[Thu May 28 22:15:44 2026] 127.0.0.1:55510 [200]: GET /pre-register.php
+[Thu May 28 22:15:44 2026] 127.0.0.1:55510 Closing
+[Thu May 28 22:15:44 2026] 127.0.0.1:55516 Accepted
+[Thu May 28 22:15:44 2026] 127.0.0.1:55532 Accepted
+[Thu May 28 22:15:44 2026] 127.0.0.1:55546 Accepted
+[Thu May 28 22:15:44 2026] 127.0.0.1:55516 [404]: GET /fonts/Vazirmatn-Regular.woff2 - No such file or directory
+[Thu May 28 22:15:44 2026] 127.0.0.1:55516 Closing
+[Thu May 28 22:15:44 2026] 127.0.0.1:55532 [404]: GET /fonts/Vazirmatn-Bold.woff2 - No such file or directory
+[Thu May 28 22:15:44 2026] 127.0.0.1:55546 [404]: GET /images/logo-Tw.png - No such file or directory
+[Thu May 28 22:15:44 2026] 127.0.0.1:55532 Closing
+[Thu May 28 22:15:44 2026] 127.0.0.1:55546 Closing

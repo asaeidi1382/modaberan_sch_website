@@ -320,14 +320,14 @@ function toPersianNum($str) {
         .success-icon {
             width: 80px;
             height: 80px;
-            background: var(--success);
-            color: white;
+            background: var(--primary-light);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 40px;
+            font-size: 50px;
             margin: 0 auto 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
         }
 
         .contact-info {
@@ -381,8 +381,8 @@ function toPersianNum($str) {
 <div class="container">
     <?php if ($success): ?>
         <div class="success-message">
-            <div class="success-icon">✓</div>
-            <h2>رزرو ثبت نام شما انجام شد.</h2>
+            <div class="success-icon">✅</div>
+            <h2>رزرو ثبت نام شما انجام شد 😊</h2>
             <p>با شما تماس خواهیم گرفت.</p>
 
             <div class="contact-info">
@@ -405,7 +405,9 @@ function toPersianNum($str) {
                 </div>
             </div>
 
-            <a href="index.php" class="btn btn-next" style="display: inline-block; margin-top: 20px; text-decoration: none;">بازگشت به صفحه اصلی</a>
+            <div style="margin-top: 30px;">
+                <a href="index.php" class="btn btn-next" style="display: inline-block; text-decoration: none; width: auto; min-width: 200px;">بازگشت به صفحه اصلی</a>
+            </div>
         </div>
     <?php else: ?>
         <div class="header">
