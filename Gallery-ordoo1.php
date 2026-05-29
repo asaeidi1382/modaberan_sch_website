@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>گالری اردوی یک روزه - دبیرستان توانش</title>
+  <title>گالری اردوی یک روزه - دبیرستان مدبران</title>
 
-  <!-- فونت محلی Vazirmatn -->
+  <!-- فونت محلی Sahel -->
   <style>
     
 
@@ -14,16 +15,17 @@
     
 
     :root {
+      --bg-dark: #1A170E;
       --turquoise-600: #00bcd4;
       --turquoise-700: #0097a7;
       --turquoise-100: #e0f7fa;
       --turquoise-50:  #f0fcfd;
-      --white: #ffffff;
+      --white: #1A170E;
       --ink-900: #0f2f2e;
     }
 
     body {
-      font-family: "Vazirmatn", system-ui, sans-serif;
+      font-family: "Sahel", system-ui, sans-serif;
       background: var(--turquoise-50);
       margin: 0;
       color: var(--ink-900);
@@ -94,7 +96,7 @@
       cursor: pointer;
       transition: all .22s ease;
       font-size: 14px;
-      font-family: "Vazirmatn", system-ui, sans-serif;
+      font-family: "Sahel", system-ui, sans-serif;
       font-weight: 500;               /* نیمه‌بولد برای دکمه‌ها */
       letter-spacing: 0.3px;
       box-shadow: 0 2px 6px rgba(0,188,212,0.08);
@@ -302,7 +304,7 @@
     const endIndex = 99;
 
     function pad2(n){ return n.toString().padStart(2, '0'); }
-    function fileName(n){ return `Tavanesh-Ordoo-${pad2(n)}.jpg`; }
+    function fileName(n){ return `Modaberan-Ordoo-${pad2(n)}.jpg`; }
 
     const galleryEl = document.getElementById('gallery');
     const items = [];

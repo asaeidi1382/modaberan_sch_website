@@ -105,6 +105,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="fa" dir="rtl">
 
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
   <?php include 'header_styles.php'; ?>
 
 <meta charset="UTF-8">
@@ -119,7 +120,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <style>
 
 body{
-    font-family:Vazirmatn,sans-serif;
+    font-family:Sahel,sans-serif;
     background:#f5fbfd;
     margin:0;
 }
@@ -160,7 +161,7 @@ h1{
     border-radius:14px;
     border:1.5px solid #d7eef1;
     box-sizing:border-box;
-    font-family:Vazirmatn;
+    font-family:Sahel;
 }
 
 textarea{
@@ -176,7 +177,7 @@ button{
 
     margin-top:25px;
 
-    background:#19b8c2;
+    background:#f5d55c;
 
     color:#fff;
 
@@ -186,7 +187,7 @@ button{
 
     border-radius:16px;
 
-    font-family:Vazirmatn;
+    font-family:Sahel;
 
     font-size:1rem;
 
@@ -217,7 +218,7 @@ button{
 
     text-decoration:none;
 
-    color:#0c8790;
+    color:#685B2D;
 
     margin-left:14px;
 }

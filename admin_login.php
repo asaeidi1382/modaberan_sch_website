@@ -31,13 +31,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="fa" dir="rtl">
 
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
 
 <meta charset="UTF-8">
 
 <meta name="viewport"
       content="width=device-width, initial-scale=1.0">
 
-<title>ورود مدیریت — دبیرستان توانش</title>
+<title>ورود مدیریت — دبیرستان مدبران</title>
 
 <link rel="icon"
       href="/images/logo-T.png"
@@ -45,29 +46,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <style>
 
-@font-face {
-  font-family:'Vazirmatn';
-  src:url('/fonts/Vazirmatn-Light.woff2') format('woff2');
-  font-weight:300;
-}
 
-@font-face {
-  font-family:'Vazirmatn';
-  src:url('/fonts/Vazirmatn-Regular.woff2') format('woff2');
-  font-weight:400;
-}
 
-@font-face {
-  font-family:'Vazirmatn';
-  src:url('/fonts/Vazirmatn-Bold.woff2') format('woff2');
-  font-weight:700;
-}
 
-@font-face {
-  font-family:'Vazirmatn';
-  src:url('/fonts/Vazirmatn-ExtraBold.woff2') format('woff2');
-  font-weight:800;
-}
+
+
+
+
 
 *{
   margin:0;
@@ -77,12 +62,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 :root {
 
-  --turquoise:#19b8c2;
-  --turquoise-dark:#0c8790;
-  --turquoise-light:#e6f8fa;
-  --turquoise-lighter:#f3fcfd;
+  --primary: #f5d55c;
+  --primary-dark:#685B2D;
+  --bg-dark: #1A170E;
+  --bg-content: #2C2717;
 
-  --text:#113d42;
+  --text: #f5d55c;
   --gray:#5b8c91;
 
   --shadow-sm:0 4px 15px rgba(0,0,0,.08);
@@ -95,7 +80,7 @@ body {
 
   min-height:100vh;
 
-  font-family:'Vazirmatn',sans-serif;
+  font-family:'Sahel',sans-serif;
 
   background:
     radial-gradient(circle at top right,
@@ -240,7 +225,7 @@ body {
 
   background:#fbfeff;
 
-  font-family:'Vazirmatn';
+  font-family:'Sahel';
 
   font-size:.95rem;
 
@@ -276,7 +261,7 @@ body {
 
   border-radius:16px;
 
-  font-family:'Vazirmatn';
+  font-family:'Sahel';
 
   font-size:1rem;
 
@@ -348,7 +333,7 @@ body {
 
   <div class="subtitle">
 
-    سامانه مدیریت دبیرستان دخترانه توانش
+    سامانه مدیریت دبیرستان دخترانه مدبران
 
   </div>
 
@@ -395,7 +380,7 @@ body {
 
   <div class="footer-note">
 
-    © سامانه مدیریت دبیرستان توانش
+    © سامانه مدیریت دبیرستان مدبران
 
   </div>
 

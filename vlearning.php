@@ -2,10 +2,11 @@
 <html lang="fa" dir="rtl">
 
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>مدرسه آنلاین — دبیرستان دخترانه توانش</title>
-  <!-- Preload Vazirmatn Fonts -->
+  <title>مدرسه آنلاین — دبیرستان دخترانه مدبران</title>
+  <!-- Preload Sahel Fonts -->
   
   
   
@@ -30,17 +31,17 @@
     
 
     :root {
-      --turquoise: #19b8c2;
+      --primary: #f5d55c;
       --green: #35c219;
       --green-dark: #1c900c;
-      --green-light: #e6f8fa;
-      --green-lighter: #f0fbfd;
-      --text: #0f3d42;
+      --green-light: #1A170E;
+      --green-lighter: #2C2717;
+      --text: #f5d55c;
       --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.08);
       --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.12);
       --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.18);
       --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      --white: #ffffff;
+      --white: #1A170E;
       --green-50: #e0f7fa;
       --green-100: #b7f2b2;
       --green-300: #4dd0e1;
@@ -58,9 +59,9 @@
     }
 
     body {
-      background: linear-gradient(to bottom, #f5fbfd, #ffffff);
+      background: var(--bg-dark);
       color: var(--text);
-      font-family: "Vazirmatn", sans-serif;
+      font-family: "Sahel", sans-serif;
       line-height: 1.7;
     }
 
@@ -209,7 +210,7 @@
     }
 
     .grade-card {
-      background: #ffffff;
+      background: #1A170E;
       border-radius: 20px;
       padding: 28px;
       text-align: center;
@@ -351,7 +352,7 @@
   
   <main class="content" class="content">
     <section class="learning-section">
-      <h2>📺مدرسه مجازی توانش🖥️</h2>
+      <h2>📺مدرسه مجازی مدبران🖥️</h2>
 
       <div class="grades-grid">
 
@@ -410,7 +411,7 @@
 
 
       <br>
-      <h2>آموزش دبیران و دانش آموزان- مدرسه مجازی توانش</h2>
+      <h2>آموزش دبیران و دانش آموزان- مدرسه مجازی مدبران</h2>
 
       <div class="grades-grid">
         <div class="grade-card">
@@ -455,7 +456,7 @@
       <br>
       <br>
       <br>
-      <h2>لینکهای مورد نیاز دبیران مدرسه مجازی توانش </h2>
+      <h2>لینکهای مورد نیاز دبیران مدرسه مجازی مدبران </h2>
 
       <br>
       <h1>کلاس یک / دهم تجربی و ریاضی</h1>

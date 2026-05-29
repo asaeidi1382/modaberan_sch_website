@@ -20,102 +20,33 @@ if ($isLoggedIn) {
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>دبیرستان دخترانه توانش — خانه دختران توانمند فردا</title>
+  <title>دبیرستان دخترانه مدبران — </title>
 
-      <!-- Preload Vazirmatn Fonts -->
-    <link rel="preload" href="/fonts/Vazirmatn-ExtraLight.woff2" as="font" type="font/woff2" crossorigin="">
-    <link rel="preload" href="/fonts/Vazirmatn-Light.woff2" as="font" type="font/woff2" crossorigin="">
-    <link rel="preload" href="/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin="">
-    <link rel="preload" href="/fonts/Vazirmatn-Medium.woff2" as="font" type="font/woff2" crossorigin="">
-    <link rel="preload" href="/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin="">
-    <link rel="preload" href="/fonts/Vazirmatn-ExtraBold.woff2" as="font" type="font/woff2" crossorigin="">
-    <link rel="preload" href="/fonts/Vazirmatn-Black.woff2" as="font" type="font/woff2" crossorigin="">
+      <!-- Preload Sahel Fonts -->
+
+
+
+
+
+
+
     <style>
-        @font-face {
-            font-family: 'Vazirmatn';
-            src: url('/fonts/Vazirmatn-ExtraLight.woff2'
 
-                ) format('woff2'
 
-                );
-            font-weight: 200;
-            font-style: normal;
-            font-display: swap;
-        }
 
-        @font-face {
-            font-family: 'Vazirmatn';
-            src: url('/fonts/Vazirmatn-Light.woff2'
 
-                ) format('woff2'
 
-                );
-            font-weight: 300;
-            font-style: normal;
-            font-display: swap;
-        }
 
-        @font-face {
-            font-family: 'Vazirmatn';
-            src: url('/fonts/Vazirmatn-Regular.woff2'
 
-                ) format('woff2'
 
-                );
-            font-weight: 400;
-            font-style: normal;
-            font-display: swap;
-        }
 
-        @font-face {
-            font-family: 'Vazirmatn';
-            src: url('/fonts/Vazirmatn-Medium.woff2'
 
-                ) format('woff2'
 
-                );
-            font-weight: 500;
-            font-style: normal;
-            font-display: swap;
-        }
 
-        @font-face {
-            font-family: 'Vazirmatn';
-            src: url('/fonts/Vazirmatn-Bold.woff2'
 
-                ) format('woff2'
-
-                );
-            font-weight: 700;
-            font-style: normal;
-            font-display: swap;
-        }
-
-        @font-face {
-            font-family: 'Vazirmatn';
-            src: url('/fonts/Vazirmatn-ExtraBold.woff2'
-
-                ) format('woff2'
-
-                );
-            font-weight: 800;
-            font-style: normal;
-            font-display: swap;
-        }
-
-        @font-face {
-            font-family: 'Vazirmatn';
-            src: url('/fonts/Vazirmatn-Black.woff2'
-
-                ) format('woff2'
-
-                );
-            font-weight: 900;
-            font-style: normal;
-            font-display: swap;
-        }
     </style>
 
   <!-- Favicon برای نمایش در نتایج گوگل و تب مرورگر -->
@@ -129,11 +60,11 @@ if ($isLoggedIn) {
   {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
-    "name": "دبیرستان دخترانه توانش",
-    "alternateName": "مدرسه توانش",
-    "url": "https://tavanesh-sch.ir",
-    "logo": "https://tavanesh-sch.ir/images/logo-T.png",
-    "description": "خانه دختران توانمند فردا - دبیرستان دخترانه توانش زرند",
+    "name": "دبیرستان دخترانه مدبران",
+    "alternateName": "مدرسه مدبران",
+    "url": "https://modaberan-sch.ir",
+    "logo": "https://modaberan-sch.ir/images/logo-T.png",
+    "description": " - دبیرستان دخترانه مدبران زرند",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "زرند، شهرک زیتون، لاله ۳",
@@ -142,7 +73,7 @@ if ($isLoggedIn) {
       "addressCountry": "IR"
     },
     "telephone": "+983433401520",
-    "email": "tavaneshhs@gmail.com",
+    "email": "modaberanhs@gmail.com",
     "contactPoint": [
       {
         "@type": "ContactPoint",
@@ -156,35 +87,36 @@ if ($isLoggedIn) {
       }
     ],
     "sameAs": [
-      "https://instagram.com/tavanesh_highschool"
+      "https://instagram.com/modaberan_highschool"
     ]
   }
   </script>
 
   <style>
     :root{
-      --turquoise: #19b8c2;
-      --turquoise-dark: #0c8790;
-      --turquoise-light: #e6f8fa;
-      --turquoise-lighter: #f0fbfd;
-      --text: #0f3d42;
-      --shadow-sm: 0 4px 15px rgba(0,0,0,0.08);
-      --shadow-md: 0 12px 30px rgba(0,0,0,0.12);
-      --shadow-lg: 0 20px 50px rgba(0,0,0,0.18);
+      --primary: #f5d55c;
+      --primary-dark: #685B2D;
+      --bg-dark: #1A170E;
+      --bg-content: #2C2717;
+      --text: #f5d55c;
+      --text-muted: #A49978;
+      --shadow-sm: 0 4px 15px rgba(0,0,0,0.3);
+      --shadow-md: 0 12px 30px rgba(0,0,0,0.5);
+      --shadow-lg: 0 20px 50px rgba(0,0,0,0.7);
       --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      --white: #ffffff;
+      --white: #1A170E;
     }
 
     *{ box-sizing: border-box; margin:0; padding:0; }
     html, body { overflow-x: hidden; width: 100%; position: relative; }
     body{
-      background: linear-gradient(to bottom, #f5fbfd, #ffffff);
-      color: var(--text); font-family: "Vazirmatn", sans-serif; line-height: 1.7;
+      background: var(--bg-dark);
+      color: var(--text); font-family: "Sahel", "Sahel", sans-serif; line-height: 1.7;
     }
 
     /* هدر */
     .topbar{
-      background: var(--turquoise); color:#fff; position:sticky; top:0; z-index:1000;
+      background: var(--bg-content); color: var(--primary); border-bottom: 1px solid var(--primary-dark); position:sticky; top:0; z-index:1000;
       box-shadow: var(--shadow-md);
     }
     .topbar-inner{
@@ -194,7 +126,7 @@ if ($isLoggedIn) {
     .brand{ display:flex; align-items:center; gap:16px; }
     .logo{
       width:72px; height:72px; border-radius:18px; overflow:hidden;
-      background: rgba(255,255,255,0.2); box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      background: rgba(245,213,92,0.1); box-shadow: 0 8px 25px rgba(0,0,0,0.4);
       transition: var(--transition);
     }
     .logo:hover{ transform: translateY(-4px); }
@@ -204,8 +136,8 @@ if ($isLoggedIn) {
 
     .topbar-left { display:flex; align-items:center; gap:12px; }
     .user-badge {
-        background: rgba(255,255,255,.18);
-        border: 1px solid rgba(255,255,255,.3);
+        background: rgba(245,213,92,.1);
+        border: 1px solid var(--primary-dark);
         border-radius: 12px;
         padding: 5px 12px 5px 16px;
         font-size: .85rem;
@@ -214,17 +146,17 @@ if ($isLoggedIn) {
         align-items: center;
         gap: 10px;
         text-decoration: none;
-        color: #fff;
+        color: var(--primary);
         transition: var(--transition);
     }
-    .user-badge:hover { background: rgba(255,255,255,.28); transform: translateY(-2px); }
+    .user-badge:hover { background: rgba(245,213,92,.2); transform: translateY(-2px); }
     .user-img {
         width: 40px;
         height: 40px;
         border-radius: 50%;
         overflow: hidden;
-        background: rgba(255,255,255,0.2);
-        border: 2px solid rgba(255,255,255,0.5);
+        background: rgba(245,213,92,0.1);
+        border: 2px solid var(--primary-dark);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -234,14 +166,14 @@ if ($isLoggedIn) {
 
     .hamburger{
       display:none; cursor:pointer; width:50px; height:50px; border-radius:16px;
-      background: rgba(255,255,255,0.2); border:1px solid rgba(255,255,255,0.4);
+      background: rgba(245,213,92,0.1); border:1px solid var(--primary-dark);
       align-items:center; justify-content:center;
       box-shadow: var(--shadow-sm); transition: var(--transition);
     }
-    .hamburger:hover{ background: rgba(255,255,255,0.3); transform: translateY(-3px); }
-    .hamburger .bar{ width:24px; height:3px; background:#fff; border-radius:3px; position:relative; }
+    .hamburger:hover{ background: rgba(245,213,92,0.2); transform: translateY(-3px); }
+    .hamburger .bar{ width:24px; height:3px; background:var(--primary); border-radius:3px; position:relative; }
     .hamburger .bar::before,.hamburger .bar::after{
-      content:""; position:absolute; width:24px; height:3px; background:#fff; border-radius:3px;
+      content:""; position:absolute; width:24px; height:3px; background:var(--primary); border-radius:3px;
     }
     .hamburger .bar::before{ top:-8px; }
     .hamburger .bar::after{ top:8px; }
@@ -253,40 +185,41 @@ if ($isLoggedIn) {
 
     /* سایدبار */
     aside.sidebar{
-      background: var(--turquoise); color:#fff; border-radius:20px; padding:20px;
+      background: var(--bg-content); color: var(--primary); border: 1px solid var(--primary-dark); border-radius:20px; padding:20px;
       box-shadow: var(--shadow-lg); position:relative; overflow:hidden;
     }
     aside.sidebar::before{
       content:""; position:absolute; inset:0;
-      background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent 70%);
+      background: linear-gradient(135deg, rgba(245,213,92,0.05), transparent 70%);
       pointer-events:none;
     }
-    .menu-title{ font-size:1.4rem; font-weight:800; text-align:center; margin-bottom:16px; }
+    .menu-title{ font-size:1.4rem; font-weight:800; text-align:center; margin-bottom:16px; color: var(--primary); }
     .menu > li { margin-bottom: 8px; }
     .menu a{
       display:flex; justify-content:space-between; align-items:center;
       padding:14px 18px; margin:4px 0; border-radius:16px;
-      background: rgba(255,255,255,0.15); font-weight:600; text-decoration:none; color:#fff;
-      transition: var(--transition); box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-      cursor: pointer;
+      background: rgba(245,213,92,0.05); font-weight:600; text-decoration:none; color: var(--primary);
+      transition: var(--transition); box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      cursor: pointer; border: 1px solid transparent;
     }
     .menu a:hover{
-      background: rgba(255,255,255,0.25);
+      background: rgba(245,213,92,0.1);
       transform: translateY(-4px);
-      box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.5);
+      border-color: var(--primary-dark);
     }
-    .submenu{ display: none; background: rgba(255,255,255,0.1); border-radius: 12px; margin-top: 8px; overflow: hidden; }
+    .submenu{ display: none; background: rgba(0,0,0,0.2); border-radius: 12px; margin-top: 8px; overflow: hidden; }
     .submenu.open{ display: block; }
-    .submenu a{ padding-right: 40px; font-weight: 500; background: transparent; box-shadow: none; }
-    .submenu a:hover{ background: rgba(255,255,255,0.2); }
+    .submenu a{ padding-right: 40px; font-weight: 500; background: transparent; box-shadow: none; border: none; }
+    .submenu a:hover{ background: rgba(245,213,92,0.1); }
     .caret{
       width:0; height:0; border-right:6px solid transparent; border-left:6px solid transparent;
-      border-top:8px solid #fff; transition: transform 0.3s ease;
+      border-top:8px solid var(--primary); transition: transform 0.3s ease;
     }
     .caret.open{ transform: rotate(180deg); }
 
     main.content{
-      background: var(--turquoise-lighter); border-radius:20px; padding:24px;
+      background: var(--bg-content); border: 1px solid var(--primary-dark); border-radius:20px; padding:24px;
       box-shadow: var(--shadow-lg);
     }
 
@@ -326,19 +259,19 @@ if ($isLoggedIn) {
 
     .arrow{
       position:absolute; top:50%; transform:translateY(-50%);
-      width:30px; height:30px; background: linear-gradient(135deg, #ffffff, #f0fbfd);
+      width:30px; height:30px; background: linear-gradient(135deg, #2C2717, #1A170E);
       border-radius:50%; display:flex; align-items:center; justify-content:center;
-      font-size:20px; font-weight:bold; color:var(--turquoise);
+      font-size:20px; font-weight:bold; color:var(--primary);
       cursor:pointer; z-index:10;
-      box-shadow: 0 12px 35px rgba(0,0,0,0.25), inset 0 4px 10px rgba(255,255,255,0.8);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.5), inset 0 4px 10px rgba(245,213,92,0.1);
       backdrop-filter: blur(12px);
-      border: 2px solid rgba(25,184,194,0.4);
+      border: 2px solid var(--primary-dark);
       transition: var(--transition);
     }
     .arrow:hover{
       transform: translateY(-50%) scale(1.09);
-      background: linear-gradient(90deg, #01ced1, #e6f8fa);
-      box-shadow: 0 25px 55px rgba(0,0,0,0.35);
+      background: linear-gradient(90deg, #685B2D, #2C2717);
+      box-shadow: 0 25px 55px rgba(0,0,0,0.7);
     }
     .arrow.prev{ left:5px; }
     .arrow.next{ right:5px; }
@@ -351,37 +284,40 @@ if ($isLoggedIn) {
     .dot{
       width:8px; height:8px; border-radius:50%; background:#ccc; cursor:pointer; transition: var(--transition);
     }
-    .dot.active{ background:var(--turquoise-dark); transform:scale(1.4); }
+    .dot.active{ background:var(--primary); transform:scale(1.4); }
 
     .quick-links{
       display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:28px;
     }
     .quick-link{
-      background: var(--turquoise); color:#fff; text-align:center; padding:24px 16px;
+      background: var(--bg-dark); color: var(--primary); text-align:center; padding:24px 16px;
+      border: 1px solid var(--primary-dark);
       border-radius:20px; text-decoration:none; font-weight:700; font-size:1.15rem;
       box-shadow: var(--shadow-md); transition: var(--transition);
     }
     .quick-linkb{
-      background: var(--turquoise-dark); color:#fff; text-align:center; padding:24px 16px;
+      background: var(--primary-dark); color: var(--primary); text-align:center; padding:24px 16px;
       border-radius:20px; text-decoration:none; font-weight:700; font-size:1.15rem;
       box-shadow: var(--shadow-md); transition: var(--transition);
     }
     .quick-link:hover{
       transform: translateY(-8px);
-      box-shadow: 0 25px 50px rgba(25,184,194,0.4);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+      border-color: var(--primary);
     }
     .quick-linkb:hover{
       transform: translateY(-8px);
-      box-shadow: 0 25px 50px rgba(25,184,194,0.4);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.6);
     }
 
     .btn-preregister {
-      background: #B0C4DE !important;
-      color: #0f3d42 !important;
+      background: #685B2D !important;
+      color: #f5d55c !important;
+      border: 1px solid #f5d55c !important;
     }
     .btn-vlearning {
-      background: #1fbda0 !important;
-      color: #fff !important;
+      background: #f5d55c !important;
+      color: #1A170E !important;
     }
 
     .shining-btn {
@@ -406,7 +342,7 @@ if ($isLoggedIn) {
     }
 
     footer{
-      margin-top:36px; background:#fff; border-radius:22px; padding:32px;
+      margin-top:36px; background: var(--bg-dark); border: 1px solid var(--primary-dark); border-radius:22px; padding:32px;
       box-shadow: var(--shadow-lg);
     }
     .contact{
@@ -415,11 +351,11 @@ if ($isLoggedIn) {
       gap:20px;
     }
     .contact-item{
-      background: var(--turquoise-light);
+      background: var(--bg-content);
       padding:22px 28px;
       border-radius:20px;
-      box-shadow: 0 8px 25px rgba(25,184,194,0.18);
-      border: 1px solid #c0e8ec;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      border: 1px solid var(--primary-dark);
       transition: var(--transition);
       display: flex;
       align-items: center;
@@ -432,25 +368,27 @@ if ($isLoggedIn) {
     }
     .contact-item:hover{
       transform: translateY(-8px);
-      background: #e6f8fa;
-      box-shadow: 0 18px 40px rgba(25,184,194,0.28);
+      background: var(--bg-dark);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+      border-color: var(--primary);
     }
     .contact-item strong{
-      color: var(--turquoise-dark);
+      color: var(--primary);
       margin-left: 8px;
     }
 
     .stats-center{
       margin:44px auto; max-width:720px; padding:24px;
-      background: linear-gradient(135deg, #d0f6f9, var(--turquoise-light));
+      background: linear-gradient(135deg, #2C2717, #1A170E);
       border-radius:24px; box-shadow: var(--shadow-lg);
-      border:2px solid var(--turquoise);
+      border:2px solid var(--primary-dark);
       display:flex; justify-content:center; gap:32px; flex-wrap:wrap;
     }
     .stat{
-      background:#fff; padding:16px 32px; border-radius:18px;
+      background: var(--bg-content); color: var(--primary); padding:16px 32px; border-radius:18px;
       min-width:190px; text-align:center; font-weight:800; font-size:1.3rem;
       box-shadow: var(--shadow-md);
+      border: 1px solid var(--primary-dark);
       transition: var(--transition);
     }
     .stat:hover{ transform: translateY(-3px) scale(1.05); }
@@ -503,10 +441,10 @@ if ($isLoggedIn) {
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <div class="logo"><img src="images/logo-Tw.png" alt="لوگو توانش"></div>
+      <div class="logo"><img src="images/logo-Tw.png" alt="لوگو مدبران"></div>
       <div class="titles">
-        <div class="site-title">دبیرستان دخترانه توانش</div>
-        <div class="page-subtitle">خانه دختران توانمند فردا</div>
+        <div class="site-title">دبیرستان دخترانه مدبران</div>
+        <div class="page-subtitle"></div>
       </div>
     </div>
     <div class="topbar-left">
@@ -555,7 +493,7 @@ if ($isLoggedIn) {
       <li><a href="vlearning.html">مدرسه مجازی</a></li>
       <li><a href="services.html">خدمات به مدارس</a></li>
       <li><a href="login.php">ورود کاربران</a></li>
-            <li><a href="news.php">اخبار توانش</a></li>
+            <li><a href="news.php">اخبار مدبران</a></li>
       <li><a href="contactus.html">تماس با ما</a></li>
     </ul>
   </aside>
@@ -573,7 +511,7 @@ if ($isLoggedIn) {
 
     <section class="quick-links">
       <a class="quick-link shining-btn btn-vlearning" href="vlearning.html">مدرسه مجازی</a>
-      <a class="quick-link" href="news.php">اخبار توانش</a>
+      <a class="quick-link" href="news.php">اخبار مدبران</a>
       <a class="quick-link" href="learning.html">محتواهای آموزشی</a>
       <a class="quick-link shining-btn btn-preregister" href="pre-register.php">پیش ثبت نام</a>
     </section>
@@ -582,7 +520,7 @@ if ($isLoggedIn) {
       <div class="contact">
         <div class="contact-item"><strong>نشانی:</strong> زرند شهرک زیتون لاله ۳</div>
         <div class="contact-item"><strong>تلفن:</strong> ۰۳۴۳۳۴۰۱۵۲۰</div>
-        <div class="contact-item"><strong>ایمیل:</strong> modir@tavanesh-sch.ir</div>
+        <div class="contact-item"><strong>ایمیل:</strong> modir@modaberan-sch.ir</div>
         <div class="contact-item">
           <p><strong>تماس با موسس:</strong> ۰۹۱۳۸۴۴۱۰۷۵</p>
           <p>&nbsp;(سرکار خانم میرزایی)</p>

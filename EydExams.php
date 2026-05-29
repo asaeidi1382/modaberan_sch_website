@@ -2,10 +2,11 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>آزمونهای عیدانه 1405 — دبیرستان دخترانه توانش</title>
-    <!-- Preload Vazirmatn Fonts -->
+  <title>آزمونهای عیدانه 1405 — دبیرستان دخترانه مدبران</title>
+    <!-- Preload Sahel Fonts -->
     
     
     
@@ -31,16 +32,16 @@
         
 
     :root{
-      --turquoise: #19b8c2;
-      --turquoise-dark: #0c8790;
-      --turquoise-light: #e6f8fa;
-      --turquoise-lighter: #f0fbfd;
-      --text: #0f3d42;
+      --primary: #f5d55c;
+      --primary-dark: #685B2D;
+      --bg-dark: #1A170E;
+      --bg-content: #2C2717;
+      --text: #f5d55c;
       --shadow-sm: 0 4px 15px rgba(0,0,0,0.08);
       --shadow-md: 0 12px 30px rgba(0,0,0,0.12);
       --shadow-lg: 0 20px 50px rgba(0,0,0,0.18);
       --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      --white: #ffffff;
+      --white: #1A170E;
       --turquoise-50: #e0f7fa;
       --turquoise-100: #b2ebf2;
       --turquoise-300: #4dd0e1;
@@ -53,8 +54,8 @@
 
     *{ box-sizing: border-box; margin:0; padding:0; }
     body{
-      background: linear-gradient(to bottom, #f5fbfd, #ffffff);
-      color: var(--text); font-family: "Vazirmatn", sans-serif; line-height: 1.7;
+      background: var(--bg-dark);
+      color: var(--text); font-family: "Sahel", "Sahel", "Vazirmatn", sans-serif; line-height: 1.7;
     }
 
     /* هدر */
@@ -253,8 +254,8 @@ display: flex; align-items: center; gap: 10px; }
 
         <div class="grade-card">
           <h3>حسابان (یازدهم ریاضی)</h3>
-          <a href="https://tavanesh-sch.ir/downloads/tavanesh-H1.pdf">دریافت سری الف</a>
-          <a href="https://tavanesh-sch.ir/downloads/tavanesh-H2.pdf">دریافت سری ب</a>
+          <a href="https://modaberan-sch.ir/downloads/modaberan-H1.pdf">دریافت سری الف</a>
+          <a href="https://modaberan-sch.ir/downloads/modaberan-H2.pdf">دریافت سری ب</a>
         </div>
 
         <div class="grade-card">
@@ -274,7 +275,7 @@ display: flex; align-items: center; gap: 10px; }
 
         <div class="grade-card">
           <h3>زبان (شبه نهایی دوازدهم)</h3>
-          <a href="https://tavanesh-sch.ir/downloads/tavanesh-Z-12.pdf">دریافت سوالات</a>
+          <a href="https://modaberan-sch.ir/downloads/modaberan-Z-12.pdf">دریافت سوالات</a>
         </div>
         </div>
 
@@ -299,7 +300,7 @@ display: flex; align-items: center; gap: 10px; }
 
         <div class="grade-card">
           <h3>فیزیک (شبه نهایی دوازدهم)</h3>
-          <a href="https://tavanesh-sch.ir/downloads/tavanesh-P-12.pdf">دریافت سوالات</a>
+          <a href="https://modaberan-sch.ir/downloads/modaberan-P-12.pdf">دریافت سوالات</a>
         </div>
         </div>
 
@@ -319,7 +320,7 @@ display: flex; align-items: center; gap: 10px; }
 
         <div class="grade-card">
           <h3>فیزیک(دهم تجربی و ریاضی)</h3>
-          <a href="https://tavanesh-sch.ir/downloads/tavanesh-p-10.pdf">دریافت سوالات</a>
+          <a href="https://modaberan-sch.ir/downloads/modaberan-p-10.pdf">دریافت سوالات</a>
         </div>
 
         <div class="grade-card">
@@ -329,7 +330,7 @@ display: flex; align-items: center; gap: 10px; }
 
         <div class="grade-card">
           <h3>فیزیک(یازدهم تجربی و ریاضی)</h3>
-          <a href="https://tavanesh-sch.ir/downloads/tavanesh-p-11.pdf">دریافت سوالات</a>
+          <a href="https://modaberan-sch.ir/downloads/modaberan-p-11.pdf">دریافت سوالات</a>
         </div>
 
         <div class="grade-card">
@@ -338,7 +339,7 @@ display: flex; align-items: center; gap: 10px; }
         </div>
         <div class="grade-card">
           <h3>ریاضی(شبه نهایی دوازدهم)</h3>
-          <a href="https://tavanesh-sch.ir/downloads/tavanesh-R-12.pdf">دریافت سوالات</a>
+          <a href="https://modaberan-sch.ir/downloads/modaberan-R-12.pdf">دریافت سوالات</a>
         </div>
         </div>
 

@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تماس با ما - توانش</title>
+    <title>تماس با ما - مدبران</title>
     <style>
         :root {
+      --bg-dark: #1A170E;
             --turquoise-50: #e0f7fa;
             --turquoise-100: #b2ebf2;
             --turquoise-300: #4dd0e1;
@@ -15,13 +17,13 @@
             --turquoise-900: #006064;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { 
-            font-family: 'Vazirmatn', sans-serif; 
+        body {
+            font-family: 'Sahel', sans-serif;
             background: linear-gradient(135deg, var(--turquoise-50) 0%, #fff 100%);
-            color: #424242; 
-            line-height: 1.7; 
-            min-height: 100vh; 
-            position: relative; 
+            color: #424242;
+            line-height: 1.7;
+            min-height: 100vh;
+            position: relative;
             padding-bottom: 120px;
         }
         header { background: var(--turquoise-700); color: white; padding: 1.5rem 0; box-shadow: 0 4px 15px rgba(0,0,0,.1); position: sticky; top: 0; z-index: 100; }
@@ -31,26 +33,26 @@
         h2::after { content: ''; width: 110px; height: 5px; background: var(--turquoise-500); display: block; margin: 1rem auto; border-radius: 3px; }
         .contact-container { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 4rem; }
         @media (max-width: 868px) { .contact-container { grid-template-columns: 1fr; } }
-        .contact-info, form { background: white; padding: 2.8rem; border-radius: 22px; box-shadow: 0 12px 35px rgba(0,188,212,.18); border: 1px solid var(--turquoise-100); }
+        .contact-info, form { background: #1A170E; padding: 2.8rem; border-radius: 22px; box-shadow: 0 12px 35px rgba(0,188,212,.18); border: 1px solid var(--turquoise-100); }
         .contact-info h3, form h3 { color: var(--turquoise-700); font-size: 1.9rem; margin-bottom: 1.6rem; border-bottom: 3px solid var(--turquoise-300); padding-bottom: .7rem; display: flex; align-items: center; gap: 10px; }
         .contact-info p { margin-bottom: 1.2rem; font-size: 1.12rem; color: #333; }
         .contact-info i { color: var(--turquoise-500); font-size: 1.4rem; }
         label { display: block; margin-top: 1.4rem; font-weight: 600; color: var(--turquoise-900); }
         input, textarea { width: 100%; padding: 14px 16px; margin-top: 8px; border: 2px solid var(--turquoise-100); border-radius: 14px; font-family: inherit; transition: .3s; }
         input:focus, textarea:focus { outline: none; border-color: var(--turquoise-500); box-shadow: 0 0 0 5px rgba(0,188,212,.2); }
-        button { 
-            margin-top: 2.5rem; 
-            padding: 16px 45px; 
-            background: var(--turquoise-600); 
-            color: white; 
-            border: none; 
-            border-radius: 50px; 
-            font-size: 1.15rem; 
-            font-weight: 600; 
-            cursor: pointer; 
-            transition: .4s; 
+        button {
+            margin-top: 2.5rem;
+            padding: 16px 45px;
+            background: var(--turquoise-600);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .4s;
             box-shadow: 0 8px 25px rgba(0,172,193,.4);
-            font-family: 'Vazirmatn', sans-serif; /* فونت یکسان با بقیه صفحه */
+            font-family: 'Sahel', sans-serif; /* فونت یکسان با بقیه صفحه */
         }
         button:hover:not(:disabled) { background: var(--turquoise-700); transform: translateY(-4px); }
         button:disabled { background: #ccc; cursor: not-allowed; transform: none; }
@@ -67,20 +69,20 @@
 </head>
 <body>
     <header>
-        <h1><i class="fas fa-graduation-cap"></i> توانش</h1>
+        <h1><i class="fas fa-graduation-cap"></i> مدبران</h1>
         <!-- منوی ناوبری حذف شد -->
     </header>
 
     <main>
         <h2><i class="fas fa-envelope"></i> تماس با ما</h2>
-        
+
         <div class="contact-container">
             <div class="contact-info">
                 <h3><i class="fas fa-info-circle"></i> اطلاعات تماس</h3>
                 <p><i class="fas fa-map-marker-alt"></i> آدرس: استان کرمان، زرند، شهرک زیتون، لاله ۳</p>
                 <p><i class="fas fa-phone"></i> تلفن: ۰۳۴۳۳۴۰۱۵۲۰</p>
-                <p><i class="fas fa-envelope"></i> ایمیل ۱: admin@tavanesh-sch.ir</p>
-                <p><i class="fas fa-envelope"></i> ایمیل ۲: tavaneshhs@gmail.com</p>
+                <p><i class="fas fa-envelope"></i> ایمیل ۱: admin@modaberan-sch.ir</p>
+                <p><i class="fas fa-envelope"></i> ایمیل ۲: modaberanhs@gmail.com</p>
                 <p><i class="fas fa-user-tie"></i>---</p>
                 <p><i class="fas fa-mobile-alt"></i> همراه موسس: ۰۹۱۳۸۴۴۱۰۷۵ خانم میرزایی</p>
                 <p><i class="fas fa-mobile-alt"></i> همراه مدیر: ۰۹۱۳۲۴۱۲۶۹۶ خانم سعیدی</p>
@@ -91,15 +93,15 @@
                 <h3><i class="fas fa-edit"></i> فرم تماس</h3>
                 <label for="name">نام شما</label>
                 <input type="text" id="name" name="name" placeholder="نام کامل خود را وارد کنید" required>
-                
+
                 <label for="email">ایمیل شما</label>
                 <input type="email" id="email" name="email" placeholder="example@email.com" required>
-                
+
                 <label for="message">پیام شما</label>
                 <textarea id="message" name="message" rows="6" placeholder="پیام خود را بنویسید..." required></textarea>
-                
+
                 <div id="formMessage" class="message"></div>
-                
+
                 <button type="submit" id="submitBtn">
                     <i class="fas fa-paper-plane"></i> ارسال پیام
                 </button>
@@ -116,7 +118,7 @@
     </a>
 
     <footer>
-        <p>&copy; ۱۴۰۴ توانش - تمامی حقوق محفوظ است</p>
+        <p>&copy; ۱۴۰۴ مدبران - تمامی حقوق محفوظ است</p>
     </footer>
 
     <script>
@@ -124,7 +126,7 @@
 
         document.getElementById('contactForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            
+
             const submitBtn = document.getElementById('submitBtn');
             const formMessage = document.getElementById('formMessage');
             const formData = {

@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>گالری فضاهای مدرسه - دبیرستان توانش</title>
+  <title>گالری فضاهای مدرسه - دبیرستان مدبران</title>
 
   
 
@@ -13,12 +14,12 @@
       --turquoise-700: #0097a7;
       --turquoise-100: #e0f7fa;
       --turquoise-50:  #f0fcfd;
-      --white: #ffffff;
+      --white: #1A170E;
       --ink-900: #0f2f2e;
     }
 
     body {
-      font-family: "Vazirmatn", system-ui, sans-serif;
+      font-family: "Sahel", system-ui, sans-serif;
       background: var(--turquoise-50);
       margin: 0;
       color: var(--ink-900);
@@ -176,9 +177,9 @@
     const startIndex = 1;
     const endIndex = 30; // تعداد تصاویر این گالری را اینجا تنظیم کن
 
-    // نام فایل‌ها با صفرهای پیشرو: Tavanesh-SchoolSpaces-001.jpg
+    // نام فایل‌ها با صفرهای پیشرو: Modaberan-SchoolSpaces-001.jpg
     function pad3(n){ return n.toString().padStart(3, '0'); }
-    function fileName(n){ return `Tavanesh-SchoolSpaces-${pad3(n)}.jpg`; }
+    function fileName(n){ return `Modaberan-SchoolSpaces-${pad3(n)}.jpg`; }
 
     const galleryEl = document.getElementById('gallery');
     const items = [];

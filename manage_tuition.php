@@ -60,31 +60,32 @@ $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مدیریت شهریه — توانش</title>
+<title>مدیریت شهریه — مدبران</title>
 <link rel="icon" href="/images/logo-T.png" type="image/png">
 <style>
-@font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Light.woff2') format('woff2'); font-weight:300; font-display:swap; }
-@font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight:400; font-display:swap; }
-@font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight:700; font-display:swap; }
-@font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-ExtraBold.woff2') format('woff2'); font-weight:800; font-display:swap; }
+
+
+
+
 
 *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
 
 :root {
-  --turquoise:        #19b8c2;
-  --turquoise-dark:   #0c8790;
-  --turquoise-light:  #e6f8fa;
-  --turquoise-lighter:#f0fbfd;
-  --text:             #0f3d42;
+  --primary: #f5d55c;
+  --primary-dark:   #685B2D;
+  --bg-dark: #1A170E;
+  --bg-content: #2C2717;
+  --text: #f5d55c;
   --gray:             #4e8a90;
   --red:              #c94040;
   --green:            #1a9960;
   --shadow-sm:        0 4px 15px rgba(0,0,0,.08);
 }
 
-body { min-height:100vh; background:linear-gradient(to bottom,#f5fbfd,#fff); font-family:'Vazirmatn',sans-serif; color:var(--text); }
+body { min-height:100vh; background:linear-gradient(to bottom,#f5fbfd,#fff); font-family:'Sahel',sans-serif; color:var(--text); }
 
 .topbar { background:var(--turquoise); color:#fff; box-shadow:0 12px 30px rgba(0,0,0,.12); }
 .topbar-inner { max-width:1100px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; }
@@ -96,7 +97,7 @@ body { min-height:100vh; background:linear-gradient(to bottom,#f5fbfd,#fff); fon
 main { max-width:1100px; margin:0 auto; padding:32px 20px 60px; }
 
 .tabs { display:flex; gap:8px; margin-bottom:28px; }
-.tab { padding:10px 22px; border-radius:12px; font-family:'Vazirmatn',sans-serif; font-size:.88rem; font-weight:700; text-decoration:none; color:var(--gray); background:#fff; border:1.5px solid var(--turquoise-light); transition:all .2s; }
+.tab { padding:10px 22px; border-radius:12px; font-family:'Sahel',sans-serif; font-size:.88rem; font-weight:700; text-decoration:none; color:var(--gray); background:#fff; border:1.5px solid var(--turquoise-light); transition:all .2s; }
 .tab:hover,.tab.active { background:var(--turquoise); color:#fff; border-color:var(--turquoise); }
 
 .card { background:#fff; border:1.5px solid var(--turquoise-light); border-radius:18px; padding:28px; box-shadow:var(--shadow-sm); margin-bottom:24px; }
@@ -117,13 +118,13 @@ tbody td { padding:11px 14px; font-size:.88rem; }
 label { display:block; font-size:.78rem; font-weight:700; color:var(--gray); margin-bottom:7px; }
 input[type=text], select {
   width:100%; border:1.5px solid #c0e5ea; border-radius:12px; padding:11px 14px;
-  font-family:'Vazirmatn',sans-serif; font-size:.93rem; color:var(--text);
+  font-family:'Sahel',sans-serif; font-size:.93rem; color:var(--text);
   background:var(--turquoise-lighter); outline:none; text-align:right;
 }
 
-.btn-primary { width:100%; padding:12px; background:linear-gradient(135deg,var(--turquoise),var(--turquoise-dark)); border:none; border-radius:12px; font-family:'Vazirmatn',sans-serif; font-size:.95rem; font-weight:700; color:#fff; cursor:pointer; box-shadow:0 6px 20px rgba(25,184,194,.4); transition:transform .15s; }
+.btn-primary { width:100%; padding:12px; background:linear-gradient(135deg,var(--turquoise),var(--turquoise-dark)); border:none; border-radius:12px; font-family:'Sahel',sans-serif; font-size:.95rem; font-weight:700; color:#fff; cursor:pointer; box-shadow:0 6px 20px rgba(25,184,194,.4); transition:transform .15s; }
 .btn-primary:hover { transform:translateY(-2px); }
-.btn-sm { padding:8px 15px; border-radius:10px; font-family:'Vazirmatn',sans-serif; font-size:.82rem; font-weight:700; color:#fff; text-decoration:none; cursor:pointer; border:none; }
+.btn-sm { padding:8px 15px; border-radius:10px; font-family:'Sahel',sans-serif; font-size:.82rem; font-weight:700; color:#fff; text-decoration:none; cursor:pointer; border:none; }
 
 .back-link { display:inline-flex; align-items:center; gap:6px; margin-top:20px; color:var(--turquoise-dark); text-decoration:none; font-size:.9rem; font-weight:700; }
 </style>

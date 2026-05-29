@@ -2,10 +2,11 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>محتواهای آموزشی — دبیرستان دخترانه توانش</title>
-    <!-- Preload Vazirmatn Fonts -->
+  <title>محتواهای آموزشی — دبیرستان دخترانه مدبران</title>
+    <!-- Preload Sahel Fonts -->
     
     
     
@@ -31,16 +32,16 @@
         
 
     :root{
-      --turquoise: #19b8c2;
-      --turquoise-dark: #0c8790;
-      --turquoise-light: #e6f8fa;
-      --turquoise-lighter: #f0fbfd;
-      --text: #0f3d42;
+      --primary: #f5d55c;
+      --primary-dark: #685B2D;
+      --bg-dark: #1A170E;
+      --bg-content: #2C2717;
+      --text: #f5d55c;
       --shadow-sm: 0 4px 15px rgba(0,0,0,0.08);
       --shadow-md: 0 12px 30px rgba(0,0,0,0.12);
       --shadow-lg: 0 20px 50px rgba(0,0,0,0.18);
       --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      --white: #ffffff;
+      --white: #1A170E;
       --turquoise-50: #e0f7fa;
       --turquoise-100: #b2ebf2;
       --turquoise-300: #4dd0e1;
@@ -53,8 +54,8 @@
 
     *{ box-sizing: border-box; margin:0; padding:0; }
     body{
-      background: linear-gradient(to bottom, #f5fbfd, #ffffff);
-      color: var(--text); font-family: "Vazirmatn", sans-serif; line-height: 1.7;
+      background: var(--bg-dark);
+      color: var(--text); font-family: "Sahel", "Sahel", "Vazirmatn", sans-serif; line-height: 1.7;
     }
 
     /* هدر */
@@ -133,7 +134,7 @@
       border: 2px solid var(--turquoise-light);
     }
     .grade-card{
-      background: #ffffff;
+      background: #1A170E;
       border-radius: 20px;
       padding: 28px;
       text-align: center;
@@ -251,23 +252,23 @@ display: flex; align-items: center; gap: 10px; }
           <h3>ایفوگرافیکهای شیمی دهم</h3>
 
 	<div class="poster-images">
-		<img src="images/posters/Tavanesh-poster-info-1.jpg" alt="اینفوگرافیگ شیمی دهم " >
+		<img src="images/posters/Modaberan-poster-info-1.jpg" alt="اینفوگرافیگ شیمی دهم " >
         </div>
 	<br>
 	<div class="poster-images">
-		<img src="images/posters/Tavanesh-poster-info-2.jpg" alt="اینفوگرافیگ شیمی دهم " >
+		<img src="images/posters/Modaberan-poster-info-2.jpg" alt="اینفوگرافیگ شیمی دهم " >
         </div>
 	<br>
 	<div class="poster-images">
-		<img src="images/posters/Tavanesh-poster-info-3.jpg" alt="اینفوگرافیگ شیمی دهم " >
+		<img src="images/posters/Modaberan-poster-info-3.jpg" alt="اینفوگرافیگ شیمی دهم " >
         </div>
 	<br>
 	<div class="poster-images">
-		<img src="images/posters/Tavanesh-poster-info-4.jpg" alt="اینفوگرافیگ شیمی دهم " >
+		<img src="images/posters/Modaberan-poster-info-4.jpg" alt="اینفوگرافیگ شیمی دهم " >
         </div>
 	<br>
 	<div class="poster-images">
-		<img src="images/posters/Tavanesh-poster-info-5.jpg" alt="اینفوگرافیگ شیمی دهم " >
+		<img src="images/posters/Modaberan-poster-info-5.jpg" alt="اینفوگرافیگ شیمی دهم " >
         </div>
 	<br>
         </div>

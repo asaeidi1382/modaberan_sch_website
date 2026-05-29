@@ -1,26 +1,27 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>گالری مراسم و مناسبتها - دبیرستان توانش</title>
+  <title>گالری مراسم و مناسبتها - دبیرستان مدبران</title>
 
-  <!-- Preload Vazirmatn Fonts -->
-<link rel="preload" href="/fonts/Vazirmatn-ExtraLight.woff2" as="font" type="font/woff2" crossorigin="">
-<link rel="preload" href="/fonts/Vazirmatn-Light.woff2" as="font" type="font/woff2" crossorigin="">
-<link rel="preload" href="/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin="">
-<link rel="preload" href="/fonts/Vazirmatn-Medium.woff2" as="font" type="font/woff2" crossorigin="">
-<link rel="preload" href="/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin="">
-<link rel="preload" href="/fonts/Vazirmatn-ExtraBold.woff2" as="font" type="font/woff2" crossorigin="">
-<link rel="preload" href="/fonts/Vazirmatn-Black.woff2" as="font" type="font/woff2" crossorigin="">
+  <!-- Preload Sahel Fonts -->
+
+
+
+
+
+
+
 <style>
-    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-ExtraLight.woff2') format('woff2'); font-weight: 200; font-style: normal; font-display: swap; }
-    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-Light.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
-    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
-    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
-    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-ExtraBold.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
-    @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-Black.woff2') format('woff2'); font-weight: 900; font-style: normal; font-display: swap; }
+
+
+
+
+
+
+
 </style>
 
   <style>
@@ -29,12 +30,12 @@
       --turquoise-700: #0097a7;
       --turquoise-100: #e0f7fa;
       --turquoise-50:  #f0fcfd;
-      --white: #ffffff;
+      --white: #1A170E;
       --ink-900: #0f2f2e;
     }
 
     body {
-      font-family: "Vazirmatn", system-ui, sans-serif;
+      font-family: "Sahel", system-ui, sans-serif;
       background: var(--turquoise-50);
       margin: 0;
       color: var(--ink-900);
@@ -178,9 +179,9 @@
     const startIndex = 1;
     const endIndex = 80; // تعداد تصاویر این گالری را اینجا تنظیم کن
 
-    // نام فایل‌ها با صفرهای پیشرو: Tavanesh-ceremonies-001.jpg
+    // نام فایل‌ها با صفرهای پیشرو: Modaberan-ceremonies-001.jpg
     function pad3(n){ return n.toString().padStart(3, '0'); }
-    function fileName(n){ return `Tavanesh-ceremonies-${pad3(n)}.jpg`; }
+    function fileName(n){ return `Modaberan-ceremonies-${pad3(n)}.jpg`; }
 
     const galleryEl = document.getElementById('gallery');
     const items = [];

@@ -41,6 +41,7 @@ $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <html lang="fa" dir="rtl">
 
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
 
 <meta charset="UTF-8">
 
@@ -54,18 +55,9 @@ $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 <style>
 
-@font-face {
-  font-family:'Vazirmatn';
-  src:url('/fonts/Vazirmatn-Regular.woff2')
-  format('woff2');
-}
 
-@font-face {
-  font-family:'Vazirmatn';
-  src:url('/fonts/Vazirmatn-Bold.woff2')
-  format('woff2');
-  font-weight:700;
-}
+
+
 
 *{
   margin:0;
@@ -75,11 +67,11 @@ $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 :root {
 
-  --turquoise:#19b8c2;
-  --turquoise-dark:#0d8790;
-  --turquoise-light:#e8f8fa;
+  --primary: #f5d55c;
+  --primary-dark:#0d8790;
+  --bg-dark: #1A170E;
 
-  --text:#103d42;
+  --text: #f5d55c;
   --gray:#618b90;
 
   --shadow:0 10px 30px rgba(0,0,0,.08);
@@ -89,7 +81,7 @@ body {
 
   background:#f5fbfd;
 
-  font-family:'Vazirmatn';
+  font-family:'Sahel';
 
   color:var(--text);
 }
@@ -235,7 +227,7 @@ body {
 
   border:1.5px solid #d7eef1;
 
-  font-family:'Vazirmatn';
+  font-family:'Sahel';
 }
 
 .search-form button {
@@ -250,7 +242,7 @@ body {
 
   padding:0 22px;
 
-  font-family:'Vazirmatn';
+  font-family:'Sahel';
 
   cursor:pointer;
 }

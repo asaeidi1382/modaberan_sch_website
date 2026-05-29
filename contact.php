@@ -1,16 +1,18 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تماس با ما | دبیرستان دخترانه توانش</title>
+  <title>تماس با ما | دبیرستان دخترانه مدبران</title>
   
   
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
-    :root { --turquoise-50:#e0f7fa; --turquoise-100:#b2ebf2; --turquoise-300:#4dd0e1; --turquoise-500:#00bcd4; --turquoise-600:#00acc1; --turquoise-700:#0097a7; --turquoise-900:#006064; }
+    :root {
+      --bg-dark: #1A170E; --turquoise-50:#e0f7fa; --turquoise-100:#b2ebf2; --turquoise-300:#4dd0e1; --turquoise-500:#00bcd4; --turquoise-600:#00acc1; --turquoise-700:#0097a7; --turquoise-900:#006064; }
     *{margin:0;padding:0;box-sizing:border-box;}
-    body{font-family:'Vazirmatn',sans-serif;background:linear-gradient(135deg,var(--turquoise-50) 0%,#fff 100%);color:#424242;line-height:1.7;min-height:100vh;}
+    body{font-family:'Sahel',sans-serif;background:linear-gradient(135deg,var(--turquoise-50) 0%,#fff 100%);color:#424242;line-height:1.7;min-height:100vh;}
     header{background:var(--turquoise-700);color:white;padding:1.5rem 0;box-shadow:0 4px 15px rgba(0,0,0,.1);}
     header h1{text-align:center;font-size:2.2rem;margin-bottom:1rem;}
     nav ul{display:flex;justify-content:center;flex-wrap:wrap;gap:1.5rem;list-style:none;}
@@ -71,7 +73,7 @@
         <h3><i class="fas fa-info-circle"></i> اطلاعات تماس</h3>
         <p><i class="fas fa-map-marker-alt"></i> آدرس: استان کرمان، شهرستان زرند، شهرک زیتون، لاله ۳</p>
         <p><i class="fas fa-phone"></i> تلفن: ۰۳۴-۳۳۴۰۱۵۲۰</p>
-        <p><i class="fas fa-envelope"></i> ایمیل: info@tavanesh-sch.ir</p>
+        <p><i class="fas fa-envelope"></i> ایمیل: info@modaberan-sch.ir</p>
         <p><i class="fas fa-clock"></i> ساعات پاسخگویی: شنبه تا چهارشنبه ۸:۰۰ الی ۱۴:۰۰</p>
       </div>
 
@@ -100,7 +102,7 @@
     
 
   <footer>
-    <p>© ۱۴۰۴ تمامی حقوق برای دبیرستان دخترانه توانش محفوظ است.</p>
+    <p>© ۱۴۰۴ تمامی حقوق برای دبیرستان دخترانه مدبران محفوظ است.</p>
   </footer>
 
 

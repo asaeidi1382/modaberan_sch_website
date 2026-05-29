@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="fa">
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
   <meta charset="UTF-8">
-  <title>آموزش‌های غیرحضوری - دبیرستان دخترانه توانش</title>
+  <title>آموزش‌های غیرحضوری - دبیرستان دخترانه مدبران</title>
   <!-- فونت وزیر -->
   
   <style>
     body { 
-      font-family: 'Vazirmatn', Tahoma, sans-serif; 
+      font-family: 'Sahel', Tahoma, sans-serif;
       background: #e0f7f9; 
       margin: 0; 
       padding: 0; 
@@ -38,7 +39,7 @@
     .video-box { 
       flex: 1 1 300px; 
       max-width: 400px; 
-      background: #ffffff; 
+      background: #1A170E;
       padding: 15px; 
       border-radius: 10px; 
       box-shadow: 0 3px 8px rgba(0,0,0,0.1); 

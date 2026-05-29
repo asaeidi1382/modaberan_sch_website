@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تماس با ما | دبیرستان دخترانه توانش</title>
+  <title>تماس با ما | دبیرستان دخترانه مدبران</title>
   
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     :root {
+      --bg-dark: #1A170E;
       --turquoise-50:#e0f7fa;
       --turquoise-100:#b2ebf2;
       --turquoise-300:#4dd0e1;
@@ -18,7 +20,7 @@
     }
     *{margin:0;padding:0;box-sizing:border-box;}
     body{
-      font-family:'Vazirmatn',sans-serif;
+      font-family:'Sahel',sans-serif;
       background:linear-gradient(135deg,var(--turquoise-50) 0%,#fff 100%);
       color:#424242;
       line-height:1.7;
@@ -244,8 +246,8 @@
         <h3>اطلاعات تماس</h3>
         <p>آدرس: استان کرمان، شهرستان زرند، شهرک زیتون، لاله ۳</p>
         <p>۰۳۴- تلفن: ۳۳۴۰۱۵۲۰</p>
-        <p>ایمیل ۱ : admin@tavanesh-sch.ir</p>
-        <p>ایمیل ۲ : tavaneshhs@gmail.com</p>
+        <p>ایمیل ۱ : admin@modaberan-sch.ir</p>
+        <p>ایمیل ۲ : modaberanhs@gmail.com</p>
         <p>---</p>
         <p>همراه موسس : ۰۹۱۳۸۴۴۱۰۷۵ خانم میرزایی</p>
         <p>همراه مدیر : ۰۹۱۳۲۴۱۲۶۹۶ خانم سعیدی</p>
@@ -282,7 +284,7 @@
   </a>
 
   <footer>
-    <p>© ۱۴۰۴ تمامی حقوق برای دبیرستان دخترانه توانش محفوظ است.</p>
+    <p>© ۱۴۰۴ تمامی حقوق برای دبیرستان دخترانه مدبران محفوظ است.</p>
   </footer>
 
 

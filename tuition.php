@@ -48,25 +48,26 @@ $statusClass = ['paid'=>'paid','partial'=>'partial','unpaid'=>'unpaid'];
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>اقساط شهریه — توانش</title>
+<title>اقساط شهریه — مدبران</title>
 <link rel="icon" href="/images/logo-T.png" type="image/png">
 <style>
-@font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Light.woff2') format('woff2'); font-weight:300; font-display:swap; }
-@font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight:400; font-display:swap; }
-@font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Medium.woff2') format('woff2'); font-weight:500; font-display:swap; }
-@font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight:700; font-display:swap; }
-@font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-ExtraBold.woff2') format('woff2'); font-weight:800; font-display:swap; }
+
+
+
+
+
 
 *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
 
 :root {
-  --turquoise:        #19b8c2;
-  --turquoise-dark:   #0c8790;
-  --turquoise-light:  #e6f8fa;
-  --turquoise-lighter:#f0fbfd;
-  --text:             #0f3d42;
+  --primary: #f5d55c;
+  --primary-dark:   #685B2D;
+  --bg-dark: #1A170E;
+  --bg-content: #2C2717;
+  --text: #f5d55c;
   --gray:             #4e8a90;
   --green:            #1a9960;
   --green-light:      #f0fdf4;
@@ -81,7 +82,7 @@ $statusClass = ['paid'=>'paid','partial'=>'partial','unpaid'=>'unpaid'];
   --transition:       all 0.35s cubic-bezier(0.4,0,0.2,1);
 }
 
-body { min-height:100vh; background:linear-gradient(to bottom,#f5fbfd,#fff); font-family:'Vazirmatn',sans-serif; color:var(--text); line-height:1.7; }
+body { min-height:100vh; background:linear-gradient(to bottom,#f5fbfd,#fff); font-family:'Sahel',sans-serif; color:var(--text); line-height:1.7; }
 
 /* نوار بالا */
 .topbar { background:var(--turquoise); color:#fff; position:sticky; top:0; z-index:1000; box-shadow:var(--shadow-md); }
@@ -92,7 +93,7 @@ body { min-height:100vh; background:linear-gradient(to bottom,#f5fbfd,#fff); fon
 .brand-title { font-size:1.2rem; font-weight:800; }
 .brand-sub   { font-size:.8rem; opacity:.9; font-weight:300; }
 .topbar-left { display:flex; align-items:center; gap:10px; }
-.btn-back    { padding:8px 16px; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.35); border-radius:10px; font-family:'Vazirmatn',sans-serif; font-size:.85rem; font-weight:700; color:#fff; text-decoration:none; transition:var(--transition); }
+.btn-back    { padding:8px 16px; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.35); border-radius:10px; font-family:'Sahel',sans-serif; font-size:.85rem; font-weight:700; color:#fff; text-decoration:none; transition:var(--transition); }
 .btn-back:hover { background:rgba(255,255,255,.28); }
 
 /* محتوا */
@@ -158,9 +159,9 @@ tbody td { padding:14px 16px; font-size:.9rem; vertical-align:middle; }
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <div class="brand-logo"><img src="/images/logo-Tw.png" alt="لوگو توانش"></div>
+      <div class="brand-logo"><img src="/images/logo-Tw.png" alt="لوگو مدبران"></div>
       <div>
-        <div class="brand-title">دبیرستان دخترانه توانش</div>
+        <div class="brand-title">دبیرستان دخترانه مدبران</div>
         <div class="brand-sub">اقساط شهریه</div>
       </div>
     </div>
@@ -179,7 +180,7 @@ tbody td { padding:14px 16px; font-size:.9rem; vertical-align:middle; }
         </div>
         <div style="background:#fff; padding:10px 15px; border-radius:12px; border:1.5px solid var(--turquoise-light); box-shadow:var(--shadow-sm);">
             <label style="font-size:0.8rem; color:var(--gray); display:block; margin-bottom:5px;">سال تحصیلی:</label>
-            <select onchange="window.location.href='?year='+this.value" style="border:none; background:transparent; font-family:Vazirmatn; font-weight:700; color:var(--turquoise-dark); outline:none; cursor:pointer;">
+            <select onchange="window.location.href='?year='+this.value" style="border:none; background:transparent; font-family:Sahel; font-weight:700; color:var(--turquoise-dark); outline:none; cursor:pointer;">
                 <?php foreach ($academic_years as $y): ?>
                     <option value="<?= $y ?>" <?= $y===$active_year?'selected':'' ?>><?= to_persian_num($y) ?></option>
                 <?php endforeach; ?>

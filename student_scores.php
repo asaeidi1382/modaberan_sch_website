@@ -48,27 +48,28 @@ function getStatusLabel($status) {
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>نمرات من — دبیرستان توانش</title>
+<title>نمرات من — دبیرستان مدبران</title>
 <link rel="icon" href="/images/logo-T.png" type="image/png">
 <style>
-@font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight:400; font-display:swap; }
-@font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight:700; font-display:swap; }
-body { font-family:'Vazirmatn', sans-serif; background:#f5fbfd; color:#0f3d42; padding:20px; line-height:1.6; }
+
+
+body { font-family:'Sahel', sans-serif; background:#f5fbfd; color:#f5d55c; padding:20px; line-height:1.6; }
 .container { max-width:900px; margin:0 auto; }
-.card { background:#fff; border-radius:18px; padding:25px; box-shadow:0 4px 15px rgba(0,0,0,.05); border:1.5px solid #e6f8fa; }
-h1 { color:#0c8790; margin-bottom:20px; text-align:center; }
-.btn { padding:10px 20px; border-radius:10px; border:none; cursor:pointer; font-family:Vazirmatn; font-weight:700; transition:0.3s; text-decoration:none; display:inline-block; }
-.btn-secondary { background:#e6f8fa; color:#0c8790; margin-bottom:20px; }
-.table-wrap { overflow-x:auto; border-radius:14px; border:1.5px solid #e6f8fa; }
+.card { background:#fff; border-radius:18px; padding:25px; box-shadow:0 4px 15px rgba(0,0,0,.05); border:1.5px solid #1A170E; }
+h1 { color:#685B2D; margin-bottom:20px; text-align:center; }
+.btn { padding:10px 20px; border-radius:10px; border:none; cursor:pointer; font-family:Sahel; font-weight:700; transition:0.3s; text-decoration:none; display:inline-block; }
+.btn-secondary { background:#1A170E; color:#685B2D; margin-bottom:20px; }
+.table-wrap { overflow-x:auto; border-radius:14px; border:1.5px solid #1A170E; }
 table { width:100%; border-collapse:collapse; background:#fff; }
-th, td { padding:14px; text-align:right; border-bottom:1px solid #f0fbfd; }
-th { background:#f0fbfd; color:#0c8790; font-size:.85rem; }
+th, td { padding:14px; text-align:right; border-bottom:1px solid #2C2717; }
+th { background:#2C2717; color:#685B2D; font-size:.85rem; }
 .score-value { font-weight:700; font-size:1.1rem; }
 .score-low { color:#c94040; }
 .score-medium { color:#ff9800; }
-.score-high { color:#19b8c2; }
+.score-high { color:#f5d55c; }
 .score-excellent { color:#1a9960; }
 .status-absent { color:#c94040; }
 .status-excused { color:#997a1a; }
@@ -81,7 +82,7 @@ th:hover { background:#e0f2f4 !important; }
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:10px;">
         <div style="display:flex; align-items:center; gap:15px;">
             <h1>🏆 نمرات من</h1>
-            <select onchange="location.href='?year='+this.value" style="padding:5px 10px; border-radius:8px; border:1.5px solid #c0e5ea; font-family:Vazirmatn; font-size:0.9rem; color:#0c8790; outline:none;">
+            <select onchange="location.href='?year='+this.value" style="padding:5px 10px; border-radius:8px; border:1.5px solid #c0e5ea; font-family:Sahel; font-size:0.9rem; color:#685B2D; outline:none;">
                 <?php 
                 $years = ['1404-1405', '1405-1406'];
                 foreach($years as $y): ?>
