@@ -19,7 +19,7 @@ $adminName = $_SESSION['admin_name'] ?? 'مدیریت';
 <meta name="viewport"
       content="width=device-width, initial-scale=1.0">
 
-<title>پنل مدیریت — توانش</title>
+<title>پنل مدیریت — مدبران</title>
 
 <link rel="icon"
       href="/images/logo-T.png"
@@ -355,7 +355,7 @@ main {
       <div>
 
         <div class="brand-title">
-          دبیرستان دخترانه توانش
+          دبیرستان دخترانه مدبران
         </div>
 
         <div class="brand-sub">
@@ -411,7 +411,7 @@ main {
 
     <p>
 
-      به سامانه مدیریت دبیرستان توانش خوش آمدید.
+      به سامانه مدیریت دبیرستان مدبران خوش آمدید.
 
     </p>
 

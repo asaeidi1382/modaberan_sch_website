@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>دبیرستان دخترانه توانش — خانه دختران توانمند فردا</title>
+  <title>دبیرستان دخترانه مدبران — </title>
 
   <!-- Favicon برای نمایش در نتایج گوگل و تب مرورگر -->
   <link rel="icon" href="images/logo-T.png" type="image/png" sizes="48x48">
@@ -18,11 +18,11 @@
   {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
-    "name": "دبیرستان دخترانه توانش",
-    "alternateName": "مدرسه توانش",
+    "name": "دبیرستان دخترانه مدبران",
+    "alternateName": "مدرسه مدبران",
     "url": "https://tavanesh-sch.ir",
     "logo": "https://tavanesh-sch.ir/images/logo-T.png",
-    "description": "خانه دختران توانمند فردا - دبیرستان دخترانه توانش زرند",
+    "description": " - دبیرستان دخترانه مدبران زرند",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "زرند، شهرک زیتون، لاله ۳",
@@ -332,7 +332,7 @@
       <li><a href="gallery.php">گالری تصاویر</a></li>
       <li><a href="learning.php">محتواهای آموزشی</a></li>
       <li><a href="services.php">خدمات به مدارس</a></li>
-      <li><a href="news.php">اخبار توانش</a></li>
+      <li><a href="news.php">اخبار مدبران</a></li>
       <li><a href="contactus.php">تماس با ما</a></li>
     </ul>
   </aside>
@@ -355,7 +355,7 @@
     <section class="quick-links">
       <a class="quick-link" href="learning.php">محتواهای آموزشی</a>
       <a class="quick-link" href="login.php">ورود کاربران</a>
-      <a class="quick-link" href="news.php">اخبار توانش</a>
+      <a class="quick-link" href="news.php">اخبار مدبران</a>
       <a class="quick-link" href="contactus.php">تماس با ما</a>
     </section>
 

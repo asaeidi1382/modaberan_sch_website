@@ -11,7 +11,7 @@ $news_items = $db->query("SELECT * FROM news ORDER BY id DESC")->fetchAll(PDO::F
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>اخبار دبیرستان دخترانه توانش</title>
+  <title>اخبار دبیرستان دخترانه مدبران</title>
   <style>
     @font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Light.woff2') format('woff2'); font-weight:300; font-display:swap; }
     @font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight:400; font-display:swap; }
@@ -140,7 +140,7 @@ $news_items = $db->query("SELECT * FROM news ORDER BY id DESC")->fetchAll(PDO::F
 
 <header>
   <a href="index.php"><img class="header-logo" src="images/logo-named.png" alt="لوگو"></a>
-  <h1>اخبار دبیرستان دخترانه توانش</h1>
+  <h1>اخبار دبیرستان دخترانه مدبران</h1>
   <p>آخرین رویدادها و اطلاعیه‌های مدرسه</p>
 </header>
 
@@ -181,7 +181,7 @@ $news_items = $db->query("SELECT * FROM news ORDER BY id DESC")->fetchAll(PDO::F
 </main>
 
 <footer>
-  <p>© تمامی حقوق متعلق به دبیرستان دخترانه توانش است</p>
+  <p>© تمامی حقوق متعلق به دبیرستان دخترانه مدبران است</p>
 </footer>
 
 <a href="index.php" class="back-to-home">🏠 بازگشت به صفحه اصلی</a>

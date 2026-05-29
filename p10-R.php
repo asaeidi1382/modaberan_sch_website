@@ -7,7 +7,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>محتواهای آموزشی توانش 📚</title>
+    <title>محتواهای آموزشی مدبران 📚</title>
     <!-- Preload Vazirmatn Fonts -->
     
     
@@ -194,7 +194,7 @@
     </style>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>محتواهای آموزشی دبیرستان دخترانه توانش</title>
+    <title>محتواهای آموزشی دبیرستان دخترانه مدبران</title>
     <!-- فونت وزیرمتن -->
     <style>
         :root {

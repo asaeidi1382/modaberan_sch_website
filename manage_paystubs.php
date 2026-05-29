@@ -95,7 +95,7 @@ $all_paystubs = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مدیریت فیش‌های حقوقی — توانش</title>
+<title>مدیریت فیش‌های حقوقی — مدبران</title>
 <link rel="icon" href="/images/logo-T.png" type="image/png">
 <style>
 @font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Light.woff2') format('woff2'); font-weight:300; font-display:swap; }

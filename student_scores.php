@@ -50,7 +50,7 @@ function getStatusLabel($status) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>نمرات من — دبیرستان توانش</title>
+<title>نمرات من — دبیرستان مدبران</title>
 <link rel="icon" href="/images/logo-T.png" type="image/png">
 <style>
 @font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight:400; font-display:swap; }

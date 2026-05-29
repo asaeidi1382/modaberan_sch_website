@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دانلودها | دبیرستان توانش</title>
+  <title>دانلودها | دبیرستان مدبران</title>
   
   
   <style>
@@ -68,7 +68,7 @@
     
 
   <footer>
-    <p>© تمامی حقوق برای دبیرستان توانش محفوظ است.</p>
+    <p>© تمامی حقوق برای دبیرستان مدبران محفوظ است.</p>
   </footer>
 
 

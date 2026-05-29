@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تماس با ما - توانش</title>
+    <title>تماس با ما - مدبران</title>
     <style>
         :root {
             --turquoise-50: #e0f7fa;
@@ -133,7 +133,7 @@
     </a>
 
     <footer>
-        <p>&copy; ۱۴۰۴ توانش - تمامی حقوق محفوظ است</p>
+        <p>&copy; ۱۴۰۴ مدبران - تمامی حقوق محفوظ است</p>
     </footer>
 
     <script>

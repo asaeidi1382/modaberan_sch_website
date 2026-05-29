@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>مدرسه آنلاین — دبیرستان دخترانه توانش</title>
+  <title>مدرسه آنلاین — دبیرستان دخترانه مدبران</title>
   <!-- Preload Vazirmatn Fonts -->
   
   
@@ -351,7 +351,7 @@
   
   <main class="content" class="content">
     <section class="learning-section">
-      <h2>📺مدرسه مجازی توانش🖥️</h2>
+      <h2>📺مدرسه مجازی مدبران🖥️</h2>
 
       <div class="grades-grid">
 
@@ -410,7 +410,7 @@
 
 
       <br>
-      <h2>آموزش دبیران و دانش آموزان- مدرسه مجازی توانش</h2>
+      <h2>آموزش دبیران و دانش آموزان- مدرسه مجازی مدبران</h2>
 
       <div class="grades-grid">
         <div class="grade-card">
@@ -455,7 +455,7 @@
       <br>
       <br>
       <br>
-      <h2>لینکهای مورد نیاز دبیران مدرسه مجازی توانش </h2>
+      <h2>لینکهای مورد نیاز دبیران مدرسه مجازی مدبران </h2>
 
       <br>
       <h1>کلاس یک / دهم تجربی و ریاضی</h1>

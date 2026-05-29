@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>محتواهای آموزشی — دبیرستان دخترانه توانش</title>
+  <title>محتواهای آموزشی — دبیرستان دخترانه مدبران</title>
     <!-- Preload Vazirmatn Fonts -->
     
     
@@ -231,7 +231,7 @@ display: flex; align-items: center; gap: 10px; }
   
   <main class="content" class="content">
     <section class="learning-section">
-      <h2>📚 محتواهای آموزشی اختصاصی توانش </h2>
+      <h2>📚 محتواهای آموزشی اختصاصی مدبران </h2>
 
       <div class="grades-grid">
 

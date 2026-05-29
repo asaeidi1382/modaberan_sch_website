@@ -17,7 +17,7 @@ if ($isLoggedIn) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>دبیرستان دخترانه توانش — خانه دختران توانمند فردا</title>
+  <title>دبیرستان دخترانه مدبران — </title>
 
   <?php include 'header_styles.php'; ?>
   <style>
@@ -178,7 +178,7 @@ if ($isLoggedIn) {
 
     <section class="quick-links">
       <a class="quick-linkb" href="vlearning.php">مدرسه مجازی</a>
-      <a class="quick-link" href="news.php">اخبار توانش</a>
+      <a class="quick-link" href="news.php">اخبار مدبران</a>
       <a class="quick-link" href="learning.php">محتواهای آموزشی</a>
       <a class="quick-link" href="teachers.php">کادر آموزشی</a>
     </section>

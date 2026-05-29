@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ثبت‌نام — دبیرستان دخترانه توانش</title>
+<title>ثبت‌نام — دبیرستان دخترانه مدبران</title>
 <link rel="icon" href="/images/logo-T.png" type="image/png">
 <style>
 
@@ -172,10 +172,10 @@ input::placeholder { color:#a8d5da; }
 
 <div class="topbar">
   <div class="topbar-logo">
-    <img src="/images/logo-Tw.png" alt="لوگو دبیرستان توانش">
+    <img src="/images/logo-Tw.png" alt="لوگو دبیرستان مدبران">
   </div>
   <div class="topbar-text">
-    <h1>دبیرستان دخترانه توانش</h1>
+    <h1>دبیرستان دخترانه مدبران</h1>
     <p>ثبت‌نام در پرتال</p>
   </div>
 </div>

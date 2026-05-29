@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>دبیرستان دخترانه توانش — معرفی گروه مشاوران</title>
+  <title>دبیرستان دخترانه مدبران — معرفی گروه مشاوران</title>
 
   
 
@@ -203,14 +203,14 @@
       <li><a href="gallery.php">گالری تصاویر</a></li>
       <li><a href="learning.php">محتواهای آموزشی</a></li>
       <li><a href="services.php">خدمات به مدارس</a></li>
-      <li><a href="news.php">اخبار توانش </a></li>
+      <li><a href="news.php">اخبار مدبران </a></li>
       <li><a href="contactus.php">تماس با ما</a></li>
     </ul>
   </aside>
 
   
     <h1 style="font-size:2.2rem; margin-bottom:24px; color:var(--turquoise-dark);">معرفی گروه مشاوران</h1> 
-    <h1 style="font-size:1.2rem; margin-bottom:24px; color:var(--turquoise-dark);">مشاورین تحصیلی اختصاصی دبیرستان دخترانه توانش سوالات شما را در زمینه های گوناگون پاسخ خواهند داد.</h1>
+    <h1 style="font-size:1.2rem; margin-bottom:24px; color:var(--turquoise-dark);">مشاورین تحصیلی اختصاصی دبیرستان دخترانه مدبران سوالات شما را در زمینه های گوناگون پاسخ خواهند داد.</h1>
 
 
     <div class="teachers-container">

@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <meta name="viewport"
       content="width=device-width, initial-scale=1.0">
 
-<title>ورود مدیریت — دبیرستان توانش</title>
+<title>ورود مدیریت — دبیرستان مدبران</title>
 
 <link rel="icon"
       href="/images/logo-T.png"
@@ -348,7 +348,7 @@ body {
 
   <div class="subtitle">
 
-    سامانه مدیریت دبیرستان دخترانه توانش
+    سامانه مدیریت دبیرستان دخترانه مدبران
 
   </div>
 
@@ -395,7 +395,7 @@ body {
 
   <div class="footer-note">
 
-    © سامانه مدیریت دبیرستان توانش
+    © سامانه مدیریت دبیرستان مدبران
 
   </div>
 

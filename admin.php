@@ -916,7 +916,7 @@ $tab = $_GET['tab'] ?? 'db_mgmt';
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>پنل مدیریت — توانش</title>
+<title>پنل مدیریت — مدبران</title>
 <link rel="icon" href="/images/logo-T.png" type="image/png">
 <style>
 @font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Light.woff2') format('woff2'); font-weight:300; font-display:swap; }
@@ -1023,7 +1023,7 @@ tbody td { padding:11px 14px; font-size:.88rem; }
     <div class="brand">
       <div class="brand-logo"><img src="/images/logo-Tw.png" alt="لوگو"></div>
       <div>
-        <div class="brand-title">پنل مدیریت توانش</div>
+        <div class="brand-title">پنل مدیریت مدبران</div>
         <div class="brand-sub">مدیریت دانش‌آموزان و اقساط</div>
       </div>
     </div>

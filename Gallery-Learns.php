@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>گالری مطالب آموزشی- دبیرستان توانش</title>
+  <title>گالری مطالب آموزشی- دبیرستان مدبران</title>
 
   
 

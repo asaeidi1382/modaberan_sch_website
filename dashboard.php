@@ -14,7 +14,7 @@ $profile_image = $stmt->fetchColumn();
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>داشبورد — دبیرستان دخترانه توانش</title>
+<title>داشبورد — دبیرستان دخترانه مدبران</title>
 <style>
 .placeholder-msg { padding: 40px; text-align: center; background: #fff; border-radius: 20px; border: 1.5px dashed var(--turquoise); margin-top: 20px; }
 .placeholder-msg h2 { color: var(--turquoise-dark); margin-bottom: 10px; }
@@ -116,9 +116,9 @@ main { max-width:1000px; margin:0 auto; padding:40px 20px 60px; animation:fadeIn
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <div class="brand-logo"><img src="/images/logo-Tw.png" alt="لوگو توانش"></div>
+      <div class="brand-logo"><img src="/images/logo-Tw.png" alt="لوگو مدبران"></div>
       <div>
-        <div class="brand-title">دبیرستان دخترانه توانش</div>
+        <div class="brand-title">دبیرستان دخترانه مدبران</div>
         <div class="brand-sub">پرتال <?= $_SESSION['role'] === 'staff' ? 'کارکنان' : 'دانش‌آموزی' ?></div>
       </div>
     </div>
@@ -345,7 +345,7 @@ main { max-width:1000px; margin:0 auto; padding:40px 20px 60px; animation:fadeIn
   <?php else: ?>
     <div class="welcome">
       <h1>سلام، <span><?= to_persian_num(htmlspecialchars($fullName)) ?></span> خوش آمدید 👋</h1>
-      <p>به پرتال <?= $_SESSION['role'] === 'staff' ? 'کارکنان' : 'دانش‌آموزی' ?> دبیرستان توانش خوش آمدید. از بخش‌های زیر استفاده کنید.</p>
+      <p>به پرتال <?= $_SESSION['role'] === 'staff' ? 'کارکنان' : 'دانش‌آموزی' ?> دبیرستان مدبران خوش آمدید. از بخش‌های زیر استفاده کنید.</p>
     </div>
 
     <div class="section-title">امکانات پرتال</div>

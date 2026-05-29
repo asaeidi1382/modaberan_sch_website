@@ -74,7 +74,7 @@ function toPersianNum($str) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>پیش ثبت‌نام دبیرستان دخترانه توانش</title>
+    <title>پیش ثبت‌نام دبیرستان دخترانه مدبران</title>
     <link rel="preload" href="/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin="">
     <link rel="preload" href="/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin="">
     <style>
@@ -154,8 +154,8 @@ function toPersianNum($str) {
         </div>
     <?php else: ?>
         <div class="header">
-            <div class="logo"><img src="images/logo-Tw.png" alt="لوگو توانش" onerror="this.src='https://via.placeholder.com/80?text=Logo'"></div>
-            <h1>به سامانه پیش ثبت‌نام دبیرستان توانش خوش آمدید</h1>
+            <div class="logo"><img src="images/logo-Tw.png" alt="لوگو مدبران" onerror="this.src='https://via.placeholder.com/80?text=Logo'"></div>
+            <h1>به سامانه پیش ثبت‌نام دبیرستان مدبران خوش آمدید</h1>
             <p>پیش ثبت‌نام سال تحصیلی ۱۴۰۵-۱۴۰۶</p>
         </div>
         <div class="progress-bar">

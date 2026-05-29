@@ -50,7 +50,7 @@ $statusClass = ['paid'=>'paid','partial'=>'partial','unpaid'=>'unpaid'];
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>اقساط شهریه — توانش</title>
+<title>اقساط شهریه — مدبران</title>
 <link rel="icon" href="/images/logo-T.png" type="image/png">
 <style>
 @font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Light.woff2') format('woff2'); font-weight:300; font-display:swap; }
@@ -158,9 +158,9 @@ tbody td { padding:14px 16px; font-size:.9rem; vertical-align:middle; }
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <div class="brand-logo"><img src="/images/logo-Tw.png" alt="لوگو توانش"></div>
+      <div class="brand-logo"><img src="/images/logo-Tw.png" alt="لوگو مدبران"></div>
       <div>
-        <div class="brand-title">دبیرستان دخترانه توانش</div>
+        <div class="brand-title">دبیرستان دخترانه مدبران</div>
         <div class="brand-sub">اقساط شهریه</div>
       </div>
     </div>

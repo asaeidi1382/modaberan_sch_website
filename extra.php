@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>دبیرستان دخترانه توانش — کلاس‌های فوق‌برنامه</title>
+  <title>دبیرستان دخترانه مدبران — کلاس‌های فوق‌برنامه</title>
 
   
 
@@ -225,7 +225,7 @@
       <li><a href="gallery.php">گالری تصاویر</a></li>
       <li><a href="learning.php">محتواهای آموزشی</a></li>
       <li><a href="services.php">خدمات به مدارس</a></li>
-      <li><a href="news.php">اخبار توانش </a></li>
+      <li><a href="news.php">اخبار مدبران </a></li>
       <li><a href="contactus.php">تماس با ما</a></li>
     </ul>
   </aside>

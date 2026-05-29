@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>دبیرستان دخترانه توانش — خدمات به سایر مدارس</title>
+  <title>دبیرستان دخترانه مدبران — خدمات به سایر مدارس</title>
 
   
 
@@ -242,13 +242,13 @@
       <li><a href="gallery.php">گالری تصاویر</a></li>
       <li><a href="learning.php">محتواهای آموزشی</a></li>
       <li><a href="services.php">خدمات به مدارس</a></li>
-      <li><a href="news.php">اخبار توانش </a></li>
+      <li><a href="news.php">اخبار مدبران </a></li>
       <li><a href="contactus.php">تماس با ما</a></li>
     </ul>
   </aside>
 
   
-    <h1 style="font-size:2.2rem; margin-bottom:24px; color:var(--turquoise-dark);">خدمات دبیرستان دخترانه توانش به سایر مدارس غیر دولتی</h1>
+    <h1 style="font-size:2.2rem; margin-bottom:24px; color:var(--turquoise-dark);">خدمات دبیرستان دخترانه مدبران به سایر مدارس غیر دولتی</h1>
     
     <div style="font-size:1.15rem; line-height:2; text-align:justify; margin-bottom: 32px;">
       <p>واحد فناوری اطلاعات این دبیرستان برای اولین بار در منطقه اقدام به طراحی سیستم حقوق و دستمزد ویژه کادر اجرایی و آموزشی نموده و آمادگی این را دارد که در صورت درخواست سایر مدارس غیردولتی برای پیاده‌سازی آن در سراسر کشور اقدام نماید.</p>

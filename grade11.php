@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ریاضی پایه یازدهم — دبیرستان دخترانه توانش</title>
+  <title>ریاضی پایه یازدهم — دبیرستان دخترانه مدبران</title>
   
   <style>
     :root {

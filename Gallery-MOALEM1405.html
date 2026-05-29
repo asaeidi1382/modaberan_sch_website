@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>گالری بزرگداشت روز معلم - دبیرستان توانش</title>
+  <title>گالری بزرگداشت روز معلم - دبیرستان مدبران</title>
 
   <!-- فونت محلی Vazirmatn -->
   <style>

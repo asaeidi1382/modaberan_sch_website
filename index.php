@@ -22,7 +22,7 @@ if ($isLoggedIn) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>دبیرستان دخترانه توانش — خانه دختران توانمند فردا</title>
+  <title>دبیرستان دخترانه مدبران — </title>
 
       <!-- Preload Vazirmatn Fonts -->
     <link rel="preload" href="/fonts/Vazirmatn-ExtraLight.woff2" as="font" type="font/woff2" crossorigin="">
@@ -129,11 +129,11 @@ if ($isLoggedIn) {
   {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
-    "name": "دبیرستان دخترانه توانش",
-    "alternateName": "مدرسه توانش",
+    "name": "دبیرستان دخترانه مدبران",
+    "alternateName": "مدرسه مدبران",
     "url": "https://tavanesh-sch.ir",
     "logo": "https://tavanesh-sch.ir/images/logo-T.png",
-    "description": "خانه دختران توانمند فردا - دبیرستان دخترانه توانش زرند",
+    "description": " - دبیرستان دخترانه مدبران زرند",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "زرند، شهرک زیتون، لاله ۳",
@@ -503,10 +503,10 @@ if ($isLoggedIn) {
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <div class="logo"><img src="images/logo-Tw.png" alt="لوگو توانش"></div>
+      <div class="logo"><img src="images/logo-Tw.png" alt="لوگو مدبران"></div>
       <div class="titles">
-        <div class="site-title">دبیرستان دخترانه توانش</div>
-        <div class="page-subtitle">خانه دختران توانمند فردا</div>
+        <div class="site-title">دبیرستان دخترانه مدبران</div>
+        <div class="page-subtitle"></div>
       </div>
     </div>
     <div class="topbar-left">
@@ -555,7 +555,7 @@ if ($isLoggedIn) {
       <li><a href="vlearning.html">مدرسه مجازی</a></li>
       <li><a href="services.html">خدمات به مدارس</a></li>
       <li><a href="login.php">ورود کاربران</a></li>
-            <li><a href="news.php">اخبار توانش</a></li>
+            <li><a href="news.php">اخبار مدبران</a></li>
       <li><a href="contactus.html">تماس با ما</a></li>
     </ul>
   </aside>
@@ -573,7 +573,7 @@ if ($isLoggedIn) {
 
     <section class="quick-links">
       <a class="quick-link shining-btn btn-vlearning" href="vlearning.html">مدرسه مجازی</a>
-      <a class="quick-link" href="news.php">اخبار توانش</a>
+      <a class="quick-link" href="news.php">اخبار مدبران</a>
       <a class="quick-link" href="learning.html">محتواهای آموزشی</a>
       <a class="quick-link shining-btn btn-preregister" href="pre-register.php">پیش ثبت نام</a>
     </section>

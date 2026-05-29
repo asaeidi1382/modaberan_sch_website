@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>دبیرستان دخترانه توانش — کادر اجرایی</title>
+  <title>دبیرستان دخترانه مدبران — کادر اجرایی</title>
 
   <style>
     :root{
@@ -266,7 +266,7 @@
       <li><a href="gallery.php">گالری تصاویر</a></li>
       <li><a href="learning.php">محتواهای آموزشی</a></li>
       <li><a href="services.php">خدمات به مدارس</a></li>
-      <li><a href="news.php">اخبار توانش </a></li>
+      <li><a href="news.php">اخبار مدبران </a></li>
       <li><a href="contactus.php">تماس با ما</a></li>
     </ul>
   </aside>
@@ -282,7 +282,7 @@
         <img src="images/staff/mirzayi-m.jpg" alt="سرکار خانم فاطمه میرزایی">
         <div class="staff-info">
           <h3>سرکار خانم فاطمه میرزایی</h3>
-          <p class="position">مؤسس دبیرستان دخترانه توانش</p>
+          <p class="position">مؤسس دبیرستان دخترانه مدبران</p>
           <p class="bio">بیش از ۲۰ سال سابقه تدریس ریاضی و مسئولیتهای مختلف در آموزش و پرورش</p>
         </div>
       </div>
@@ -292,7 +292,7 @@
         <img src="images/staff/saeidi.jpg" alt="سرکار خانم فاطمه سعیدی">
         <div class="staff-info">
           <h3>سرکار خانم فاطمه سعیدی</h3>
-          <p class="position">مدیر دبیرستان دخترانه توانش</p>
+          <p class="position">مدیر دبیرستان دخترانه مدبران</p>
           <p class="bio">کارشناس ارشد شیمی فیزیک</p>
           <p class="bio">مدرس زبان انگلیسی </p>
           <p class="bio">با بیش از 18 سال سابقه تدریس و مدیریت&nbsp;</p>

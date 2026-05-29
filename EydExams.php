@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>آزمونهای عیدانه 1405 — دبیرستان دخترانه توانش</title>
+  <title>آزمونهای عیدانه 1405 — دبیرستان دخترانه مدبران</title>
     <!-- Preload Vazirmatn Fonts -->
     
     

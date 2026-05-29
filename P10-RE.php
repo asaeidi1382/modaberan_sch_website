@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>محتواهای آموزشی — دبیرستان دخترانه توانش</title>
+  <title>محتواهای آموزشی — دبیرستان دخترانه مدبران</title>
     <!-- Preload Vazirmatn Fonts -->
     
     

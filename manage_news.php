@@ -118,7 +118,7 @@ $all_news = $db->query("SELECT * FROM news ORDER BY id DESC")->fetchAll(PDO::FET
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مدیریت اخبار — توانش</title>
+<title>مدیریت اخبار — مدبران</title>
 <link rel="icon" href="/images/logo-T.png" type="image/png">
 <style>
 @font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Light.woff2') format('woff2'); font-weight:300; font-display:swap; }

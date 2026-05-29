@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>صفحه اصلی گالری دبیرستان توانش</title>
+  <title>صفحه اصلی گالری دبیرستان مدبران</title>
 
   <!-- فونت محلی Vazirmatn (وزیرمتن) -->
   <style>
