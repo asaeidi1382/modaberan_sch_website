@@ -109,20 +109,21 @@ if (isset($_GET['edit'])) {
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مدیریت امتحانات — دبیرستان توانش</title>
+<title>مدیریت امتحانات — دبیرستان مدبران</title>
 <link rel="icon" href="/images/logo-T.png" type="image/png">
 <style>
-@font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight:400; font-display:swap; }
-@font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight:700; font-display:swap; }
-body { font-family:'Vazirmatn', sans-serif; background:#f5fbfd; color:#0f3d42; padding:20px; line-height:1.6; }
+
+
+body { font-family:'Sahel', sans-serif; background:#f5fbfd; color:#f5d55c; padding:20px; line-height:1.6; }
 .container { max-width:1000px; margin:0 auto; }
-.card { background:#fff; border-radius:18px; padding:20px; box-shadow:0 4px 15px rgba(0,0,0,.05); border:1.5px solid #e6f8fa; margin-bottom:20px; }
-h1, h2, h3 { color:#0c8790; margin-bottom:15px; }
+.card { background:#fff; border-radius:18px; padding:20px; box-shadow:0 4px 15px rgba(0,0,0,.05); border:1.5px solid #1A170E; margin-bottom:20px; }
+h1, h2, h3 { color:#685B2D; margin-bottom:15px; }
 .field { margin-bottom:12px; }
 label { display:block; font-size:.8rem; font-weight:700; margin-bottom:4px; color:#4e8a90; }
-input[type=text], input[type=number], select { width:100%; padding:8px 12px; border-radius:10px; border:1.5px solid #c0e5ea; font-family:Vazirmatn; font-size:.9rem; }
+input[type=text], input[type=number], select { width:100%; padding:8px 12px; border-radius:10px; border:1.5px solid #c0e5ea; font-family:Sahel; font-size:.9rem; }
 .field-title { width: 80% !important; }
 .field-lesson { width: 70% !important; }
 .field-max-score { width: 33% !important; }
@@ -136,17 +137,17 @@ input[type=text], input[type=number], select { width:100%; padding:8px 12px; bor
     }
 }
 
-.btn { padding:10px 20px; border-radius:10px; border:none; cursor:pointer; font-family:Vazirmatn; font-weight:700; transition:0.3s; text-decoration:none; display:inline-block; }
-.btn-primary { background:#19b8c2; color:#fff; }
-.btn-primary:hover { background:#0c8790; }
+.btn { padding:10px 20px; border-radius:10px; border:none; cursor:pointer; font-family:Sahel; font-weight:700; transition:0.3s; text-decoration:none; display:inline-block; }
+.btn-primary { background:#f5d55c; color:#fff; }
+.btn-primary:hover { background:#685B2D; }
 .btn-danger { background:#c94040; color:#fff; }
-.btn-secondary { background:#e6f8fa; color:#0c8790; }
+.btn-secondary { background:#1A170E; color:#685B2D; }
 .alert { padding:12px; border-radius:12px; margin-bottom:20px; }
 .alert-success { background:#e6f9f0; color:#1a9960; border:1px solid #d1f2e1; }
-.table-wrap { overflow-x:auto; border-radius:14px; border:1.5px solid #e6f8fa; }
+.table-wrap { overflow-x:auto; border-radius:14px; border:1.5px solid #1A170E; }
 table { width:100%; border-collapse:collapse; background:#fff; }
-th, td { padding:12px; text-align:right; border-bottom:1px solid #f0fbfd; }
-th { background:#f0fbfd; color:#0c8790; font-size:.85rem; }
+th, td { padding:12px; text-align:right; border-bottom:1px solid #2C2717; }
+th { background:#2C2717; color:#685B2D; font-size:.85rem; }
 .badge { padding:4px 8px; border-radius:6px; font-size:.75rem; font-weight:700; }
 .badge-success { background:#e6f9f0; color:#1a9960; }
 .badge-warning { background:#fff9e6; color:#997a1a; }

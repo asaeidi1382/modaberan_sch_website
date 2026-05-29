@@ -72,27 +72,29 @@ function toPersianNum($str) {
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>پیش ثبت‌نام دبیرستان دخترانه توانش</title>
-    <link rel="preload" href="/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin="">
-    <link rel="preload" href="/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin="">
+    <title>پیش ثبت‌نام دبیرستان دخترانه مدبران</title>
+
+
     <style>
-        @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight: 400; }
-        @font-face { font-family: 'Vazirmatn'; src: url('/fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight: 700; }
-        :root { --primary: #19b8c2; --primary-dark: #159ea6; --primary-light: #e6f8fa; --text: #0f3d42; --bg: #f0fbfd; --white: #ffffff; --error: #e74c3c; --success: #27ae60; }
+
+
+        :root {
+      --bg-dark: #1A170E; --primary: #f5d55c; --primary-dark: #159ea6; --primary-light: #1A170E; --text: #f5d55c; --bg: #2C2717; --white: #1A170E; --error: #e74c3c; --success: #27ae60; }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Vazirmatn', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        body { font-family: 'Sahel', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
         .container { background: var(--white); width: 100%; max-width: 600px; border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); overflow: hidden; position: relative; animation: fadeIn 0.8s ease-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
         .header { background: var(--primary); color: white; padding: 30px; text-align: center; position: relative; }
-        .logo { width: 80px; height: 80px; background: white; border-radius: 20px; padding: 10px; margin: 0 auto 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+        .logo { width: 80px; height: 80px; background: #1A170E; border-radius: 20px; padding: 10px; margin: 0 auto 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
         .logo img { width: 100%; height: 100%; object-fit: contain; }
         .header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 5px; }
         .header p { font-size: 0.9rem; opacity: 0.9; }
         .progress-bar { display: flex; justify-content: space-between; padding: 20px 40px; background: var(--primary-light); position: relative; }
         .progress-bar::before { content: ""; position: absolute; top: 50%; left: 40px; right: 40px; height: 2px; background: #cbd5e0; z-index: 1; transform: translateY(-50%); }
-        .step-indicator { width: 35px; height: 35px; border-radius: 50%; background: #fff; border: 2px solid #cbd5e0; display: flex; align-items: center; justify-content: center; font-weight: bold; z-index: 2; transition: all 0.3s ease; color: #718096; }
+        .step-indicator { width: 35px; height: 35px; border-radius: 50%; background: #1A170E; border: 2px solid #cbd5e0; display: flex; align-items: center; justify-content: center; font-weight: bold; z-index: 2; transition: all 0.3s ease; color: #718096; }
         .step-indicator.active { border-color: var(--primary); background: var(--primary); color: white; box-shadow: 0 0 0 5px var(--primary-light); }
         .step-indicator.completed { background: var(--primary); border-color: var(--primary); color: white; }
         form { padding: 40px; }
@@ -102,7 +104,7 @@ function toPersianNum($str) {
         .form-group { margin-bottom: 20px; }
         .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.95rem; }
         .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 12px; font-family: inherit; font-size: 1rem; transition: all 0.3s ease; background: #f8fafc; }
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--primary); background: white; box-shadow: 0 0 0 4px var(--primary-light); }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--primary); background: #1A170E; box-shadow: 0 0 0 4px var(--primary-light); }
         .btn-container { display: flex; justify-content: space-between; margin-top: 30px; gap: 15px; }
         .btn { padding: 12px 30px; border-radius: 12px; border: none; font-family: inherit; font-weight: 700; cursor: pointer; transition: all 0.3s ease; flex: 1; }
         .btn-next { background: var(--primary); color: white; }
@@ -154,8 +156,8 @@ function toPersianNum($str) {
         </div>
     <?php else: ?>
         <div class="header">
-            <div class="logo"><img src="images/logo-Tw.png" alt="لوگو توانش" onerror="this.src='https://via.placeholder.com/80?text=Logo'"></div>
-            <h1>به سامانه پیش ثبت‌نام دبیرستان توانش خوش آمدید</h1>
+            <div class="logo"><img src="images/logo-Tw.png" alt="لوگو مدبران" onerror="this.src='https://via.placeholder.com/80?text=Logo'"></div>
+            <h1>به سامانه پیش ثبت‌نام دبیرستان مدبران خوش آمدید</h1>
             <p>پیش ثبت‌نام سال تحصیلی ۱۴۰۵-۱۴۰۶</p>
         </div>
         <div class="progress-bar">

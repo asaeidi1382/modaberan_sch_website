@@ -9,38 +9,39 @@ $news_items = $db->query("SELECT * FROM news ORDER BY id DESC")->fetchAll(PDO::F
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>اخبار دبیرستان دخترانه توانش</title>
+  <title>اخبار دبیرستان دخترانه مدبران</title>
   <style>
-    @font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Light.woff2') format('woff2'); font-weight:300; font-display:swap; }
-    @font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight:400; font-display:swap; }
-    @font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Medium.woff2') format('woff2'); font-weight:500; font-display:swap; }
-    @font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight:700; font-display:swap; }
-    @font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-ExtraBold.woff2') format('woff2'); font-weight:800; font-display:swap; }
+
+
+
+
+
 
     :root {
-      --primary: #19b8c2;
-      --primary-dark: #0c8790;
-      --primary-light: #e6f8fa;
-      --card: #ffffff;
-      --text: #0f3d42;
-      --muted: #4b6f73;
+      --primary: #f5d55c;
+      --primary-dark: #685B2D;
+      --primary-light: #1A170E;
+      --card: #1A170E;
+      --text: #f5d55c;
+      --muted: #A49978;
     }
 
-    * { box-sizing: border-box; font-family: "Vazirmatn", Tahoma, sans-serif; }
+    * { box-sizing: border-box; font-family: "Sahel", Tahoma, sans-serif; }
 
     body {
       margin: 0;
-      background: linear-gradient(to bottom, #f5fbfd, #ffffff);
+      background: var(--bg-dark);
       color: var(--text);
       line-height: 2;
     }
 
     header {
       position: relative;
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: white;
+      background: linear-gradient(135deg, #2C2717, #1A170E);
+      color: var(--primary);
       padding: 2.5rem 1rem;
       text-align: center;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
@@ -124,7 +125,7 @@ $news_items = $db->query("SELECT * FROM news ORDER BY id DESC")->fetchAll(PDO::F
     .lightbox img { max-width: 100%; max-height: 90vh; border-radius: 12px; }
     .lightbox-prev, .lightbox-next {
       position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0, 0, 0, 0.5);
-      color: white; border: none; width: 45px; height: 45px; border-radius: 50%; font-size: 1.5rem; cursor: pointer;
+      color: var(--primary); border: none; width: 45px; height: 45px; border-radius: 50%; font-size: 1.5rem; cursor: pointer;
     }
     .lightbox-prev { left: 10px; } .lightbox-next { right: 10px; }
     .lightbox-close { position: absolute; top: 20px; right: 30px; font-size: 3rem; color: #fff; cursor: pointer; }
@@ -140,7 +141,7 @@ $news_items = $db->query("SELECT * FROM news ORDER BY id DESC")->fetchAll(PDO::F
 
 <header>
   <a href="index.php"><img class="header-logo" src="images/logo-named.png" alt="لوگو"></a>
-  <h1>اخبار دبیرستان دخترانه توانش</h1>
+  <h1>اخبار دبیرستان دخترانه مدبران</h1>
   <p>آخرین رویدادها و اطلاعیه‌های مدرسه</p>
 </header>
 
@@ -181,7 +182,7 @@ $news_items = $db->query("SELECT * FROM news ORDER BY id DESC")->fetchAll(PDO::F
 </main>
 
 <footer>
-  <p>© تمامی حقوق متعلق به دبیرستان دخترانه توانش است</p>
+  <p>© تمامی حقوق متعلق به دبیرستان دخترانه مدبران است</p>
 </footer>
 
 <a href="index.php" class="back-to-home">🏠 بازگشت به صفحه اصلی</a>

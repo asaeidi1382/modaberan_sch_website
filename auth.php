@@ -263,7 +263,7 @@ function upsertStudent($national_id, $first_name, $last_name, $academic_year = '
         $db->prepare("INSERT INTO users (username, email, password, role) VALUES (?, ?, ?, 'student')")
             ->execute([
                 $national_id,
-                $national_id . '@tavanesh.local',
+                $national_id . '@modaberan.local',
                 $hash
             ]);
         $status = 'created';
@@ -313,7 +313,7 @@ function upsertStaff($national_id, $first_name, $last_name, $academic_year = '14
         $db->prepare("INSERT INTO users (username, email, password, role) VALUES (?, ?, ?, 'staff')")
             ->execute([
                 $national_id,
-                $national_id . '@tavanesh.local',
+                $national_id . '@modaberan.local',
                 $hash
             ]);
         $status = 'created';

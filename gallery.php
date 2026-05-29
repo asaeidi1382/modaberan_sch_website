@@ -1,18 +1,19 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>صفحه اصلی گالری دبیرستان توانش</title>
+  <title>صفحه اصلی گالری دبیرستان مدبران</title>
 
-  <!-- فونت محلی Vazirmatn (وزیرمتن) -->
+  <!-- فونت محلی Sahel (وزیرمتن) -->
   <style>
     
 
     
 
     body {
-      font-family: "Vazirmatn", system-ui, sans-serif;
+      font-family: "Sahel", system-ui, sans-serif;
       background: #f0fcfd;
       margin: 0;
       color: #0f2f2e;
@@ -46,7 +47,7 @@
     }
 
     .card {
-      background: #fff;
+      background: #1A170E;
       border-radius: 12px;
       padding: 20px;
       text-align: center;

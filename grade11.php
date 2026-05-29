@@ -1,17 +1,18 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ریاضی پایه یازدهم — دبیرستان دخترانه توانش</title>
+  <title>ریاضی پایه یازدهم — دبیرستان دخترانه مدبران</title>
   
   <style>
     :root {
-      --turquoise: #19b8c2;
-      --turquoise-dark: #0c8790;
-      --turquoise-light: #e6f8fa;
-      --turquoise-lighter: #f0fbfd;
-      --text: #0f3d42;
+      --primary: #f5d55c;
+      --primary-dark: #685B2D;
+      --bg-dark: #1A170E;
+      --bg-content: #2C2717;
+      --text: #f5d55c;
       --shadow-sm: 0 4px 15px rgba(0,0,0,0.08);
       --shadow-md: 0 12px 30px rgba(0,0,0,0.12);
       --shadow-lg: 0 20px 50px rgba(0,0,0,0.18);
@@ -25,8 +26,8 @@
     }
 
     body {
-      font-family: "Vazirmatn", Tahoma, sans-serif;
-      background: linear-gradient(to bottom, var(--turquoise-lighter), #ffffff);
+      font-family: "Sahel", Tahoma, sans-serif;
+      background: linear-gradient(to bottom, var(--turquoise-lighter), #1A170E);
       color: var(--text);
       line-height: 1.6;
       padding: 0;
@@ -46,7 +47,7 @@
       display: inline-block;
       margin: 0 10px;
       padding: 10px 24px;
-      background: white;
+      background: #1A170E;
       color: var(--turquoise);
       text-decoration: none;
       border-radius: 14px;
@@ -100,7 +101,7 @@
     .video-box {
       flex: 1 1 320px;
       max-width: 420px;
-      background: white;
+      background: #1A170E;
       padding: 24px;
       border-radius: 20px;
       box-shadow: var(--shadow-md);

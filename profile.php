@@ -14,31 +14,32 @@ $fullName = $_SESSION['full_name'] ?? $_SESSION['username'];
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>پروفایل من — دبیرستان توانش</title>
+<title>پروفایل من — دبیرستان مدبران</title>
 <link rel="icon" href="/images/logo-T.png" type="image/png">
 <style>
-@font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Light.woff2') format('woff2'); font-weight:300; font-display:swap; }
-@font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight:400; font-display:swap; }
-@font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Medium.woff2') format('woff2'); font-weight:500; font-display:swap; }
-@font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight:700; font-display:swap; }
-@font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-ExtraBold.woff2') format('woff2'); font-weight:800; font-display:swap; }
+
+
+
+
+
 
 *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
 
 :root {
-  --turquoise:        #19b8c2;
-  --turquoise-dark:   #0c8790;
-  --turquoise-light:  #e6f8fa;
-  --turquoise-lighter:#f0fbfd;
-  --text:             #0f3d42;
+  --primary: #f5d55c;
+  --primary-dark:   #685B2D;
+  --bg-dark: #1A170E;
+  --bg-content: #2C2717;
+  --text: #f5d55c;
   --gray:             #4e8a90;
   --shadow-sm:        0 4px 15px rgba(0,0,0,.08);
   --shadow-md:        0 12px 30px rgba(0,0,0,.12);
 }
 
-body { min-height:100vh; background:linear-gradient(to bottom, #f5fbfd, #ffffff); font-family:'Vazirmatn', sans-serif; color:var(--text); line-height:1.7; }
+body { min-height:100vh; background:linear-gradient(to bottom, #f5fbfd, #1A170E); font-family:'Sahel', sans-serif; color:var(--text); line-height:1.7; }
 
 .topbar { background:var(--turquoise); color:#fff; position:sticky; top:0; z-index:1000; box-shadow:var(--shadow-md); }
 .topbar-inner { max-width:1100px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; }
@@ -46,7 +47,7 @@ body { min-height:100vh; background:linear-gradient(to bottom, #f5fbfd, #ffffff)
 .brand-logo { width:52px; height:52px; border-radius:12px; overflow:hidden; background:rgba(255,255,255,.2); }
 .brand-logo img { width:100%; height:100%; object-fit:contain; }
 .brand-title { font-size:1.2rem; font-weight:800; }
-.btn-back { padding:8px 16px; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.35); border-radius:10px; font-family:'Vazirmatn',sans-serif; font-size:.85rem; font-weight:700; color:#fff; text-decoration:none; }
+.btn-back { padding:8px 16px; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.35); border-radius:10px; font-family:'Sahel',sans-serif; font-size:.85rem; font-weight:700; color:#fff; text-decoration:none; }
 
 main { max-width:900px; margin:32px auto; padding:0 20px 60px; }
 .card { background:#fff; border:1.5px solid var(--turquoise-light); border-radius:20px; padding:32px; box-shadow:var(--shadow-sm); }

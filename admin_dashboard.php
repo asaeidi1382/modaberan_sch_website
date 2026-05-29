@@ -13,13 +13,14 @@ $adminName = $_SESSION['admin_name'] ?? 'مدیریت';
 <html lang="fa" dir="rtl">
 
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
 
 <meta charset="UTF-8">
 
 <meta name="viewport"
       content="width=device-width, initial-scale=1.0">
 
-<title>پنل مدیریت — توانش</title>
+<title>پنل مدیریت — مدبران</title>
 
 <link rel="icon"
       href="/images/logo-T.png"
@@ -27,29 +28,13 @@ $adminName = $_SESSION['admin_name'] ?? 'مدیریت';
 
 <style>
 
-@font-face {
-  font-family:'Vazirmatn';
-  src:url('/fonts/Vazirmatn-Light.woff2') format('woff2');
-  font-weight:300;
-}
 
-@font-face {
-  font-family:'Vazirmatn';
-  src:url('/fonts/Vazirmatn-Regular.woff2') format('woff2');
-  font-weight:400;
-}
 
-@font-face {
-  font-family:'Vazirmatn';
-  src:url('/fonts/Vazirmatn-Bold.woff2') format('woff2');
-  font-weight:700;
-}
 
-@font-face {
-  font-family:'Vazirmatn';
-  src:url('/fonts/Vazirmatn-ExtraBold.woff2') format('woff2');
-  font-weight:800;
-}
+
+
+
+
 
 *{
   margin:0;
@@ -59,12 +44,12 @@ $adminName = $_SESSION['admin_name'] ?? 'مدیریت';
 
 :root {
 
-  --turquoise:#19b8c2;
-  --turquoise-dark:#0c8790;
-  --turquoise-light:#e6f8fa;
-  --turquoise-lighter:#f0fbfd;
+  --primary: #f5d55c;
+  --primary-dark:#685B2D;
+  --bg-dark: #1A170E;
+  --bg-content: #2C2717;
 
-  --text:#0f3d42;
+  --text: #f5d55c;
   --gray:#4e8a90;
 
   --shadow-sm:0 4px 15px rgba(0,0,0,.08);
@@ -79,7 +64,7 @@ body {
 
   background:linear-gradient(to bottom,#f5fbfd,#fff);
 
-  font-family:'Vazirmatn',sans-serif;
+  font-family:'Sahel',sans-serif;
 
   color:var(--text);
 }
@@ -355,7 +340,7 @@ main {
       <div>
 
         <div class="brand-title">
-          دبیرستان دخترانه توانش
+          دبیرستان دخترانه مدبران
         </div>
 
         <div class="brand-sub">
@@ -411,7 +396,7 @@ main {
 
     <p>
 
-      به سامانه مدیریت دبیرستان توانش خوش آمدید.
+      به سامانه مدیریت دبیرستان مدبران خوش آمدید.
 
     </p>
 

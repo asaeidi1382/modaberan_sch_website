@@ -29,10 +29,10 @@ if ($isLoggedIn) {
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <div class="logo"><img src="images/logo-Tw.png" alt="لوگو توانش"></div>
+      <div class="logo"><img src="images/logo-Tw.png" alt="لوگو مدبران"></div>
       <div class="titles">
-        <div class="site-title">دبیرستان دخترانه توانش</div>
-        <div class="page-subtitle">خانه دختران توانمند فردا</div>
+        <div class="site-title">دبیرستان دخترانه مدبران</div>
+        <div class="page-subtitle"></div>
       </div>
     </div>
     <div class="topbar-left">

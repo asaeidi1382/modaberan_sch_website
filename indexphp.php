@@ -15,9 +15,10 @@ if ($isLoggedIn) {
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>دبیرستان دخترانه توانش — خانه دختران توانمند فردا</title>
+  <title>دبیرستان دخترانه مدبران — </title>
 
   <?php include 'header_styles.php'; ?>
   <style>
@@ -53,7 +54,7 @@ if ($isLoggedIn) {
     }
     .arrow{
       position:absolute; top:50%; transform:translateY(-50%);
-      width:64px; height:64px; background: linear-gradient(135deg, #ffffff, #f0fbfd);
+      width:64px; height:64px; background: linear-gradient(135deg, #1A170E, #2C2717);
       border-radius:50%; display:flex; align-items:center; justify-content:center;
       font-size:34px; font-weight:bold; color:var(--turquoise);
       cursor:pointer; z-index:10;
@@ -64,7 +65,7 @@ if ($isLoggedIn) {
     }
     .arrow:hover{
       transform: translateY(-50%) scale(1.18);
-      background: linear-gradient(135deg, #ffffff, #e6f8fa);
+      background: linear-gradient(135deg, #1A170E, #1A170E);
       box-shadow: 0 25px 55px rgba(0,0,0,0.35);
     }
     .arrow.prev{ left:24px; }
@@ -121,7 +122,7 @@ if ($isLoggedIn) {
     }
     .contact-item:hover{
       transform: translateY(-8px);
-      background: #e6f8fa;
+      background: #1A170E;
       box-shadow: 0 18px 40px rgba(25,184,194,0.28);
     }
     .contact-item strong{
@@ -178,7 +179,7 @@ if ($isLoggedIn) {
 
     <section class="quick-links">
       <a class="quick-linkb" href="vlearning.php">مدرسه مجازی</a>
-      <a class="quick-link" href="news.php">اخبار توانش</a>
+      <a class="quick-link" href="news.php">اخبار مدبران</a>
       <a class="quick-link" href="learning.php">محتواهای آموزشی</a>
       <a class="quick-link" href="teachers.php">کادر آموزشی</a>
     </section>
@@ -187,7 +188,7 @@ if ($isLoggedIn) {
       <div class="contact">
         <div class="contact-item"><strong>نشانی:</strong> زرند شهرک زیتون لاله ۳</div>
         <div class="contact-item"><strong>تلفن:</strong> ۰۳۴۳۳۴۰۱۵۲۰</div>
-        <div class="contact-item"><strong>ایمیل:</strong> modir@tavanesh-sch.ir</div>
+        <div class="contact-item"><strong>ایمیل:</strong> modir@modaberan-sch.ir</div>
         <div class="contact-item">
           <strong>تماس با موسس:</strong>
           <span>۰۹۱۳۸۴۴۱۰۷۵ (سرکار خانم میرزایی)</span>

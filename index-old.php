@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>دبیرستان دخترانه توانش — خانه دختران توانمند فردا</title>
+  <title>دبیرستان دخترانه مدبران — </title>
 
   <!-- Favicon برای نمایش در نتایج گوگل و تب مرورگر -->
   <link rel="icon" href="images/logo-T.png" type="image/png" sizes="48x48">
@@ -18,11 +19,11 @@
   {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
-    "name": "دبیرستان دخترانه توانش",
-    "alternateName": "مدرسه توانش",
-    "url": "https://tavanesh-sch.ir",
-    "logo": "https://tavanesh-sch.ir/images/logo-T.png",
-    "description": "خانه دختران توانمند فردا - دبیرستان دخترانه توانش زرند",
+    "name": "دبیرستان دخترانه مدبران",
+    "alternateName": "مدرسه مدبران",
+    "url": "https://modaberan-sch.ir",
+    "logo": "https://modaberan-sch.ir/images/logo-T.png",
+    "description": " - دبیرستان دخترانه مدبران زرند",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "زرند، شهرک زیتون، لاله ۳",
@@ -31,7 +32,7 @@
       "addressCountry": "IR"
     },
     "telephone": "+983433401520",
-    "email": "tavaneshhs@gmail.com",
+    "email": "modaberanhs@gmail.com",
     "contactPoint": [
       {
         "@type": "ContactPoint",
@@ -45,29 +46,29 @@
       }
     ],
     "sameAs": [
-      "https://instagram.com/tavanesh_highschool"
+      "https://instagram.com/modaberan_highschool"
     ]
   }
   </script>
 
   <style>
     :root{
-      --turquoise: #19b8c2;
-      --turquoise-dark: #0c8790;
-      --turquoise-light: #e6f8fa;
-      --turquoise-lighter: #f0fbfd;
-      --text: #0f3d42;
+      --primary: #f5d55c;
+      --primary-dark: #685B2D;
+      --bg-dark: #1A170E;
+      --bg-content: #2C2717;
+      --text: #f5d55c;
       --shadow-sm: 0 4px 15px rgba(0,0,0,0.08);
       --shadow-md: 0 12px 30px rgba(0,0,0,0.12);
       --shadow-lg: 0 20px 50px rgba(0,0,0,0.18);
       --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      --white: #ffffff;
+      --white: #1A170E;
     }
 
     *{ box-sizing: border-box; margin:0; padding:0; }
     body{
-      background: linear-gradient(to bottom, #f5fbfd, #ffffff);
-      color: var(--text); font-family: "Vazirmatn", sans-serif; line-height: 1.7;
+      background: var(--bg-dark);
+      color: var(--text); font-family: "Sahel", "Sahel", "Vazirmatn", sans-serif; line-height: 1.7;
     }
 
     /* هدر */
@@ -182,7 +183,7 @@
 
     .arrow{
       position:absolute; top:50%; transform:translateY(-50%);
-      width:64px; height:64px; background: linear-gradient(135deg, #ffffff, #f0fbfd);
+      width:64px; height:64px; background: linear-gradient(135deg, #1A170E, #2C2717);
       border-radius:50%; display:flex; align-items:center; justify-content:center;
       font-size:34px; font-weight:bold; color:var(--turquoise);
       cursor:pointer; z-index:10;
@@ -193,7 +194,7 @@
     }
     .arrow:hover{
       transform: translateY(-50%) scale(1.18);
-      background: linear-gradient(135deg, #ffffff, #e6f8fa);
+      background: linear-gradient(135deg, #1A170E, #1A170E);
       box-shadow: 0 25px 55px rgba(0,0,0,0.35);
     }
     .arrow.prev{ left:24px; }
@@ -249,7 +250,7 @@
     }
     .contact-item:hover{
       transform: translateY(-8px);
-      background: #e6f8fa;
+      background: #1A170E;
       box-shadow: 0 18px 40px rgba(25,184,194,0.28);
     }
     .contact-item strong{
@@ -332,7 +333,7 @@
       <li><a href="gallery.php">گالری تصاویر</a></li>
       <li><a href="learning.php">محتواهای آموزشی</a></li>
       <li><a href="services.php">خدمات به مدارس</a></li>
-      <li><a href="news.php">اخبار توانش</a></li>
+      <li><a href="news.php">اخبار مدبران</a></li>
       <li><a href="contactus.php">تماس با ما</a></li>
     </ul>
   </aside>
@@ -355,7 +356,7 @@
     <section class="quick-links">
       <a class="quick-link" href="learning.php">محتواهای آموزشی</a>
       <a class="quick-link" href="login.php">ورود کاربران</a>
-      <a class="quick-link" href="news.php">اخبار توانش</a>
+      <a class="quick-link" href="news.php">اخبار مدبران</a>
       <a class="quick-link" href="contactus.php">تماس با ما</a>
     </section>
 
@@ -363,9 +364,9 @@
       <div class="contact">
         <div class="contact-item"><strong>نشانی:</strong> زرند شهرک زیتون لاله ۳</div>
         <div class="contact-item"><strong>تلفن:</strong> ۰۳۴۳۳۴۰۱۵۲۰</div>
-        <div class="contact-item"><strong>ایمیل:</strong> tavaneshhs@gmail.com</div>
-        <div class="contact-item"><strong>ایمیل:</strong> modir@tavanesh-sch.ir</div>
-        <div class="contact-item"><strong>اینستاگرام:</strong> tavanesh_highschool</div>
+        <div class="contact-item"><strong>ایمیل:</strong> modaberanhs@gmail.com</div>
+        <div class="contact-item"><strong>ایمیل:</strong> modir@modaberan-sch.ir</div>
+        <div class="contact-item"><strong>اینستاگرام:</strong> modaberan_highschool</div>
         <div class="contact-item">
           <p><strong>تماس با موسس:</strong> ۰۹۱۳۸۴۴۱۰۷۵</p>
           <p>&nbsp;(سرکار خانم میرزایی)</p>

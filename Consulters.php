@@ -2,24 +2,25 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>دبیرستان دخترانه توانش — معرفی گروه مشاوران</title>
+  <title>دبیرستان دخترانه مدبران — معرفی گروه مشاوران</title>
 
   
 
   <style>
     :root{
-      --turquoise: #19b8c2;
-      --turquoise-dark: #0c8790;
-      --turquoise-light: #e6f8fa;
-      --turquoise-lighter: #f0fbfd;
-      --text: #0f3d42;
+      --primary: #f5d55c;
+      --primary-dark: #685B2D;
+      --bg-dark: #1A170E;
+      --bg-content: #2C2717;
+      --text: #f5d55c;
       --shadow-sm: 0 4px 15px rgba(0,0,0,0.08);
       --shadow-md: 0 12px 30px rgba(0,0,0,0.12);
       --shadow-lg: 0 20px 50px rgba(0,0,0,0.18);
       --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      --white: #ffffff;
+      --white: #1A170E;
 
       /* رنگ‌های دکمه ثابت (هماهنگ با صفحات قبلی) */
       --turquoise-600: #00acc1;
@@ -28,9 +29,9 @@
 
     *{ box-sizing: border-box; margin:0; padding:0; }
     body{
-      background: linear-gradient(to bottom, #f5fbfd, #ffffff);
+      background: var(--bg-dark);
       color: var(--text); 
-      font-family: "Vazirmatn", sans-serif; 
+      font-family: "Sahel", sans-serif;
       line-height: 1.7;
       padding-bottom: 100px;
       position: relative;
@@ -82,7 +83,7 @@
       text-align: center;
       max-width: 600px;
       width: 100%;
-      background: #fff;
+      background: #1A170E;
       padding: 24px;
       border-radius: 20px;
       box-shadow: var(--shadow-md);
@@ -95,7 +96,7 @@
       box-shadow: var(--shadow-md);
       transition: var(--transition);
       object-fit: contain;
-      background: #fff;
+      background: #1A170E;
     }
     .teacher-item img:hover {
       transform: translateY(-8px);
@@ -203,14 +204,14 @@
       <li><a href="gallery.php">گالری تصاویر</a></li>
       <li><a href="learning.php">محتواهای آموزشی</a></li>
       <li><a href="services.php">خدمات به مدارس</a></li>
-      <li><a href="news.php">اخبار توانش </a></li>
+      <li><a href="news.php">اخبار مدبران </a></li>
       <li><a href="contactus.php">تماس با ما</a></li>
     </ul>
   </aside>
 
   
     <h1 style="font-size:2.2rem; margin-bottom:24px; color:var(--turquoise-dark);">معرفی گروه مشاوران</h1> 
-    <h1 style="font-size:1.2rem; margin-bottom:24px; color:var(--turquoise-dark);">مشاورین تحصیلی اختصاصی دبیرستان دخترانه توانش سوالات شما را در زمینه های گوناگون پاسخ خواهند داد.</h1>
+    <h1 style="font-size:1.2rem; margin-bottom:24px; color:var(--turquoise-dark);">مشاورین تحصیلی اختصاصی دبیرستان دخترانه مدبران سوالات شما را در زمینه های گوناگون پاسخ خواهند داد.</h1>
 
 
     <div class="teachers-container">

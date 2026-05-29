@@ -12,11 +12,12 @@ $profile_image = $stmt->fetchColumn();
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>داشبورد — دبیرستان دخترانه توانش</title>
+<title>داشبورد — دبیرستان دخترانه مدبران</title>
 <style>
-.placeholder-msg { padding: 40px; text-align: center; background: #fff; border-radius: 20px; border: 1.5px dashed var(--turquoise); margin-top: 20px; }
+.placeholder-msg { padding: 40px; text-align: center; background: #1A170E; border-radius: 20px; border: 1.5px dashed var(--turquoise); margin-top: 20px; }
 .placeholder-msg h2 { color: var(--turquoise-dark); margin-bottom: 10px; }
 
 /* استایل دکمه‌های عملیات (فیش حقوقی و کارنامه) */
@@ -30,27 +31,27 @@ $profile_image = $stmt->fetchColumn();
 .card-btn-1 { background-color: #e3f2fd !important; border-color: #bbdefb !important; }
 .card-btn-2 { background-color: #fce4ec !important; border-color: #f8bbd0 !important; }
 .card-btn-3 { background-color: #f1f8e9 !important; border-color: #dcedc8 !important; }
-.card-btn-4 { background-color: #fffde7 !important; border-color: #fff9c4 !important; }
+.card-btn-4 { background-color: #1A170Ede7 !important; border-color: #fff9c4 !important; }
 .card-btn-5 { background-color: #f3e5f5 !important; border-color: #e1bee7 !important; }
-.card-btn-6 { background-color: #fff3e0 !important; border-color: #ffe0b2 !important; }
+.card-btn-6 { background-color: #1A170E3e0 !important; border-color: #ffe0b2 !important; }
 .btn-disabled { background:#800000 !important; color:#fff !important; cursor:not-allowed; opacity: 0.8; }
 </style>
 <link rel="icon" href="/images/logo-T.png" type="image/png">
 <style>
-@font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Light.woff2') format('woff2'); font-weight:300; font-display:swap; }
-@font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight:400; font-display:swap; }
-@font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Medium.woff2') format('woff2'); font-weight:500; font-display:swap; }
-@font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight:700; font-display:swap; }
-@font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-ExtraBold.woff2') format('woff2'); font-weight:800; font-display:swap; }
+
+
+
+
+
 
 *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
 
 :root {
-  --turquoise:        #19b8c2;
-  --turquoise-dark:   #0c8790;
-  --turquoise-light:  #e6f8fa;
-  --turquoise-lighter:#f0fbfd;
-  --text:             #0f3d42;
+  --primary: #f5d55c;
+  --primary-dark:   #685B2D;
+  --bg-dark: #1A170E;
+  --bg-content: #2C2717;
+  --text: #f5d55c;
   --gray:             #4e8a90;
   --shadow-sm:        0 4px 15px rgba(0,0,0,.08);
   --shadow-md:        0 12px 30px rgba(0,0,0,.12);
@@ -60,8 +61,8 @@ $profile_image = $stmt->fetchColumn();
 
 body {
   min-height:100vh;
-  background:linear-gradient(to bottom, #f5fbfd, #ffffff);
-  font-family:'Vazirmatn', sans-serif;
+  background:linear-gradient(to bottom, #f5fbfd, #1A170E);
+  font-family:'Sahel', sans-serif;
   color:var(--text);
   line-height:1.7;
 }
@@ -77,7 +78,7 @@ body {
 .brand-sub   { font-size:.9rem; opacity:.9; font-weight:300; }
 .topbar-left { display:flex; align-items:center; gap:12px; }
 .user-badge  { background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.3); border-radius:12px; padding:8px 16px; font-size:.85rem; font-weight:500; }
-.btn-logout  { padding:9px 18px; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.35); border-radius:12px; font-family:'Vazirmatn',sans-serif; font-size:.85rem; font-weight:700; color:#fff; cursor:pointer; text-decoration:none; transition:var(--transition); }
+.btn-logout  { padding:9px 18px; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.35); border-radius:12px; font-family:'Sahel',sans-serif; font-size:.85rem; font-weight:700; color:#fff; cursor:pointer; text-decoration:none; transition:var(--transition); }
 .btn-logout:hover { background:rgba(255,255,255,.28); transform:translateY(-2px); }
 
 /* ───── محتوا ───── */
@@ -116,9 +117,9 @@ main { max-width:1000px; margin:0 auto; padding:40px 20px 60px; animation:fadeIn
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <div class="brand-logo"><img src="/images/logo-Tw.png" alt="لوگو توانش"></div>
+      <div class="brand-logo"><img src="/images/logo-Tw.png" alt="لوگو مدبران"></div>
       <div>
-        <div class="brand-title">دبیرستان دخترانه توانش</div>
+        <div class="brand-title">دبیرستان دخترانه مدبران</div>
         <div class="brand-sub">پرتال <?= $_SESSION['role'] === 'staff' ? 'کارکنان' : 'دانش‌آموزی' ?></div>
       </div>
     </div>
@@ -345,7 +346,7 @@ main { max-width:1000px; margin:0 auto; padding:40px 20px 60px; animation:fadeIn
   <?php else: ?>
     <div class="welcome">
       <h1>سلام، <span><?= to_persian_num(htmlspecialchars($fullName)) ?></span> خوش آمدید 👋</h1>
-      <p>به پرتال <?= $_SESSION['role'] === 'staff' ? 'کارکنان' : 'دانش‌آموزی' ?> دبیرستان توانش خوش آمدید. از بخش‌های زیر استفاده کنید.</p>
+      <p>به پرتال <?= $_SESSION['role'] === 'staff' ? 'کارکنان' : 'دانش‌آموزی' ?> دبیرستان مدبران خوش آمدید. از بخش‌های زیر استفاده کنید.</p>
     </div>
 
     <div class="section-title">امکانات پرتال</div>

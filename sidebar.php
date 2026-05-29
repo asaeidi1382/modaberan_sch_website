@@ -23,7 +23,7 @@
     <li><a href="vlearning.php">مدرسه مجازی</a></li>
     <li><a href="services.php">خدمات به مدارس</a></li>
     <li><a href="login.php">ورود کاربران</a></li>
-    <li><a href="news.php">اخبار توانش</a></li>
+    <li><a href="news.php">اخبار مدبران</a></li>
     <li><a href="contactus.php">تماس با ما</a></li>
   </ul>
 </aside>

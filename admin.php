@@ -8,7 +8,7 @@ use Shuchkin\SimpleXLSX;
 // ════════════════════════════════════════════════════
 //  رمز ورود پنل مدیریت — حتماً تغییر دهید!
 // ════════════════════════════════════════════════════
-define('ADMIN_PASSWORD', 'Admin@Tavanesh1');
+define('ADMIN_PASSWORD', 'Admin@Modaberan1');
 
 session_start_if_not_started: // label not used, session already started in auth.php
 
@@ -839,7 +839,7 @@ if ($isAdmin && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['restore_d
 if ($isAdmin && isset($_GET['export_excel'])) {
     $db = getDB();
     header('Content-Type: application/vnd.ms-excel');
-    header('Content-Disposition: attachment; filename="tavanesh_export_'.date('Y-m-d').'.xls"');
+    header('Content-Disposition: attachment; filename="modaberan_export_'.date('Y-m-d').'.xls"');
 
     echo '<?xml version="1.0"?>';
     echo '<?mso-application progid="Excel.Sheet"?>';
@@ -914,24 +914,26 @@ $tab = $_GET['tab'] ?? 'db_mgmt';
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>پنل مدیریت — توانش</title>
+<title>پنل مدیریت — مدبران</title>
 <link rel="icon" href="/images/logo-T.png" type="image/png">
 <style>
-@font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Light.woff2') format('woff2'); font-weight:300; font-display:swap; }
-@font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight:400; font-display:swap; }
-@font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight:700; font-display:swap; }
-@font-face { font-family:'Vazirmatn'; src:url('/fonts/Vazirmatn-ExtraBold.woff2') format('woff2'); font-weight:800; font-display:swap; }
+
+
+
+
 
 *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
 
 :root {
+      --bg-dark: #1A170E;
   --turquoise:        #19b8c2;
   --turquoise-dark:   #0c8790;
   --turquoise-light:  #e6f8fa;
   --turquoise-lighter:#f0fbfd;
-  --text:             #0f3d42;
+  --text: #f5d55c;
   --gray:             #4e8a90;
   --red:              #c94040;
   --green:            #1a9960;
@@ -940,7 +942,7 @@ $tab = $_GET['tab'] ?? 'db_mgmt';
   --shadow-lg:        0 20px 50px rgba(0,0,0,.18);
 }
 
-body { min-height:100vh; background:linear-gradient(to bottom,#f5fbfd,#fff); font-family:'Vazirmatn',sans-serif; color:var(--text); }
+body { min-height:100vh; background:linear-gradient(to bottom,#f5fbfd,#fff); font-family: "Sahel", sans-serif; color:var(--text); }
 
 /* نوار بالا */
 .topbar { background:var(--turquoise); color:#fff; box-shadow:var(--shadow-md); }
@@ -950,7 +952,7 @@ body { min-height:100vh; background:linear-gradient(to bottom,#f5fbfd,#fff); fon
 .brand-logo img { width:100%; height:100%; object-fit:contain; }
 .brand-title { font-size:1.1rem; font-weight:800; }
 .brand-sub   { font-size:.8rem; opacity:.9; font-weight:300; }
-.btn-sm { padding:8px 15px; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.3); border-radius:10px; font-family:'Vazirmatn',sans-serif; font-size:.82rem; font-weight:700; color:#fff; text-decoration:none; cursor:pointer; transition:background .2s; }
+.btn-sm { padding:8px 15px; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.3); border-radius:10px; font-family: "Sahel", sans-serif; font-size:.82rem; font-weight:700; color:#fff; text-decoration:none; cursor:pointer; transition:background .2s; }
 .btn-sm:hover { background:rgba(255,255,255,.28); }
 
 /* صفحه لاگین */
@@ -961,12 +963,12 @@ body { min-height:100vh; background:linear-gradient(to bottom,#f5fbfd,#fff); fon
 label { display:block; font-size:.78rem; font-weight:700; color:var(--gray); margin-bottom:7px; }
 input[type=password], input[type=text], input[type=file] {
   width:100%; border:1.5px solid #c0e5ea; border-radius:12px; padding:11px 14px;
-  font-family:'Vazirmatn',sans-serif; font-size:.93rem; color:var(--text);
+  font-family: "Sahel", sans-serif; font-size:.93rem; color:var(--text);
   background:var(--turquoise-lighter); outline:none; text-align:right;
   transition:border-color .2s, box-shadow .2s;
 }
 input:focus { border-color:var(--turquoise); background:#fff; box-shadow:0 0 0 3px rgba(25,184,194,.15); }
-.btn-primary { width:100%; padding:12px; background:linear-gradient(135deg,var(--turquoise),var(--turquoise-dark)); border:none; border-radius:12px; font-family:'Vazirmatn',sans-serif; font-size:.95rem; font-weight:700; color:#fff; cursor:pointer; box-shadow:0 6px 20px rgba(25,184,194,.4); transition:transform .15s, box-shadow .15s; }
+.btn-primary { width:100%; padding:12px; background:linear-gradient(135deg,var(--turquoise),var(--turquoise-dark)); border:none; border-radius:12px; font-family: "Sahel", sans-serif; font-size:.95rem; font-weight:700; color:#fff; cursor:pointer; box-shadow:0 6px 20px rgba(25,184,194,.4); transition:transform .15s, box-shadow .15s; }
 .btn-primary:hover { transform:translateY(-2px); }
 
 /* محتوای اصلی */
@@ -974,7 +976,7 @@ main { max-width:1100px; margin:0 auto; padding:32px 20px 60px; }
 
 /* تب‌ها */
 .tabs { display:flex; gap:8px; margin-bottom:28px; flex-wrap:wrap; }
-.tab { padding:10px 22px; border-radius:12px; font-family:'Vazirmatn',sans-serif; font-size:.88rem; font-weight:700; text-decoration:none; color:var(--gray); background:#fff; border:1.5px solid var(--turquoise-light); transition:all .2s; }
+.tab { padding:10px 22px; border-radius:12px; font-family: "Sahel", sans-serif; font-size:.88rem; font-weight:700; text-decoration:none; color:var(--gray); background:#fff; border:1.5px solid var(--turquoise-light); transition:all .2s; }
 .tab:hover,.tab.active { background:var(--turquoise); color:#fff; border-color:var(--turquoise); }
 
 /* کارت */
@@ -994,7 +996,7 @@ tbody tr { border-bottom:1px solid #edf6f8; }
 tbody tr:last-child { border-bottom:none; }
 tbody tr:hover { background:var(--turquoise-lighter); }
 tbody td { padding:11px 14px; font-size:.88rem; }
-.btn-del { padding:5px 12px; background:rgba(201,64,64,.08); border:1px solid rgba(201,64,64,.25); border-radius:8px; font-family:'Vazirmatn',sans-serif; font-size:.78rem; font-weight:700; color:var(--red); cursor:pointer; text-decoration:none; }
+.btn-del { padding:5px 12px; background:rgba(201,64,64,.08); border:1px solid rgba(201,64,64,.25); border-radius:8px; font-family: "Sahel", sans-serif; font-size:.78rem; font-weight:700; color:var(--red); cursor:pointer; text-decoration:none; }
 .btn-del:hover { background:rgba(201,64,64,.15); }
 
 /* راهنما */
@@ -1023,7 +1025,7 @@ tbody td { padding:11px 14px; font-size:.88rem; }
     <div class="brand">
       <div class="brand-logo"><img src="/images/logo-Tw.png" alt="لوگو"></div>
       <div>
-        <div class="brand-title">پنل مدیریت توانش</div>
+        <div class="brand-title">پنل مدیریت مدبران</div>
         <div class="brand-sub">مدیریت دانش‌آموزان و اقساط</div>
       </div>
     </div>
@@ -1042,7 +1044,7 @@ tbody td { padding:11px 14px; font-size:.88rem; }
         </div>
         <form method="POST" style="display:flex; align-items:center; gap:5px; background:rgba(255,255,255,0.1); padding:5px 10px; border-radius:10px;">
             <label style="color:#fff; margin-bottom:0; font-size:0.75rem;">سال تحصیلی:</label>
-            <select name="active_year" onchange="this.form.submit()" style="background:transparent; border:none; color:#fff; font-family:Vazirmatn; font-size:0.85rem; outline:none; cursor:pointer;">
+            <select name="active_year" onchange="this.form.submit()" style="background:transparent; border:none; color:#fff; font-family: "Sahel", sans-serif; font-size:0.85rem; outline:none; cursor:pointer;">
                 <?php foreach ($academic_years as $y): ?>
                     <option value="<?= $y ?>" <?= $y===$active_year?'selected':'' ?> style="color:#000;"><?= to_persian_num($y) ?></option>
                 <?php endforeach; ?>
@@ -1236,15 +1238,15 @@ tbody td { padding:11px 14px; font-size:.88rem; }
     <div class="field">
       <label>تاریخ سررسید</label>
       <div style="display:flex; gap:5px; direction:rtl;">
-        <select name="due_d" style="flex:1; padding:10px; border-radius:10px; border:1.5px solid #c0e5ea; font-family:Vazirmatn; font-size:1rem;">
+        <select name="due_d" style="flex:1; padding:10px; border-radius:10px; border:1.5px solid #c0e5ea; font-family: "Sahel", sans-serif; font-size:1rem;">
             <option value="">روز</option>
             <?php for($i=1; $i<=31; $i++) echo "<option value='$i'>$i</option>"; ?>
         </select>
-        <select name="due_m" style="flex:1; padding:10px; border-radius:10px; border:1.5px solid #c0e5ea; font-family:Vazirmatn; font-size:1rem;">
+        <select name="due_m" style="flex:1; padding:10px; border-radius:10px; border:1.5px solid #c0e5ea; font-family: "Sahel", sans-serif; font-size:1rem;">
             <option value="">ماه</option>
             <?php for($i=1; $i<=12; $i++) echo "<option value='$i'>$i</option>"; ?>
         </select>
-        <select name="due_y" style="flex:1; padding:10px; border-radius:10px; border:1.5px solid #c0e5ea; font-family:Vazirmatn; font-size:1rem;">
+        <select name="due_y" style="flex:1; padding:10px; border-radius:10px; border:1.5px solid #c0e5ea; font-family: "Sahel", sans-serif; font-size:1rem;">
             <option value="">سال</option>
             <option value="1404">1404</option>
             <option value="1405" selected>1405</option>
@@ -1261,15 +1263,15 @@ tbody td { padding:11px 14px; font-size:.88rem; }
     <div class="field">
       <label>تاریخ پرداخت</label>
       <div style="display:flex; gap:5px; direction:rtl;">
-        <select name="paid_d" style="flex:1; padding:10px; border-radius:10px; border:1.5px solid #c0e5ea; font-family:Vazirmatn; font-size:1rem;">
+        <select name="paid_d" style="flex:1; padding:10px; border-radius:10px; border:1.5px solid #c0e5ea; font-family: "Sahel", sans-serif; font-size:1rem;">
             <option value="">روز</option>
             <?php for($i=1; $i<=31; $i++) echo "<option value='$i'>$i</option>"; ?>
         </select>
-        <select name="paid_m" style="flex:1; padding:10px; border-radius:10px; border:1.5px solid #c0e5ea; font-family:Vazirmatn; font-size:1rem;">
+        <select name="paid_m" style="flex:1; padding:10px; border-radius:10px; border:1.5px solid #c0e5ea; font-family: "Sahel", sans-serif; font-size:1rem;">
             <option value="">ماه</option>
             <?php for($i=1; $i<=12; $i++) echo "<option value='$i'>$i</option>"; ?>
         </select>
-        <select name="paid_y" style="flex:1; padding:10px; border-radius:10px; border:1.5px solid #c0e5ea; font-family:Vazirmatn; font-size:1rem;">
+        <select name="paid_y" style="flex:1; padding:10px; border-radius:10px; border:1.5px solid #c0e5ea; font-family: "Sahel", sans-serif; font-size:1rem;">
             <option value="">سال</option>
             <option value="1404">1404</option>
             <option value="1405" selected>1405</option>
@@ -1282,7 +1284,7 @@ tbody td { padding:11px 14px; font-size:.88rem; }
       <label>وضعیت</label>
 
       <select name="status"
-              style="width:100%;padding:12px;border-radius:12px;border:1.5px solid #c0e5ea;font-family:'Vazirmatn';">
+              style="width:100%;padding:12px;border-radius:12px;border:1.5px solid #c0e5ea;font-family: "Sahel", sans-serif;">
 
         <option value="unpaid">پرداخت نشده</option>
         <option value="partial">ناقص</option>
@@ -1325,7 +1327,7 @@ tbody td { padding:11px 14px; font-size:.88rem; }
     <h3>👩‍🎓 لیست دانش‌آموزان (<?= to_persian_num(count($students)) ?> نفر)</h3>
 
     <div class="field" style="margin-bottom: 20px;">
-        <input type="text" id="studentSearch" placeholder="🔍 جستجوی نام یا کد ملی..." onkeyup="filterStudents()" style="padding: 12px 15px; border-radius: 12px; border: 1.5px solid var(--turquoise-light); width: 100%; font-family: Vazirmatn;">
+        <input type="text" id="studentSearch" placeholder="🔍 جستجوی نام یا کد ملی..." onkeyup="filterStudents()" style="padding: 12px 15px; border-radius: 12px; border: 1.5px solid var(--turquoise-light); width: 100%; font-family: "Sahel", sans-serif;">
     </div>
 
     <div class="table-wrap">
@@ -1428,14 +1430,14 @@ tbody td { padding:11px 14px; font-size:.88rem; }
           </div>
           <div class="field">
             <label>پایه تحصیلی</label>
-            <select name="grade" style="width:100%; padding:11px; border-radius:12px; border:1.5px solid #c0e5ea; font-family:Vazirmatn;">
+            <select name="grade" style="width:100%; padding:11px; border-radius:12px; border:1.5px solid #c0e5ea; font-family: "Sahel", sans-serif;">
                 <option value="">انتخاب کنید</option>
                 <?php foreach(['دهم','یازدهم','دوازدهم'] as $g) echo "<option value='$g' ".((($prof['grade']??'')==$g)?'selected':'').">$g</option>"; ?>
             </select>
           </div>
           <div class="field">
             <label>رشته تحصیلی</label>
-            <select name="major" style="width:100%; padding:11px; border-radius:12px; border:1.5px solid #c0e5ea; font-family:Vazirmatn;">
+            <select name="major" style="width:100%; padding:11px; border-radius:12px; border:1.5px solid #c0e5ea; font-family: "Sahel", sans-serif;">
                 <option value="">انتخاب کنید</option>
                 <?php foreach(['ریاضی','تجربی','انسانی'] as $m) echo "<option value='$m' ".((($prof['major']??'')==$m)?'selected':'').">$m</option>"; ?>
             </select>
@@ -1472,7 +1474,7 @@ tbody td { padding:11px 14px; font-size:.88rem; }
 
       <div class="field">
         <label>آدرس منزل</label>
-        <textarea name="address" rows="3" style="width:100%; border:1.5px solid #c0e5ea; border-radius:12px; padding:11px; font-family:Vazirmatn;"><?= htmlspecialchars($prof['address']??'') ?></textarea>
+        <textarea name="address" rows="3" style="width:100%; border:1.5px solid #c0e5ea; border-radius:12px; padding:11px; font-family: "Sahel", sans-serif;"><?= htmlspecialchars($prof['address']??'') ?></textarea>
       </div>
 
       <button type="submit" name="update_student_profile" class="btn-primary">بروزرسانی پروفایل و اطلاعات تکمیلی</button>
@@ -1495,13 +1497,13 @@ tbody td { padding:11px 14px; font-size:.88rem; }
             list($ty, $tm, $td) = explode('/', $today);
         ?>
         <div style="display:flex; gap:5px; direction:rtl;">
-            <select name="pay_d" id="pay_d" style="flex:1; padding:10px; border-radius:12px; border:1.5px solid #c0e5ea; font-family:Vazirmatn; font-size:1rem;">
+            <select name="pay_d" id="pay_d" style="flex:1; padding:10px; border-radius:12px; border:1.5px solid #c0e5ea; font-family: "Sahel", sans-serif; font-size:1rem;">
                 <?php for($i=1; $i<=31; $i++) echo "<option value='".sprintf("%02d",$i)."' ".((int)$td==$i?'selected':'').">$i</option>"; ?>
             </select>
-            <select name="pay_m" id="pay_m" style="flex:1; padding:10px; border-radius:12px; border:1.5px solid #c0e5ea; font-family:Vazirmatn; font-size:1rem;">
+            <select name="pay_m" id="pay_m" style="flex:1; padding:10px; border-radius:12px; border:1.5px solid #c0e5ea; font-family: "Sahel", sans-serif; font-size:1rem;">
                 <?php for($i=1; $i<=12; $i++) echo "<option value='".sprintf("%02d",$i)."' ".((int)$tm==$i?'selected':'').">$i</option>"; ?>
             </select>
-            <select name="pay_y" id="pay_y" style="flex:1; padding:10px; border-radius:12px; border:1.5px solid #c0e5ea; font-family:Vazirmatn; font-size:1rem;">
+            <select name="pay_y" id="pay_y" style="flex:1; padding:10px; border-radius:12px; border:1.5px solid #c0e5ea; font-family: "Sahel", sans-serif; font-size:1rem;">
                 <?php foreach(['1404','1405','1406'] as $y) echo "<option value='$y' ".($ty==$y?'selected':'').">$y</option>"; ?>
             </select>
         </div>
@@ -1558,15 +1560,15 @@ tbody td { padding:11px 14px; font-size:.88rem; }
                     }
                 ?>
                 <div style="display:flex; gap:2px; direction:rtl;">
-                    <select form="<?= $formId ?>" name="due_d" style="font-size:0.9rem; padding:2px; font-family:Vazirmatn;">
+                    <select form="<?= $formId ?>" name="due_d" style="font-size:0.9rem; padding:2px; font-family: "Sahel", sans-serif;">
                         <option value="">روز</option>
                         <?php for($i=1; $i<=31; $i++) echo "<option value='".sprintf("%02d",$i)."' ".((int)$d_d==$i?'selected':'').">$i</option>"; ?>
                     </select>
-                    <select form="<?= $formId ?>" name="due_m" style="font-size:0.9rem; padding:2px; font-family:Vazirmatn;">
+                    <select form="<?= $formId ?>" name="due_m" style="font-size:0.9rem; padding:2px; font-family: "Sahel", sans-serif;">
                         <option value="">ماه</option>
                         <?php for($i=1; $i<=12; $i++) echo "<option value='".sprintf("%02d",$i)."' ".((int)$d_m==$i?'selected':'').">$i</option>"; ?>
                     </select>
-                    <select form="<?= $formId ?>" name="due_y" style="font-size:0.9rem; padding:2px; font-family:Vazirmatn;">
+                    <select form="<?= $formId ?>" name="due_y" style="font-size:0.9rem; padding:2px; font-family: "Sahel", sans-serif;">
                         <option value="">سال</option>
                         <?php foreach(['1404','1405','1406'] as $y) echo "<option value='$y' ".($d_y==$y?'selected':'').">$y</option>"; ?>
                     </select>
@@ -1600,15 +1602,15 @@ tbody td { padding:11px 14px; font-size:.88rem; }
       <div class="field">
         <label>تاریخ سررسید</label>
         <div style="display:flex; gap:5px; direction:rtl;">
-            <select name="due_d" style="flex:1; padding:10px; border-radius:10px; border:1.5px solid #c0e5ea; font-family:Vazirmatn; font-size:1rem;">
+            <select name="due_d" style="flex:1; padding:10px; border-radius:10px; border:1.5px solid #c0e5ea; font-family: "Sahel", sans-serif; font-size:1rem;">
                 <option value="">روز</option>
                 <?php for($i=1; $i<=31; $i++) echo "<option value='$i'>$i</option>"; ?>
             </select>
-            <select name="due_m" style="flex:1; padding:10px; border-radius:10px; border:1.5px solid #c0e5ea; font-family:Vazirmatn; font-size:1rem;">
+            <select name="due_m" style="flex:1; padding:10px; border-radius:10px; border:1.5px solid #c0e5ea; font-family: "Sahel", sans-serif; font-size:1rem;">
                 <option value="">ماه</option>
                 <?php for($i=1; $i<=12; $i++) echo "<option value='$i'>$i</option>"; ?>
             </select>
-            <select name="due_y" style="flex:1; padding:10px; border-radius:10px; border:1.5px solid #c0e5ea; font-family:Vazirmatn; font-size:1rem;">
+            <select name="due_y" style="flex:1; padding:10px; border-radius:10px; border:1.5px solid #c0e5ea; font-family: "Sahel", sans-serif; font-size:1rem;">
                 <option value="">سال</option>
             <option value="1404">1404</option>
             <option value="1405" selected>1405</option>
@@ -1644,11 +1646,11 @@ tbody td { padding:11px 14px; font-size:.88rem; }
     
     <div style="background:var(--turquoise-lighter); padding:15px; border-radius:12px; margin-bottom:20px; display:flex; gap:15px; align-items:center; flex-wrap:wrap;">
         <span>فیلتر لیست:</span>
-        <select onchange="location.href='?tab=report_cards&grade='+this.value+'&major=<?= urlencode($f_major) ?>'" style="padding:5px 10px; border-radius:8px; border:1.5px solid #c0e5ea; font-family:Vazirmatn;">
+        <select onchange="location.href='?tab=report_cards&grade='+this.value+'&major=<?= urlencode($f_major) ?>'" style="padding:5px 10px; border-radius:8px; border:1.5px solid #c0e5ea; font-family: "Sahel", sans-serif;">
             <option value="">همه پایه‌ها</option>
             <?php foreach(['دهم','یازدهم','دوازدهم'] as $g) echo "<option value='$g' ".($f_grade==$g?'selected':'').">$g</option>"; ?>
         </select>
-        <select onchange="location.href='?tab=report_cards&grade=<?= urlencode($f_grade) ?>&major='+this.value" style="padding:5px 10px; border-radius:8px; border:1.5px solid #c0e5ea; font-family:Vazirmatn;">
+        <select onchange="location.href='?tab=report_cards&grade=<?= urlencode($f_grade) ?>&major='+this.value" style="padding:5px 10px; border-radius:8px; border:1.5px solid #c0e5ea; font-family: "Sahel", sans-serif;">
             <option value="">همه رشته‌ها</option>
             <?php foreach(['ریاضی','تجربی','انسانی'] as $m) echo "<option value='$m' ".($f_major==$m?'selected':'').">$m</option>"; ?>
         </select>
@@ -1784,7 +1786,7 @@ tbody td { padding:11px 14px; font-size:.88rem; }
     <h3>📋 مدیریت فیش‌های صادر شده (سال <?= to_persian_num($active_year) ?>)</h3>
 
     <div class="field" style="margin-bottom: 20px;">
-        <input type="text" id="paystubSearch" placeholder="🔍 جستجوی نام پرسنل یا عنوان فیش..." onkeyup="filterPaystubs()" style="padding: 12px 15px; border-radius: 12px; border: 1.5px solid var(--turquoise-light); width: 100%; font-family: Vazirmatn;">
+        <input type="text" id="paystubSearch" placeholder="🔍 جستجوی نام پرسنل یا عنوان فیش..." onkeyup="filterPaystubs()" style="padding: 12px 15px; border-radius: 12px; border: 1.5px solid var(--turquoise-light); width: 100%; font-family: "Sahel", sans-serif;">
     </div>
 
     <div class="table-wrap">
@@ -1963,8 +1965,8 @@ tbody td { padding:11px 14px; font-size:.88rem; }
           <div class="field"><label>شماره شبا</label><input type="text" name="sheba" value="<?= htmlspecialchars($st_prof['sheba']??'') ?>"></div>
           <div class="field"><label>شماره نامه</label><input type="text" name="letter_no" value="<?= htmlspecialchars($st_prof['letter_no']??'') ?>"></div>
       </div>
-      <div class="field"><label>آدرس</label><textarea name="address" rows="2" style="width:100%; border:1.5px solid #c0e5ea; border-radius:12px; padding:10px; font-family:Vazirmatn;"><?= htmlspecialchars($st_prof['address']??'') ?></textarea></div>
-      <div class="field"><label>برنامه حضور</label><textarea name="schedule" rows="2" style="width:100%; border:1.5px solid #c0e5ea; border-radius:12px; padding:10px; font-family:Vazirmatn;"><?= htmlspecialchars($st_prof['schedule']??'') ?></textarea></div>
+      <div class="field"><label>آدرس</label><textarea name="address" rows="2" style="width:100%; border:1.5px solid #c0e5ea; border-radius:12px; padding:10px; font-family: "Sahel", sans-serif;"><?= htmlspecialchars($st_prof['address']??'') ?></textarea></div>
+      <div class="field"><label>برنامه حضور</label><textarea name="schedule" rows="2" style="width:100%; border:1.5px solid #c0e5ea; border-radius:12px; padding:10px; font-family: "Sahel", sans-serif;"><?= htmlspecialchars($st_prof['schedule']??'') ?></textarea></div>
       <button type="submit" name="update_staff_profile" class="btn-primary">بروزرسانی پروفایل کارمند</button>
     </form>
   </div>
@@ -2012,13 +2014,13 @@ tbody td { padding:11px 14px; font-size:.88rem; }
             list($ry, $rm, $rd) = explode('/', $ref_date);
         ?>
         <div style="display:flex; gap:5px; direction:rtl;">
-            <select name="ref_d" id="ref_d" style="flex:1; padding:10px; border-radius:12px; border:1.5px solid #c0e5ea; font-family:Vazirmatn; font-size:1rem;">
+            <select name="ref_d" id="ref_d" style="flex:1; padding:10px; border-radius:12px; border:1.5px solid #c0e5ea; font-family: "Sahel", sans-serif; font-size:1rem;">
                 <?php for($i=1; $i<=31; $i++) echo "<option value='".sprintf("%02d",$i)."' ".((int)$rd==$i?'selected':'').">$i</option>"; ?>
             </select>
-            <select name="ref_m" id="ref_m" style="flex:1; padding:10px; border-radius:12px; border:1.5px solid #c0e5ea; font-family:Vazirmatn; font-size:1rem;">
+            <select name="ref_m" id="ref_m" style="flex:1; padding:10px; border-radius:12px; border:1.5px solid #c0e5ea; font-family: "Sahel", sans-serif; font-size:1rem;">
                 <?php for($i=1; $i<=12; $i++) echo "<option value='".sprintf("%02d",$i)."' ".((int)$rm==$i?'selected':'').">$i</option>"; ?>
             </select>
-            <select name="ref_y" id="ref_y" style="flex:1; padding:10px; border-radius:12px; border:1.5px solid #c0e5ea; font-family:Vazirmatn; font-size:1rem;">
+            <select name="ref_y" id="ref_y" style="flex:1; padding:10px; border-radius:12px; border:1.5px solid #c0e5ea; font-family: "Sahel", sans-serif; font-size:1rem;">
                 <?php foreach(['1404','1405','1406'] as $y) echo "<option value='$y' ".($ry==$y?'selected':'').">$y</option>"; ?>
             </select>
         </div>
@@ -2097,28 +2099,28 @@ tbody td { padding:11px 14px; font-size:.88rem; }
                     }
                 ?>
                 <div style="display:flex; gap:5px; direction:rtl;">
-                    <select name="date_d" style="flex:1; padding:8px; border-radius:10px; border:1.5px solid #c0e5ea; font-family:Vazirmatn;"><?php for($i=1; $i<=31; $i++) echo "<option value='".sprintf("%02d",$i)."' ".((int)$d_d==$i?'selected':'').">$i</option>"; ?></select>
-                    <select name="date_m" style="flex:1; padding:8px; border-radius:10px; border:1.5px solid #c0e5ea; font-family:Vazirmatn;"><?php for($i=1; $i<=12; $i++) echo "<option value='".sprintf("%02d",$i)."' ".((int)$d_m==$i?'selected':'').">$i</option>"; ?></select>
-                    <select name="date_y" style="flex:1; padding:8px; border-radius:10px; border:1.5px solid #c0e5ea; font-family:Vazirmatn;"><?php foreach(['1404','1405','1406'] as $y) echo "<option value='$y' ".($d_y==$y?'selected':'').">$y</option>"; ?></select>
+                    <select name="date_d" style="flex:1; padding:8px; border-radius:10px; border:1.5px solid #c0e5ea; font-family: "Sahel", sans-serif;"><?php for($i=1; $i<=31; $i++) echo "<option value='".sprintf("%02d",$i)."' ".((int)$d_d==$i?'selected':'').">$i</option>"; ?></select>
+                    <select name="date_m" style="flex:1; padding:8px; border-radius:10px; border:1.5px solid #c0e5ea; font-family: "Sahel", sans-serif;"><?php for($i=1; $i<=12; $i++) echo "<option value='".sprintf("%02d",$i)."' ".((int)$d_m==$i?'selected':'').">$i</option>"; ?></select>
+                    <select name="date_y" style="flex:1; padding:8px; border-radius:10px; border:1.5px solid #c0e5ea; font-family: "Sahel", sans-serif;"><?php foreach(['1404','1405','1406'] as $y) echo "<option value='$y' ".($d_y==$y?'selected':'').">$y</option>"; ?></select>
                 </div>
             </div>
             <div class="field"><label>درس</label><input type="text" name="lesson" class="field-lesson" value="<?= htmlspecialchars($edit_exam['lesson'] ?? '') ?>" required></div>
             <div class="field">
                 <label>پایه</label>
-                <select name="grade" required style="width:100%; padding:8px; border-radius:10px; border:1.5px solid #c0e5ea; font-family:Vazirmatn;">
+                <select name="grade" required style="width:100%; padding:8px; border-radius:10px; border:1.5px solid #c0e5ea; font-family: "Sahel", sans-serif;">
                     <?php foreach(['دهم','یازدهم','دوازدهم'] as $g) echo "<option value='$g' ".((($edit_exam['grade']??'')==$g)?'selected':'').">$g</option>"; ?>
                 </select>
             </div>
             <div class="field">
                 <label>رشته</label>
-                <select name="major" required style="width:100%; padding:8px; border-radius:10px; border:1.5px solid #c0e5ea; font-family:Vazirmatn;">
+                <select name="major" required style="width:100%; padding:8px; border-radius:10px; border:1.5px solid #c0e5ea; font-family: "Sahel", sans-serif;">
                     <?php foreach(['ریاضی','تجربی','انسانی'] as $m) echo "<option value='$m' ".((($edit_exam['major']??'')==$m)?'selected':'').">$m</option>"; ?>
                 </select>
             </div>
             <div class="field"><label>نمره از چند</label><input type="number" step="0.25" name="max_score" class="field-max-score" value="<?= htmlspecialchars($edit_exam['max_score'] ?? '20') ?>" required></div>
             <div class="field">
                 <label>دبیر</label>
-                <select name="teacher_id" required style="width:100%; padding:8px; border-radius:10px; border:1.5px solid #c0e5ea; font-family:Vazirmatn;">
+                <select name="teacher_id" required style="width:100%; padding:8px; border-radius:10px; border:1.5px solid #c0e5ea; font-family: "Sahel", sans-serif;">
                     <?php foreach($teachers as $t) echo "<option value='{$t['national_id']}' ".((($edit_exam['teacher_id']??'')==$t['national_id'])?'selected':'').">{$t['first_name']} {$t['last_name']}</option>"; ?>
                 </select>
             </div>
@@ -2275,7 +2277,7 @@ tbody td { padding:11px 14px; font-size:.88rem; }
       </div>
       <div class="field">
         <label>متن خبر</label>
-        <textarea name="content" rows="10" style="width:100%; border:1.5px solid #c0e5ea; border-radius:12px; padding:11px 14px; font-family:Vazirmatn;"><?= htmlspecialchars($edit_item['content']) ?></textarea>
+        <textarea name="content" rows="10" style="width:100%; border:1.5px solid #c0e5ea; border-radius:12px; padding:11px 14px; font-family: "Sahel", sans-serif;"><?= htmlspecialchars($edit_item['content']) ?></textarea>
       </div>
       <div class="field">
         <label>تصاویر فعلی (جهت حذف انتخاب کنید)</label>
@@ -2317,7 +2319,7 @@ tbody td { padding:11px 14px; font-size:.88rem; }
       </div>
       <div class="field">
         <label>متن خبر</label>
-        <textarea name="content" rows="6" style="width:100%; border:1.5px solid #c0e5ea; border-radius:12px; padding:11px 14px; font-family:Vazirmatn;"></textarea>
+        <textarea name="content" rows="6" style="width:100%; border:1.5px solid #c0e5ea; border-radius:12px; padding:11px 14px; font-family: "Sahel", sans-serif;"></textarea>
       </div>
       <div class="field">
         <label>تصاویر گالری (چند انتخابی)</label>

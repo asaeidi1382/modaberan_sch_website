@@ -38,9 +38,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css" rel="stylesheet" type="text/css" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ثبت‌نام — دبیرستان دخترانه توانش</title>
+<title>ثبت‌نام — دبیرستان دخترانه مدبران</title>
 <link rel="icon" href="/images/logo-T.png" type="image/png">
 <style>
 
@@ -52,11 +53,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
 
 :root {
-  --turquoise:        #19b8c2;
-  --turquoise-dark:   #0c8790;
-  --turquoise-light:  #e6f8fa;
-  --turquoise-lighter:#f0fbfd;
-  --text:             #0f3d42;
+  --primary: #f5d55c;
+  --primary-dark:   #685B2D;
+  --bg-dark: #1A170E;
+  --bg-content: #2C2717;
+  --text: #f5d55c;
   --gray:             #4e8a90;
   --red:              #c94040;
   --green:            #1a9e6e;
@@ -71,7 +72,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-family: 'Vazirmatn', sans-serif;
+  font-family: 'Sahel', sans-serif;
   color: var(--text);
   padding: 24px 16px;
 }
@@ -126,7 +127,7 @@ input[type=text],
 input[type=email],
 input[type=password] {
   width:100%; border:1.5px solid #c0e5ea; border-radius:12px;
-  padding:12px 15px; font-family:'Vazirmatn', sans-serif; font-size:.95rem;
+  padding:12px 15px; font-family:'Sahel', sans-serif; font-size:.95rem;
   color:var(--text); background:var(--turquoise-lighter); outline:none; text-align:right;
   transition:border-color .2s, box-shadow .2s, background .2s;
 }
@@ -138,7 +139,7 @@ input::placeholder { color:#a8d5da; }
   width:100%; margin-top:8px; padding:13px;
   background:linear-gradient(135deg, var(--turquoise), var(--turquoise-dark));
   border:none; border-radius:12px;
-  font-family:'Vazirmatn', sans-serif; font-size:1rem; font-weight:700;
+  font-family:'Sahel', sans-serif; font-size:1rem; font-weight:700;
   color:#fff; cursor:pointer;
   box-shadow:0 6px 20px rgba(25,184,194,.4);
   transition:transform .15s, box-shadow .15s;
@@ -172,10 +173,10 @@ input::placeholder { color:#a8d5da; }
 
 <div class="topbar">
   <div class="topbar-logo">
-    <img src="/images/logo-Tw.png" alt="لوگو دبیرستان توانش">
+    <img src="/images/logo-Tw.png" alt="لوگو دبیرستان مدبران">
   </div>
   <div class="topbar-text">
-    <h1>دبیرستان دخترانه توانش</h1>
+    <h1>دبیرستان دخترانه مدبران</h1>
     <p>ثبت‌نام در پرتال</p>
   </div>
 </div>
